@@ -59,6 +59,7 @@ import {GtaRicoShort, GtaRicoThumb, DURATION_S as D_GRIC} from './videos/gtarico
 import {GtaSecretosEnShort, GtaSecretosEnThumb, DURATION_S as D_GSEN} from './videos/gtasecretosen/Main';
 import {GtaTrucos3Short, GtaTrucos3Thumb, DURATION_S as D_GTR3} from './videos/gtatrucos3/Main';
 import {HuracanShort, HuracanThumb, DURATION_S as D_HUR} from './videos/huracan/Main';
+import {EverestShort, EverestThumb, DURATION_S as D_EVE} from './videos/everest/Main';
 import {FPS, W, H} from './fx';
 
 export const RemotionRoot: React.FC = () => (
@@ -176,6 +177,8 @@ export const RemotionRoot: React.FC = () => (
     <Still id="GtaTrucos3Thumb" component={GtaTrucos3Thumb} width={W} height={H} />
     <Composition id="HuracanShort" component={HuracanShort} durationInFrames={Math.round(D_HUR * FPS)} fps={FPS} width={W} height={H} />
     <Still id="HuracanThumb" component={HuracanThumb} width={W} height={H} />
+    <Composition id="EverestShort" component={EverestShort} durationInFrames={Math.round(D_EVE * FPS)} fps={FPS} width={W} height={H} />
+    <Still id="EverestThumb" component={EverestThumb} width={W} height={H} />
     <Still id="CharacterTest" component={CharacterTest} width={W} height={H} />
     <Still id="CinematicTest" component={CinematicTest} width={1920} height={1080} />
   </>

@@ -71,3 +71,8 @@ El espectador tiene que quedar enganchado desde el primer fotograma:
 - Si se programa con publishAt, debe ser futuro. Sustituye a Metricool (sin cupo).
 - Renders: `scripts/final_fast.sh` (escala 0.75 y reescalado, más rápido). Borrar `/tmp/*_raw.mp4` y `/tmp/remotion-webpack-bundle-*` para no llenar el disco. El worker se reinicia a menudo: comprobar la cola y relanzarla.
 - Ideas en inglés: mismo kit con voz Adrian y `intent.language: en`.
+
+## Edición "dopamina" (desde el 29 nov 2026)
+- El usuario pide más innovación en la edición y ganchos de dopamina. Usar SIEMPRE el envoltorio `Dopa` de `src/videos/dopa.tsx` en los Shorts nuevos:
+  zoom de golpe en palabras clave (`punches`, con `wordTimes`), barrido con desenfoque en cada corte (`cuts`), aberración cromática + sacudida en impactos (`impacts`),
+  líneas de velocidad, pegatinas emoji con rebote (`stickers`) y barra de progreso arriba. Ejemplo: `src/videos/gtatrucos4/Main.tsx`.

@@ -8,6 +8,7 @@ import {Hero, POSES} from '../futuro/props';
 import {V, VBig, makeCaps, pick, Shot, ramp, easeOut} from '../futuro/vkit';
 import {Sunset} from '../gta19/Main';
 import {PINK, YEL, F, DARK, shake, ArrowPanel, Pad, Lock} from '../gtakit';
+import {Dopa, wordTimes} from '../dopa';
 import words from './words.json';
 
 const T = makeT(words as any);
@@ -125,6 +126,14 @@ const FALL = ['↓', '↑', '↑', '↑', '↑', '↑', '↑', '↑', '↓'];
 const A3 = T('abajo', 4), UP3 = T('arriba', 6), V3 = T('veces'), B3 = T('abajo', 5);
 const FALL_T = [A3, ...Array.from({length: 7}).map((_, i) => UP3 + (V3 + 0.4 - UP3) * (i / 6)), B3];
 
+const PUNCH = [...wordTimes(words as any, /^(tanque|rhino|lazer|caída|paracaídas|lanzacohetes|flamenco|bestias|retos|ojo)/i), U1, U2, U3, U4, FL];
+const IMPACT = [0, 0.3, 2.9, U1 + 0.2, U1 + 1.6, U1 + 3.0, OJO, LZ + 0.9, LZ + 2.3, END + 0.2];
+const STICK = [
+  {at: 0.2, e: '💥', x: 700, y: 640}, {at: 0.7, e: '✈️', x: 160, y: 560, s: 0.8}, {at: 1.3, e: '🦩', x: 760, y: 560, s: 0.8}, {at: 2.95, e: '🔥', x: 160, y: 600},
+  {at: U1 + 0.3, e: '💣', x: 780, y: 1180, s: 0.8}, {at: U2 + 0.3, e: '🛩️', x: 120, y: 1180, s: 0.8}, {at: OJO + 0.1, e: '😱', x: 760, y: 1180},
+  {at: U3 + 1.9, e: '😎', x: 760, y: 1180, s: 0.8}, {at: LZ + 0.9, e: '💥', x: 760, y: 560}, {at: FL + 0.2, e: '🤣', x: 120, y: 1180, s: 0.8}, {at: END + 0.3, e: '🤔', x: 120, y: 1180, s: 0.8},
+];
+
 const SHOTS: Shot[] = [
   [0, (lt, t) => <V><Cine t={t} mood="dusk" cam={{...kbV(lt, 1.5, 1.2, 0.6), ...shake(t, 9 - lt * 10)}} bg={<Sunset t={t} scroll={t * 40} />} hero={<Tank t={t} x={900} fire={0} />} /></V>],
   [0.6, (lt, t) => <V><Cine t={t} blur={1.5} mood="day" cam={{...kbV(lt, 1.3, 1.1, 0.6), ...shake(t, 4)}} bg={<Sky t={t} />} hero={<Jet t={t} x={700 + lt * 900} y={500} />} /></V>],
@@ -148,6 +157,7 @@ export const GtaTrucos4Short: React.FC = () => {
   return (
     <AbsoluteFill style={{background: '#05050F', overflow: 'hidden'}}>
       <Audio src={staticFile('gtatrucos4/mezcla.wav')} />
+      <Dopa t={t} dur={DURATION_S} cuts={SHOTS.slice(1).map((x) => x[0])} punches={PUNCH} impacts={IMPACT} stickers={STICK}>
       {pick(t, SHOTS)}
       {SHOTS.map((s, i) => i > 0 && <Flash key={i} t={t} at={s[0]} dur={0.12} max={0.5} />)}
       <VBig t={t} at={0.03} until={1.75} a="TANQUE, AVIÓN" b="Y MÁS · GTA 6" size={120} color="#FFD23F" color2="#FF4FA3" />
@@ -167,6 +177,7 @@ export const GtaTrucos4Short: React.FC = () => {
       <ArrowPanel t={t} words={words as any} from={T('derecha', 4)} to={LZ - 0.05} />
       {t >= LZ && t < FL && <Compare t={t} hl={T('arriba', 11)} a={CHUTE} b={HAT} la="🪂" lb="🚀" />}
       <ArrowPanel t={t} words={words as any} from={T('izquierda', 8)} to={END - 0.05} />
+      </Dopa>
       <Arrow t={t} at={END + 1} />
       <Caps t={t} />
     </AbsoluteFill>

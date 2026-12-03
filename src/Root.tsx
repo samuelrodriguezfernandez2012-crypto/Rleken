@@ -66,6 +66,7 @@ import {SaharaShort, SaharaThumb, DURATION_S as D_SAH} from './videos/sahara/Mai
 import {CumpleShort, CumpleThumb, DURATION_S as D_CUM} from './videos/cumple/Main';
 import {MiniShort, MiniThumb, DURATION_S as D_MINI} from './videos/mini/Main';
 import {GtaSecretos2Short, GtaSecretos2Thumb, DURATION_S as D_GS2} from './videos/gtasecretos2/Main';
+import {ObbyEnShort, ObbyEnThumb, DURATION_S as D_OBEN} from './videos/obbyen/Main';
 import {FPS, W, H} from './fx';
 
 export const RemotionRoot: React.FC = () => (
@@ -197,6 +198,8 @@ export const RemotionRoot: React.FC = () => (
     <Still id="MiniThumb" component={MiniThumb} width={W} height={H} />
     <Composition id="GtaSecretos2Short" component={GtaSecretos2Short} durationInFrames={Math.round(D_GS2 * FPS)} fps={FPS} width={W} height={H} />
     <Still id="GtaSecretos2Thumb" component={GtaSecretos2Thumb} width={W} height={H} />
+    <Composition id="ObbyEnShort" component={ObbyEnShort} durationInFrames={Math.round(D_OBEN * FPS)} fps={FPS} width={W} height={H} />
+    <Still id="ObbyEnThumb" component={ObbyEnThumb} width={W} height={H} />
     <Still id="CharacterTest" component={CharacterTest} width={W} height={H} />
     <Still id="CinematicTest" component={CinematicTest} width={1920} height={1080} />
   </>

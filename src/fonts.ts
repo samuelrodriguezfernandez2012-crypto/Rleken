@@ -11,6 +11,7 @@ export const loadFonts = () => {
     new FontFace('Baloo', `url(${staticFile('baloo800.woff2')})`, {weight: '800'}),
     new FontFace('Montserrat', `url(${staticFile('montserrat900.woff2')})`, {weight: '900'}),
     new FontFace('Montserrat', `url(${staticFile('montserrat800.woff2')})`, {weight: '800'}),
+    new FontFace('Caveat', `url(${staticFile('caveat700.woff2')})`, {weight: '700'}),
   ];
   Promise.all(faces.map((f) => f.load()))
     .then((loaded) => {

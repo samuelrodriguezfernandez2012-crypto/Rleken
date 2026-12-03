@@ -1524,7 +1524,33 @@ def cfg_sahara(m):
     return 61.0, ev
 
 
-CFG = {'sahara': cfg_sahara, 'obby': cfg_obby, 'gtatrucos4': cfg_gtatrucos4, 'everest': cfg_everest, 'huracan': cfg_huracan, 'gtatrucos3': cfg_gtatrucos3, 'gtasecretos': cfg_gtasecretos, 'gtasecretosen': cfg_gtasecretosen, 'gtarico': cfg_gtarico, 'antartida': cfg_antartida, 'jupiter': cfg_jupiter, 'gtatrucos2': cfg_gtatrucos2, 'venus': cfg_venus, 'gtareal': cfg_gtareal, 'gtatrucos': cfg_gtatrucos, 'gtatipsen': cfg_gtatipsen, 'gtaleaken': cfg_gtaleaken, 'gtahoyen': cfg_gtahoyen, 'gtaflorida': cfg_gtaflorida, 'gtaeggs': cfg_gtaeggs, 'gtaleak': cfg_gtaleak, 'gtahoy': cfg_gtahoy, 'congela': cfg_congela, 'avion': cfg_avion, 'rueda': cfg_rueda, 'inventa': cfg_inventa, 'gta19': cfg_gta19, 'anios': cfg_anios, 'volcan': cfg_volcan, 'marte': cfg_marte, 'salto': cfg_salto, 'mar': cfg_mar, 'rapido': cfg_rapido, 'limites': cfg_limites, 'agua': cfg_agua, 'espacio': cfg_espacio, 'tiempo': cfg_tiempo, 'insomnio': cfg_insomnio, 'presente': cfg_presente, 'oceanos': cfg_oceanos, 'nombre': cfg_nombre, 'nivel0largo': cfg_nivel0largo, 'doble': cfg_doble, 'luna': cfg_luna, 'fuerte': cfg_fuerte, 'nivel0': cfg_nivel0, 'futuro': cfg_futuro, 'gta6': cfg_gta6, 'agujero': cfg_agujero, 'parpadeo': cfg_parpadeo, 'sol': cfg_sol, 'duplicar': cfg_duplicar, 'largo1': cfg_largo1, 'mentiras': cfg_mentiras, 'reflejo': cfg_reflejo, 'mentes': cfg_mentes, 'tierra': cfg_tierra}
+def cfg_cumple(m):
+    m.tense(0.0, 3.0)
+    m.calm(3.0, 12.3)
+    m.happy(12.3, 45.6, prog=(57, 53, 55, 60))
+    m.tense(45.6, 54.8)
+    m.outro(54.8, 66.0)
+    ev = [('scratch', 0.0, 0.7), ('impact', 0.15, 0.6), ('whoosh', 0.6, 0.5), ('rise', 1.2, 0.5), ('crack', 1.8, 0.6), ('pop', 2.4, 0.4),
+          ('scratch', 6.1, 0.5), ('tick', 9.7, 0.4), ('impact', 14.4, 0.8), ('scratch', 14.5, 0.5), ('pop', 16.3, 0.5), ('rise', 22.8, 0.7),
+          ('ding', 26.0, 0.5), ('pop', 27.1, 0.5), ('pop', 35.7, 0.5), ('ding', 39.6, 0.5), ('sparkle', 42.8, 0.6), ('glitch', 46.0, 0.5),
+          ('crack', 49.8, 0.8), ('static', 52.0, 0.5)]
+    return 66.0, ev
+
+
+def cfg_mini(m):
+    m.epic(0.0, 2.9)
+    m.happy(2.9, 30.3, prog=(60, 57, 53, 55))
+    m.tense(30.3, 53.0, roots=(44, 44, 45, 43))
+    m.epic(53.0, 59.9)
+    m.outro(59.9, 70.0)
+    ev = [('impact', 0.0, 0.6), ('pop', 0.6, 0.5), ('whoosh', 1.2, 0.6), ('glitch', 1.8, 0.5), ('sparkle', 2.4, 0.5),
+          ('pop', 2.9, 0.5), ('thud', 6.7, 0.7), ('whoosh', 8.8, 0.6), ('ding', 10.4, 0.5), ('pop', 14.6, 0.5), ('pop', 19.5, 0.6),
+          ('pop', 22.9, 0.5), ('pop', 30.3, 0.5), ('rumble', 34.2, 0.6), ('pop', 36.8, 0.5), ('glitch', 40.1, 0.5), ('pop', 45.1, 0.5),
+          ('static', 52.0, 0.6), ('rise', 53.0, 0.6), ('impact', 56.9, 0.7)]
+    return 70.0, ev
+
+
+CFG = {'mini': cfg_mini, 'cumple': cfg_cumple, 'sahara': cfg_sahara, 'obby': cfg_obby, 'gtatrucos4': cfg_gtatrucos4, 'everest': cfg_everest, 'huracan': cfg_huracan, 'gtatrucos3': cfg_gtatrucos3, 'gtasecretos': cfg_gtasecretos, 'gtasecretosen': cfg_gtasecretosen, 'gtarico': cfg_gtarico, 'antartida': cfg_antartida, 'jupiter': cfg_jupiter, 'gtatrucos2': cfg_gtatrucos2, 'venus': cfg_venus, 'gtareal': cfg_gtareal, 'gtatrucos': cfg_gtatrucos, 'gtatipsen': cfg_gtatipsen, 'gtaleaken': cfg_gtaleaken, 'gtahoyen': cfg_gtahoyen, 'gtaflorida': cfg_gtaflorida, 'gtaeggs': cfg_gtaeggs, 'gtaleak': cfg_gtaleak, 'gtahoy': cfg_gtahoy, 'congela': cfg_congela, 'avion': cfg_avion, 'rueda': cfg_rueda, 'inventa': cfg_inventa, 'gta19': cfg_gta19, 'anios': cfg_anios, 'volcan': cfg_volcan, 'marte': cfg_marte, 'salto': cfg_salto, 'mar': cfg_mar, 'rapido': cfg_rapido, 'limites': cfg_limites, 'agua': cfg_agua, 'espacio': cfg_espacio, 'tiempo': cfg_tiempo, 'insomnio': cfg_insomnio, 'presente': cfg_presente, 'oceanos': cfg_oceanos, 'nombre': cfg_nombre, 'nivel0largo': cfg_nivel0largo, 'doble': cfg_doble, 'luna': cfg_luna, 'fuerte': cfg_fuerte, 'nivel0': cfg_nivel0, 'futuro': cfg_futuro, 'gta6': cfg_gta6, 'agujero': cfg_agujero, 'parpadeo': cfg_parpadeo, 'sol': cfg_sol, 'duplicar': cfg_duplicar, 'largo1': cfg_largo1, 'mentiras': cfg_mentiras, 'reflejo': cfg_reflejo, 'mentes': cfg_mentes, 'tierra': cfg_tierra}
 
 
 def read_wav(p):

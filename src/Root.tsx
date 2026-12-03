@@ -63,6 +63,8 @@ import {EverestShort, EverestThumb, DURATION_S as D_EVE} from './videos/everest/
 import {GtaTrucos4Short, GtaTrucos4Thumb, DURATION_S as D_GTR4} from './videos/gtatrucos4/Main';
 import {ObbyShort, ObbyThumb, DURATION_S as D_OBBY} from './videos/obby/Main';
 import {SaharaShort, SaharaThumb, DURATION_S as D_SAH} from './videos/sahara/Main';
+import {CumpleShort, CumpleThumb, DURATION_S as D_CUM} from './videos/cumple/Main';
+import {MiniShort, MiniThumb, DURATION_S as D_MINI} from './videos/mini/Main';
 import {FPS, W, H} from './fx';
 
 export const RemotionRoot: React.FC = () => (
@@ -188,6 +190,10 @@ export const RemotionRoot: React.FC = () => (
     <Still id="ObbyThumb" component={ObbyThumb} width={W} height={H} />
     <Composition id="SaharaShort" component={SaharaShort} durationInFrames={Math.round(D_SAH * FPS)} fps={FPS} width={W} height={H} />
     <Still id="SaharaThumb" component={SaharaThumb} width={W} height={H} />
+    <Composition id="CumpleShort" component={CumpleShort} durationInFrames={Math.round(D_CUM * FPS)} fps={FPS} width={W} height={H} />
+    <Still id="CumpleThumb" component={CumpleThumb} width={W} height={H} />
+    <Composition id="MiniShort" component={MiniShort} durationInFrames={Math.round(D_MINI * FPS)} fps={FPS} width={W} height={H} />
+    <Still id="MiniThumb" component={MiniThumb} width={W} height={H} />
     <Still id="CharacterTest" component={CharacterTest} width={W} height={H} />
     <Still id="CinematicTest" component={CinematicTest} width={1920} height={1080} />
   </>

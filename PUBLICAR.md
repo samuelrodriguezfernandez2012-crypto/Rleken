@@ -349,3 +349,4 @@ Ve hasta el final: el giro no te lo esperas 🤯
 ## Serie #9 — Dentro de un huracán — https://www.youtube.com/watch?v=EcwhyxQQ7iM
 ## Serie #10 — Everest — https://www.youtube.com/watch?v=BMd6xHU9xFc
 ## GTA 6 — Trucos #4 (edición dopamina) — https://www.youtube.com/watch?v=epYb1Fq4XoA
+## Obby de gravedad (cuadritos) — https://www.youtube.com/watch?v=rfNndDhNg2E

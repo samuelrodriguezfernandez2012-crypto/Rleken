@@ -352,3 +352,5 @@ Ve hasta el final: el giro no te lo esperas 🤯
 ## Obby de gravedad (cuadritos) — https://www.youtube.com/watch?v=rfNndDhNg2E
 ## Karma, cariño (frutas en la nevera) — https://www.youtube.com/watch?v=ymtKR4grpqE
 ## Serie #11 — Sáhara — https://www.youtube.com/watch?v=KuGvhPBCUUA
+## Paradoja del cumpleaños (pizarra) — https://www.youtube.com/watch?v=8HPoDDUaiYM
+## Cada día soy x10 más pequeño — https://www.youtube.com/watch?v=zhm4DO_yaFg

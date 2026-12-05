@@ -355,3 +355,4 @@ Ve hasta el final: el giro no te lo esperas 🤯
 ## Paradoja del cumpleaños (pizarra) — https://www.youtube.com/watch?v=8HPoDDUaiYM
 ## Cada día soy x10 más pequeño — https://www.youtube.com/watch?v=zhm4DO_yaFg
 ## Gravity Obby (EN) — https://www.youtube.com/watch?v=T9RasfejmLE
+## GTA 6 — 5 secretos #2 — https://www.youtube.com/watch?v=jC0sHB-cCDo

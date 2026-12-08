@@ -81,3 +81,10 @@ El espectador tiene que quedar enganchado desde el primer fotograma:
 - "La gatita de Nochebuena" (`src/videos/gatita/Main.tsx`): escenas 3D tipo Pixar animadas de verdad con IA (Canva H3 Max / vidIQ MiniMax H3),
   voces Speko por personaje (Adrian narrador, Emma gatita, Daniel abuelo), karaoke, `Dopa`, música de cajita.
 - Animales + emoción + giro final. Funciona dividirlo en PARTE 1 (cliffhanger "¿le abrirá?" + "Parte 2 mañana · suscríbete") y PARTE 2.
+
+## Serie «En este pueblo… / In this town…» (desde el 8 dic 2026) — al usuario le ENCANTA
+- Referencia: canal Rulevale ("In This Town, Everyone Can See Your Search History"). Regla absurda del pueblo + historias rápidas + giro final.
+- SIEMPRE con el kit `src/videos/pueblo/kit.tsx`: personajes de bloques 3D estilo juego de bloques (cabezas REDONDEADAS, plástico, cara pintada),
+  iglesia/escenarios de ladrillo, etiquetas flotantes sobre la cabeza, subtítulo de UNA palabra en el centro. Ejemplo: `src/videos/pueblo/Main.tsx`.
+- Voz: ElevenLabs "Adam" vía Speko (voice `pNInz6obpgDQGcFmaJgB`, allowedProviders `elevenlabs`), acelerada x1.22 con atempo. Dos versiones: EN y ES.
+- Historias originales (no copiar las del canal de referencia). Sin logo ni nombre de la marca del juego.

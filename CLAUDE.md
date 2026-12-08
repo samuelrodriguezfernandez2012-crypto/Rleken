@@ -76,3 +76,8 @@ El espectador tiene que quedar enganchado desde el primer fotograma:
 - El usuario pide más innovación en la edición y ganchos de dopamina. Usar SIEMPRE el envoltorio `Dopa` de `src/videos/dopa.tsx` en los Shorts nuevos:
   zoom de golpe en palabras clave (`punches`, con `wordTimes`), barrido con desenfoque en cada corte (`cuts`), aberración cromática + sacudida en impactos (`impacts`),
   líneas de velocidad, pegatinas emoji con rebote (`stickers`) y barra de progreso arriba. Ejemplo: `src/videos/gtatrucos4/Main.tsx`.
+
+## Formato que ENCANTA (desde el 8 dic 2026): historias emotivas 3D con IA
+- "La gatita de Nochebuena" (`src/videos/gatita/Main.tsx`): escenas 3D tipo Pixar animadas de verdad con IA (Canva H3 Max / vidIQ MiniMax H3),
+  voces Speko por personaje (Adrian narrador, Emma gatita, Daniel abuelo), karaoke, `Dopa`, música de cajita.
+- Animales + emoción + giro final. Funciona dividirlo en PARTE 1 (cliffhanger "¿le abrirá?" + "Parte 2 mañana · suscríbete") y PARTE 2.

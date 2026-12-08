@@ -356,3 +356,8 @@ Ve hasta el final: el giro no te lo esperas 🤯
 ## Cada día soy x10 más pequeño — https://www.youtube.com/watch?v=zhm4DO_yaFg
 ## Gravity Obby (EN) — https://www.youtube.com/watch?v=T9RasfejmLE
 ## GTA 6 — 5 secretos #2 — https://www.youtube.com/watch?v=jC0sHB-cCDo
+
+## La gatita de Nochebuena — Parte 1 (cliffhanger)
+- Título: La abandonaron en Nochebuena… 🥺🎄 (Parte 1) #shorts
+- Final: "¿Le abrirá la puerta? Parte 2 mañana" → la Parte 2 (escenas 3-4) se genera el 9 dic con vidIQ MiniMax H3.
+- Comentario para fijar: ¿Le abrirá la puerta? 🐱 SÍ o NO 👇 Mañana lo descubres.

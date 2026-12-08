@@ -195,7 +195,7 @@ export const GatitaP1: React.FC = () => {
       <Big t={t} at={18.0} until={21.4} y={240} size={80}>LA ÚNICA CASA<br />SIN ADORNOS</Big>
       <Big t={t} at={23.6} until={26.4} y={240} size={92} color="#fde68a">3 NAVIDADES<br />SOLO</Big>
       <Big t={t} at={27.0} until={T3} y={240} size={110}>¿LE ABRIRÁ? 😰</Big>
-      <Who t={t} />
+      {t < T3 && <Who t={t} />}
       <Captions t={t} words={w} y={1500} keys={/Nochebuena|cuatro|bajo|cero|caja|ninguna|única|tres|solo/i} hidden={end || !w.some((x) => t * 1000 >= x.start_ms - 100 && t * 1000 < x.end_ms + 900)} />
       {end && (
         <AbsoluteFill style={{justifyContent: 'center', alignItems: 'center', gap: 30}}>

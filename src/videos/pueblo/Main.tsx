@@ -86,8 +86,8 @@ const OneWord: React.FC<{t: number; words: Wd[]}> = ({t, words}) => {
   const k = easeOut(ramp(t, w.start_ms / 1000 - 0.04, w.start_ms / 1000 + 0.06));
   const money = /[$€\d]/.test(w.text);
   return (
-    <div style={{position: 'absolute', left: 0, right: 0, top: 920, textAlign: 'center', transform: `scale(${0.85 + 0.15 * k})`}}>
-      <span style={{fontFamily: F, fontWeight: 900, fontSize: 64, color: money ? '#4ade80' : '#fff', WebkitTextStroke: '9px #000', paintOrder: 'stroke fill', textShadow: '0 5px 0 #000'}}>{w.text.replace(/[,.;]$/, '')}</span>
+    <div style={{position: 'absolute', left: 0, right: 0, top: 1150, textAlign: 'center', transform: `scale(${0.85 + 0.15 * k})`}}>
+      <span style={{fontFamily: 'Baloo', fontWeight: 800, fontSize: 104, letterSpacing: 1, color: '#ecff3d', WebkitTextStroke: '8px #1c1f00', paintOrder: 'stroke fill', textShadow: '0 6px 0 #1c1f00, 0 0 18px rgba(0,0,0,0.45)'}}>{w.text.replace(/[,.;!?¿¡]/g, '').toLowerCase()}</span>
     </div>
   );
 };

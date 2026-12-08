@@ -15,12 +15,12 @@ type V3 = [number, number, number];
 
 // ---------- reparto ----------
 const L: Record<string, Look> = {
-  me: {shirt: '#2f6bff', pants: '#1d2236', hair: 'short', hairColor: '#4a2c14'},
-  dad: {shirt: '#b91c1c', pants: '#1e3a8a', hair: 'short', hairColor: '#2b1b10'},
-  mom: {shirt: '#ec4899', pants: '#111827', hair: 'long', hairColor: '#111111'},
-  kevin: {shirt: '#18181b', pants: '#3f3f46', hair: 'spiky', hairColor: '#2563eb', chain: true, glasses: true},
+  me: {shirt: '#f8fafc', jacket: '#2f6bff', pants: '#1d2236', hair: 'swoop', hairColor: '#4a2c14', iris: '#2563eb', shoes: '#f1f1f1'},
+  dad: {shirt: '#b91c1c', pants: '#1e3a8a', hair: 'short', hairColor: '#2b1b10', iris: '#3f2a14'},
+  mom: {shirt: '#ec4899', pants: '#111827', hair: 'long', hairColor: '#111111', lashes: true, iris: '#7c3a10', shoes: '#be185d'},
+  kevin: {shirt: '#18181b', jacket: '#3f3f46', pants: '#27272a', hair: 'spiky', hairColor: '#2563eb', chain: true, glasses: true, shoes: '#f5f5f5'},
   lopez: {shirt: '#15803d', pants: '#14532d', hair: 'cap', hairColor: '#6b7280', mop: true, skin: '#d9a066'},
-  grandma: {shirt: '#a21caf', pants: '#4a044e', hair: 'bun', hairColor: '#d4d4d8'},
+  grandma: {shirt: '#a21caf', pants: '#4a044e', hair: 'bun', hairColor: '#d4d4d8', lashes: true, iris: '#3b82f6'},
   priest: {shirt: '#111111', pants: '#111111', hair: 'bald', collar: true, skin: '#e8b98a'},
 };
 const P: Record<string, V3> = {
@@ -30,8 +30,8 @@ const P: Record<string, V3> = {
 const EXTRAS: {p: V3; look: Look}[] = [
   [-5.5, -4.25, '#f59e0b', 'short'], [-3.6, -4.25, '#06b6d4', 'long'], [3.6, -4.25, '#84cc16', 'spiky'], [5.6, -4.25, '#f97316', 'short'],
   [-5.6, -1.25, '#64748b', 'bun'], [-3.4, -1.25, '#eab308', 'short'], [5.8, -1.25, '#8b5cf6', 'long'],
-  [5.6, 1.75, '#0ea5e9', 'short'], [3.4, 1.75, '#f43f5e', 'cap'], [5.4, 4.75, '#fb923c', 'short'],
-].map(([x, z, c, h], i) => ({p: [x as number, 0, z as number], look: {shirt: c as string, pants: '#27272a', hair: h as Look['hair'], hairColor: ['#3b2412', '#111', '#c2410c', '#fde68a'][i % 4]}}));
+  [5.9, 1.75, '#0ea5e9', 'short'], [5.4, 4.75, '#fb923c', 'short'],
+].map(([x, z, c, h], i) => ({p: [x as number, 0, z as number], look: {shirt: c as string, pants: '#27272a', hair: (h === 'long' ? 'long' : h === 'bun' ? 'bob' : i % 2 ? 'swoop' : h) as Look['hair'], hairColor: ['#3b2412', '#111', '#c2410c', '#fde68a'][i % 4], lashes: h === 'long' || h === 'bun', iris: ['#5b3a1e', '#2563eb', '#16a34a'][i % 3]}}));
 
 const head = (p: V3, dy = 2.5): V3 => [p[0], dy, p[2]];
 const close = (p: V3, d = 2.7, side = 0.4, h = 2.7, fov = 50): Cam => ({p: [p[0] + side, h, p[2] + d], l: head(p, 2.45), fov});
@@ -114,12 +114,12 @@ const make = (lg: Lang) => {
     if (sh(T.happiest, T.priest)) { st.grandma = {jump: Math.abs(Math.sin(t * 10)) * 0.5, arm: -2.6, armL: -2.6}; }
     // el cura pasa por la caja
     const pk = ramp(t, T.priest, T.up1 + 0.3);
-    st.priest = {p: [6.2 + pk * 1.3, 0, -7.2 + pk * 1.2], walk: sh(T.priest, T.up1 + 0.3) ? Math.sin(t * 12) * 0.5 : 0, ry: sh(T.priest, T.everyone) ? 0.9 : 0};
+    st.priest = {p: [6.2 + pk * 1.3, 0, -7.2 + pk * 1.2], walk: sh(T.priest, T.up1 + 0.3) ? Math.sin(t * 18) * 0.6 : 0, ry: sh(T.priest, T.everyone) ? 0.9 : 0};
     if (sh(T.up1, T.worst)) faces.priest = 'shock';
     if (sh(T.worst, T.walked)) { faces.me = 'sad'; }
     // papa entra por la puerta
     const wk = ramp(t, T.walked, T.gasp);
-    if (sh(T.walked, T.d900)) st.dad = {p: [-0.5, 0, 12 - wk * 4], walk: Math.sin(t * 12) * 0.5, ry: Math.PI};
+    if (sh(T.walked, T.d900)) st.dad = {p: [-0.5, 0, 12 - wk * 4], walk: Math.sin(t * 18) * 0.6, ry: Math.PI};
     if (sh(T.d900, T.mom)) st.dad = {p: [-0.5, 0, 8], ry: Math.PI, arm: -2.4, armL: -2.4};
     if (sh(T.mom, T.what)) { faces.mom = sh(T.phone, T.what) ? 'smug' : 'stare'; }
     if (t >= T.phone && t < T.what) st.mom = {arm: -1.4};
@@ -129,6 +129,9 @@ const make = (lg: Lang) => {
     // en el hook (flash-forward) y en la sorpresa todos miran hacia la puerta
     const turnK = sh(T.priest, T.everyone) ? 1 : sh(T.everyone, T.worst) ? 1 - easeOut(ramp(t, T.everyone + 0.1, T.everyone + 0.7)) : 0;
     
+    // quien esta en foco (se mueve mas)
+    const focus = t < 0.75 ? 'dad' : t < T.church ? 'me' : t < T.kevin ? 'all' : t < T.janitor ? 'kevin' : t < T.grandma ? 'lopez' : t < T.priest ? 'grandma' : t < T.everyone ? 'priest' : t < T.worst ? 'all' : t < T.walked ? 'me' : t < T.mom ? 'dad' : t < T.dropping ? 'mom' : t < T.me ? 'both' : t < T.owe ? 'me' : t < T.what ? 'kevin' : 'all';
+    const act = (n: string) => (focus === n || (focus === 'both' && (n === 'dad' || n === 'mom')) ? 1 : focus === 'all' ? 0.55 : 0.25);
     // ---------- plano segun el momento ----------
     let cam: Cam;
     const dadPos: V3 = (st.dad?.p ?? P.dad);
@@ -137,7 +140,7 @@ const make = (lg: Lang) => {
     else if (t < T.today) cam = mixT({p: [0, 7.5, 13], l: [0, 1.5, -2], fov: 50}, {p: [0, 5.5, 10.5], l: [0, 2, -2], fov: 50}, 0.75, T.today);
     else if (t < T.church) cam = mixT(close(P.mom, 4.0, 0, 2.8, 42), close(P.mom, 3.5, 0, 2.8, 42), T.today, T.church);
     else if (t < T.kevin) cam = mixT({p: [0, 3.5, 12], l: [0, 3, -8], fov: 55}, {p: [0, 4, 9], l: [0, 3.5, -8], fov: 55}, T.church, T.kevin);
-    else if (t < T.janitor) cam = mixT(close(P.kevin, 2.5, -0.3), close(P.kevin, 2.0, -0.2), T.kevin, T.janitor);
+    else if (t < T.janitor) cam = mixT(close(P.kevin, 3.0, -0.3), close(P.kevin, 2.5, -0.2), T.kevin, T.janitor);
     else if (t < T.grandma) cam = mixT(close(P.lopez, 3.9, -1.2), close(P.lopez, 3.0, -0.8), T.janitor, T.grandma);
     else if (t < T.priest) cam = mixT(close(P.grandma, 3.6, 0.8), close(P.grandma, 2.8, 0.4), T.grandma, T.priest);
     else if (t < T.everyone) cam = mixT({p: [9.2, 3.2, -2.4], l: [7.0, 2.2, -6.8], fov: 50}, {p: [9.0, 3.0, -3.2], l: [7.2, 2.2, -6.6], fov: 46}, T.priest, T.everyone);
@@ -148,9 +151,13 @@ const make = (lg: Lang) => {
     else if (t < T.dropping) cam = mixT(close(P.mom, 2.4, -0.4), close(P.mom, 1.9, -0.2), T.mom, T.dropping);
     else if (t < T.me) cam = mixT({p: [-5.1, 3.1, 6.8], l: [-5.1, 2.8, 1.75], fov: 50}, {p: [-5.1, 3.1, 6.2], l: [-5.1, 2.8, 1.75], fov: 50}, T.dropping, T.me);
     else if (t < T.owe) cam = mixT(close(P.me, 2.5, 0.3, 2.4), close(P.me, 2.0, 0.1, 2.2), T.me, T.owe);
-    else if (t < T.what) cam = close(P.kevin, 2.2, -0.3);
+    else if (t < T.what) cam = close(P.kevin, 2.7, -0.3);
     else cam = mixT({p: [0, 7, 14], l: [0, 1.5, -2], fov: 50}, {p: [0, 6, 12], l: [0, 2, -2], fov: 50}, T.what, DUR);
 
+    {
+      const z = Math.floor(t / 0.85) % 2 ? 0.86 : 1;
+      cam = {p: [cam.p[0] + Math.sin(t * 2.1) * 0.05, cam.p[1] + Math.sin(t * 2.7) * 0.04, cam.p[2]], l: cam.l, fov: (cam.fov ?? 45) * z};
+    }
     // papa sentado en su sitio salvo cuando entra
     const dadP: V3 = t < 0.75 ? [-0.5, 0, 8] : dadPos;
     const dadRy = t < 0.75 ? Math.PI : st.dad?.ry ?? 0;
@@ -167,14 +174,14 @@ const make = (lg: Lang) => {
     const scene = (
       <World cam={cam}>
         <Church />
-        {EXTRAS.map((e, i) => <Blocky key={i} look={e.look} p={e.p} face={crowdFace} ry={Math.PI * turnK} headY={Math.sin(t * 2 + i) * 0.08} />)}
-        <Blocky look={L.me} p={P.me} face={faces.me} {...st.me} ry={Math.PI * turnK} />
-        <Blocky look={L.mom} p={P.mom} face={faces.mom} {...st.mom} ry={Math.PI * turnK} />
-        <Blocky look={L.dad} p={dadP} face={faces.dad} {...st.dad} ry={facingDad ? 0 : dadRy} />
-        <Blocky look={L.kevin} p={P.kevin} face={faces.kevin} {...st.kevin} ry={Math.PI * turnK} />
-        <Blocky look={L.grandma} p={P.grandma} face={faces.grandma} {...st.grandma} ry={Math.PI * turnK} />
-        <Blocky look={L.lopez} p={P.lopez} face={faces.lopez} {...st.lopez} ry={turnK > 0 ? Math.PI * turnK : -0.4} />
-        <Blocky look={L.priest} p={st.priest.p ?? P.priest} face={faces.priest} walk={st.priest.walk} ry={st.priest.ry} />
+        {EXTRAS.map((e, i) => <Blocky key={i} look={e.look} p={e.p} face={crowdFace} t={t} act={focus === 'all' ? 0.6 : 0.3} ph={i * 1.3} ry={Math.PI * turnK} headY={Math.sin(t * 2 + i) * 0.08} />)}
+        <Blocky look={L.me} p={P.me} face={faces.me} t={t} act={act('me')} ph={0.0} {...st.me} ry={Math.PI * turnK} />
+        <Blocky look={L.mom} p={P.mom} face={faces.mom} t={t} act={act('mom')} ph={1.7} {...st.mom} ry={Math.PI * turnK} />
+        <Blocky look={L.dad} p={dadP} face={faces.dad} t={t} act={act('dad')} ph={4.1} {...st.dad} ry={facingDad ? 0 : dadRy} />
+        <Blocky look={L.kevin} p={P.kevin} face={faces.kevin} t={t} act={act('kevin')} ph={3.4} {...st.kevin} ry={Math.PI * turnK} />
+        <Blocky look={L.grandma} p={P.grandma} face={faces.grandma} t={t} act={act('grandma')} ph={5.1} {...st.grandma} ry={Math.PI * turnK} />
+        <Blocky look={L.lopez} p={P.lopez} face={faces.lopez} t={t} act={act('lopez')} ph={6.8} {...st.lopez} ry={turnK > 0 ? Math.PI * turnK : -0.4} />
+        <Blocky look={L.priest} p={st.priest.p ?? P.priest} face={faces.priest} t={t} act={act('priest')} ph={2.9} walk={st.priest.walk} ry={st.priest.ry} />
       </World>
     );
     const priestP = st.priest.p ?? P.priest;

@@ -1641,6 +1641,8 @@ def _cfg_pueblo(m, name):
            ('heartbeat', T['walk'] + 0.4, 0.6), ('heartbeat', T['walk'] + 1.3, 0.7), ('impact', T['d900'], 1.0), ('coin', T['d900'] + 0.05, 0.8),
            ('glitch', T['d400'], 0.6), ('thud', T['d400'] + 0.6, 0.6), ('thud', T['d0'], 0.9), ('rise', T['drop'] + 1.5, 0.5),
            ('screech', T['m40'], 0.6), ('impact', T['m40'], 0.7), ('pop', T['what'], 0.6), ('ding', T['what'] + 0.3, 0.5)]
+    hu = at('HUSS')
+    ev += [('whoosh', hu - 0.25, 0.5), ('impact', hu, 0.6)]
     return dur, ev
 
 

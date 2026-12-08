@@ -96,6 +96,9 @@ const make = (lg: Lang) => {
   const T = timesOf(lg);
   const last = lg.words[lg.words.length - 1].end_ms / 1000;
   const DUR = Math.ceil((last + 2.6) * 10) / 10;
+  // "huss huss" del protagonista a camara
+  const HU = lg.words.find((w) => w.text.startsWith('HUSS'))!.start_ms / 1000 - 0.3;
+  const HE = last + 0.35;
   const m = lg.money;
 
   const Short: React.FC = () => {
@@ -125,12 +128,14 @@ const make = (lg: Lang) => {
     if (t >= T.phone && t < T.what) st.mom = {arm: -1.4};
     if (sh(T.dropping, T.me)) { faces.dad = t > T.d0 ? 'shock' : 'sad'; }
     if (t >= T.me) { faces.me = t > T.m40 ? 'shock' : 'stare'; st.me = {headX: -0.35 * loc(T.looked, T.looked + 0.3)}; }
+    const huss = t >= HU && t < HE;
+    if (huss) { faces.me = 'grin'; st.me = {jump: Math.abs(Math.sin(t * 9)) * 0.35, arm: -0.9 + Math.sin(t * 14) * 0.5, armL: -0.9 - Math.sin(t * 14) * 0.5, headX: Math.sin(t * 12) * 0.25}; }
     if (t >= T.owe && t < T.what) { faces.kevin = 'smug'; st.kevin = {arm: -2.2 + Math.sin(t * 10) * 0.3}; }
     // en el hook (flash-forward) y en la sorpresa todos miran hacia la puerta
     const turnK = sh(T.priest, T.everyone) ? 1 : sh(T.everyone, T.worst) ? 1 - easeOut(ramp(t, T.everyone + 0.1, T.everyone + 0.7)) : 0;
     
     // quien esta en foco (se mueve mas)
-    const focus = t < 0.75 ? 'dad' : t < T.church ? 'me' : t < T.kevin ? 'all' : t < T.janitor ? 'kevin' : t < T.grandma ? 'lopez' : t < T.priest ? 'grandma' : t < T.everyone ? 'priest' : t < T.worst ? 'all' : t < T.walked ? 'me' : t < T.mom ? 'dad' : t < T.dropping ? 'mom' : t < T.me ? 'both' : t < T.owe ? 'me' : t < T.what ? 'kevin' : 'all';
+    const focus = t < 0.75 ? 'dad' : t < T.church ? 'me' : t < T.kevin ? 'all' : t < T.janitor ? 'kevin' : t < T.grandma ? 'lopez' : t < T.priest ? 'grandma' : t < T.everyone ? 'priest' : t < T.worst ? 'all' : t < T.walked ? 'me' : t < T.mom ? 'dad' : t < T.dropping ? 'mom' : t < T.me ? 'both' : t < T.owe ? 'me' : t < T.what ? 'kevin' : huss ? 'me' : 'all';
     const act = (n: string) => (focus === n || (focus === 'both' && (n === 'dad' || n === 'mom')) ? 1 : focus === 'all' ? 0.55 : 0.25);
     // ---------- plano segun el momento ----------
     let cam: Cam;
@@ -152,6 +157,7 @@ const make = (lg: Lang) => {
     else if (t < T.me) cam = mixT({p: [-5.1, 3.1, 6.8], l: [-5.1, 2.8, 1.75], fov: 50}, {p: [-5.1, 3.1, 6.2], l: [-5.1, 2.8, 1.75], fov: 50}, T.dropping, T.me);
     else if (t < T.owe) cam = mixT(close(P.me, 3.0, 0.3, 2.4), close(P.me, 2.6, 0.1, 2.2), T.me, T.owe);
     else if (t < T.what) cam = close(P.kevin, 2.7, -0.3);
+    else if (huss) cam = mixT(close(P.me, 3.6, 0, 2.3, 48), close(P.me, 3.0, 0, 2.3, 48), HU, HE);
     else cam = mixT({p: [0, 7, 14], l: [0, 1.5, -2], fov: 50}, {p: [0, 6, 12], l: [0, 2, -2], fov: 50}, T.what, DUR);
 
     {
@@ -214,8 +220,8 @@ const make = (lg: Lang) => {
     );
 
     // ---------- efectos ----------
-    const cuts = [0.75, T.today, T.church, T.kevin, T.janitor, T.grandma, T.priest, T.everyone, T.worst, T.walked, T.d900, T.mom, T.dropping, T.me, T.owe, T.what];
-    const punches = [0.02, T.cash1, T.m42, T.g11, T.up1, T.gasp, T.d900, T.d400, T.d200, T.d0, T.m40];
+    const cuts = [0.75, T.today, T.church, T.kevin, T.janitor, T.grandma, T.priest, T.everyone, T.worst, T.walked, T.d900, T.mom, T.dropping, T.me, T.owe, T.what, HU, HE];
+    const punches = [0.02, T.cash1, T.m42, T.g11, T.up1, T.gasp, T.d900, T.d400, T.d200, T.d0, T.m40, HU + 0.3];
     const impacts = [0.02, T.d900, T.d0, T.m40];
     const stickers: Sticker[] = [
       {at: T.cash1 + 0.2, e: '🤡', x: 780, y: 520, s: 0.8}, {at: T.m42 + 0.2, e: '🤑', x: 120, y: 520, s: 0.8}, {at: T.g11 + 0.3, e: '👵', x: 800, y: 560, s: 0.7},
@@ -242,7 +248,13 @@ const make = (lg: Lang) => {
         {/* titulo de la serie */}
         {t < T.church && <div style={{position: 'absolute', left: 0, right: 0, top: 170, textAlign: 'center', fontFamily: F, fontWeight: 900, fontSize: 82, color: '#fff', WebkitTextStroke: '8px #000', paintOrder: 'stroke fill', transform: `scale(${t < 0.12 ? 1.5 - t * 4 : 1})`}}>{lg.hook}</div>}
         <OneWord t={t} words={lg.words} />
-        {t >= T.what && (
+        {huss && (
+          <div style={{position: 'absolute', left: 140, right: 140, top: 230, background: '#fff', border: '10px solid #000', borderRadius: 60, padding: '26px 20px', textAlign: 'center', fontFamily: F, fontWeight: 900, fontSize: 80, lineHeight: 1, color: '#111', transform: `scale(${easeOut(ramp(t, HU, HU + 0.2))}) rotate(${Math.sin(t * 20) * 3}deg)`}}>
+            HUSS HUSS<br />HUSSS HUSSS!
+            <div style={{position: 'absolute', left: '46%', bottom: -58, width: 0, height: 0, borderLeft: '34px solid transparent', borderRight: '34px solid transparent', borderTop: '58px solid #000'}} />
+          </div>
+        )}
+        {t >= T.what && !huss && (
           <AbsoluteFill style={{justifyContent: 'center', alignItems: 'center'}}>
             <div style={{fontFamily: F, fontWeight: 900, fontSize: 96, color: '#fff', textAlign: 'center', lineHeight: 1.05, WebkitTextStroke: '8px #000', paintOrder: 'stroke fill', textShadow: '0 10px 0 #000', transform: `scale(${0.6 + 0.4 * easeOut(ramp(t, T.what, T.what + 0.25))})`, marginTop: -300}}>
               {lg.end[0]}<br />{lg.end[1]}

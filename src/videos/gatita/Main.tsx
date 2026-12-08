@@ -161,3 +161,58 @@ export const GatitaThumb: React.FC = () => {
     </AbsoluteFill>
   );
 };
+
+/** PARTE 1 (cliffhanger): acaba en "¿le abrirá?" y promete la parte 2 */
+export const P1_DURATION_S = 34;
+export const GatitaP1: React.FC = () => {
+  loadFonts();
+  const t = useCurrentFrame() / FPS;
+  const shots: Shot[] = [...SHOTS.filter((s) => s.at < T3), {clip: 'c2', src: 8.6, at: T3, end: P1_DURATION_S, z: 1.25, z2: 1.6, cy: 45}];
+  const cuts = shots.slice(1).map((s) => s.at);
+  const w = (words as {text: string; start_ms: number; end_ms: number; v: number}[]).filter((x) => x.start_ms < T3 * 1000);
+  const punches = wordTimes(w, /Nochebuena|Cuatro|caja|Hola|ninguna|única|solo/i);
+  const end = t >= T3;
+  return (
+    <AbsoluteFill style={{background: '#000'}}>
+      <Audio src={staticFile('gatita1/mezcla.wav')} />
+      <Dopa t={t} dur={P1_DURATION_S} cuts={cuts} punches={[...punches, T3 + 0.1]} impacts={[0.02, 0.55, 14.0, T3]}
+        stickers={[{at: 8.2, e: '🥺', x: 780, y: 600, s: 0.8}, {at: 14.1, e: '💔', x: 140, y: 700, s: 0.8}, {at: 23.0, e: '😢', x: 800, y: 560, s: 0.7}]}
+        bar="#fb923c">
+        <AbsoluteFill>
+          {shots.map((s, i) => (
+            <Sequence key={i} from={Math.round(s.at * FPS)} durationInFrames={Math.max(1, Math.round((s.end - s.at) * FPS))}>
+              <Clip s={s} />
+            </Sequence>
+          ))}
+          <Snow t={t} o={0.7} />
+          <AbsoluteFill style={{background: end ? 'rgba(0,0,0,0.45)' : 'radial-gradient(ellipse at center, rgba(0,0,0,0) 55%, rgba(0,0,0,0.55) 100%)'}} />
+        </AbsoluteFill>
+      </Dopa>
+      <Big t={t} at={0} until={1.1} size={108}>LA ABANDONARON<br />EN NOCHEBUENA</Big>
+      <Big t={t} at={1.1} until={3.6} y={230} size={150} color="#7dd3fc">-4 °C ❄️</Big>
+      <Big t={t} at={3.6} until={7.6} y={240} size={74}>Y lo que pasó después…<br />nadie lo esperaba</Big>
+      <Big t={t} at={10.4} until={15.7} y={240} size={86}>0 PUERTAS<br />ABIERTAS 🚪</Big>
+      <Big t={t} at={18.0} until={21.4} y={240} size={80}>LA ÚNICA CASA<br />SIN ADORNOS</Big>
+      <Big t={t} at={23.6} until={26.4} y={240} size={92} color="#fde68a">3 NAVIDADES<br />SOLO</Big>
+      <Big t={t} at={27.0} until={T3} y={240} size={110}>¿LE ABRIRÁ? 😰</Big>
+      <Who t={t} />
+      <Captions t={t} words={w} y={1500} keys={/Nochebuena|cuatro|bajo|cero|caja|ninguna|única|tres|solo/i} hidden={end || !w.some((x) => t * 1000 >= x.start_ms - 100 && t * 1000 < x.end_ms + 900)} />
+      {end && (
+        <AbsoluteFill style={{justifyContent: 'center', alignItems: 'center', gap: 30}}>
+          <div style={{fontFamily: F, fontWeight: 900, fontSize: 104, color: '#fff', textAlign: 'center', WebkitTextStroke: '6px #000', paintOrder: 'stroke fill', textShadow: '0 10px 0 #000', transform: `scale(${1.4 - 0.4 * easeOut(ramp(t, T3, T3 + 0.2))})`}}>
+            ¿LE ABRIRÁ<br />LA PUERTA?
+          </div>
+          <div style={{fontFamily: F, fontWeight: 900, fontSize: 64, color: '#111', background: '#fb923c', padding: '14px 34px', borderRadius: 22, border: '6px solid #111', opacity: ramp(t, T3 + 0.6, T3 + 0.9)}}>
+            PARTE 2 MAÑANA 🎄
+          </div>
+          <div style={{fontFamily: F, fontWeight: 900, fontSize: 56, color: '#fff', background: '#e11d48', padding: '14px 34px', borderRadius: 60, opacity: ramp(t, T3 + 1.2, T3 + 1.5), transform: `scale(${t > T3 + 2.2 && t < T3 + 2.5 ? 0.9 : 1})`}}>
+            ▶ SUSCRÍBETE PARA VERLA
+          </div>
+          <div style={{fontFamily: F, fontWeight: 900, fontSize: 52, color: '#fde68a', WebkitTextStroke: '4px #000', paintOrder: 'stroke fill', textAlign: 'center', opacity: ramp(t, T3 + 1.8, T3 + 2.1)}}>
+            Comenta: ¿sí o no? 👇
+          </div>
+        </AbsoluteFill>
+      )}
+    </AbsoluteFill>
+  );
+};

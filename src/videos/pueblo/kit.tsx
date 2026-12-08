@@ -2,6 +2,10 @@ import React, {useMemo} from 'react';
 import * as THREE from 'three';
 import {ThreeCanvas} from '@remotion/three';
 import {useThree} from '@react-three/fiber';
+import {RoundedBoxGeometry} from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
+
+const geoCache = new Map<string, THREE.BufferGeometry>();
+const rbox = (a: [number, number, number], r = 0.07) => { const k = a.join(',') + r; if (!geoCache.has(k)) geoCache.set(k, new RoundedBoxGeometry(a[0], a[1], a[2], 4, Math.min(r, Math.min(...a) / 2 - 0.001))); return geoCache.get(k)!; };
 
 /** Kit «En este pueblo…»: mundo 3D de bloques (estilo juego de bloques, original) */
 export const W = 1080, H = 1920;
@@ -61,12 +65,12 @@ export type Look = {skin?: string; shirt: string; pants: string; hair: Hair; hai
 export const Blocky: React.FC<{look: Look; p: [number, number, number]; ry?: number; face?: Face; headY?: number; headX?: number; arm?: number; armL?: number; bob?: number; jump?: number; walk?: number; s?: number}> = ({look, p, ry = 0, face = 'smile', headY = 0, headX = 0, arm = 0, armL = 0, bob = 0, jump = 0, walk = 0, s = 1}) => {
   const skin = look.skin ?? '#f6d7b0', hc = look.hairColor ?? '#3b2412';
   const fmat = useMemo(() => {
-    const side = new THREE.MeshStandardMaterial({color: skin, roughness: 0.7});
-    const front = new THREE.MeshStandardMaterial({map: faceTex(face), roughness: 0.7});
+    const side = new THREE.MeshStandardMaterial({color: skin, roughness: 0.45});
+    const front = new THREE.MeshStandardMaterial({map: faceTex(face), roughness: 0.45});
     return [side, side, side, side, front, side];
   }, [face, skin]);
   const Box: React.FC<{a: [number, number, number]; at: [number, number, number]; c: string; r?: number}> = ({a, at, c, r = 0.7}) => (
-    <mesh position={at} castShadow receiveShadow><boxGeometry args={a} /><meshStandardMaterial color={c} roughness={r} /></mesh>
+    <mesh position={at} geometry={rbox(a)} castShadow receiveShadow><meshStandardMaterial color={c} roughness={r * 0.65} /></mesh>
   );
   return (
     <group position={[p[0], p[1] + bob + jump, p[2]]} rotation={[0, ry, 0]} scale={s}>
@@ -86,7 +90,7 @@ export const Blocky: React.FC<{look: Look; p: [number, number, number]; ry?: num
       </group>
       {/* cabeza */}
       <group position={[0, 2.0, 0]} rotation={[headX, headY, 0]}>
-        <mesh position={[0, 0.5, 0]} material={fmat} castShadow><boxGeometry args={[0.9, 0.9, 0.9]} /></mesh>
+        <mesh position={[0, 0.5, 0]} material={fmat} geometry={rbox([0.92, 0.9, 0.92], 0.34)} castShadow />
         {look.glasses && <Box a={[0.8, 0.16, 0.05]} at={[0, 0.62, 0.47]} c="#0b0b0b" r={0.1} />}
         {look.hair === 'spiky' && [-0.3, -0.1, 0.1, 0.3].map((x, i) => <mesh key={i} position={[x, 1.02 + (i % 2) * 0.05, -0.05]} rotation={[0.3, 0, (x) * 0.8]} castShadow><coneGeometry args={[0.2, 0.55, 4]} /><meshStandardMaterial color={hc} /></mesh>)}
         {look.hair !== 'bald' && look.hair !== 'cap' && <Box a={[0.96, 0.22, 0.96]} at={[0, 0.98, 0]} c={hc} />}

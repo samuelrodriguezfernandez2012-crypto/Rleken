@@ -86,8 +86,8 @@ const OneWord: React.FC<{t: number; words: Wd[]}> = ({t, words}) => {
   const k = easeOut(ramp(t, w.start_ms / 1000 - 0.04, w.start_ms / 1000 + 0.06));
   const money = /[$€\d]/.test(w.text);
   return (
-    <div style={{position: 'absolute', left: 0, right: 0, top: 1240, textAlign: 'center', transform: `scale(${0.8 + 0.2 * k})`}}>
-      <span style={{fontFamily: F, fontWeight: 900, fontSize: money ? 110 : 96, color: money ? '#4ade80' : '#fff', WebkitTextStroke: '12px #000', paintOrder: 'stroke fill', textShadow: '0 8px 0 #000'}}>{w.text.replace(/[,.;]$/, '')}</span>
+    <div style={{position: 'absolute', left: 0, right: 0, top: 920, textAlign: 'center', transform: `scale(${0.85 + 0.15 * k})`}}>
+      <span style={{fontFamily: F, fontWeight: 900, fontSize: 64, color: money ? '#4ade80' : '#fff', WebkitTextStroke: '9px #000', paintOrder: 'stroke fill', textShadow: '0 5px 0 #000'}}>{w.text.replace(/[,.;]$/, '')}</span>
     </div>
   );
 };
@@ -247,13 +247,7 @@ const make = (lg: Lang) => {
         </Dopa>
         {/* titulo de la serie */}
         {t < T.church && <div style={{position: 'absolute', left: 0, right: 0, top: 170, textAlign: 'center', fontFamily: F, fontWeight: 900, fontSize: 82, color: '#fff', WebkitTextStroke: '8px #000', paintOrder: 'stroke fill', transform: `scale(${t < 0.12 ? 1.5 - t * 4 : 1})`}}>{lg.hook}</div>}
-        <OneWord t={t} words={lg.words} />
-        {huss && (
-          <div style={{position: 'absolute', left: 140, right: 140, top: 230, background: '#fff', border: '10px solid #000', borderRadius: 60, padding: '26px 20px', textAlign: 'center', fontFamily: F, fontWeight: 900, fontSize: 80, lineHeight: 1, color: '#111', transform: `scale(${easeOut(ramp(t, HU, HU + 0.2))}) rotate(${Math.sin(t * 20) * 3}deg)`}}>
-            HUSS HUSS<br />HUSSS HUSSS!
-            <div style={{position: 'absolute', left: '46%', bottom: -58, width: 0, height: 0, borderLeft: '34px solid transparent', borderRight: '34px solid transparent', borderTop: '58px solid #000'}} />
-          </div>
-        )}
+        {(t < T.what || huss) && <OneWord t={t} words={lg.words} />}
         {t >= T.what && !huss && (
           <AbsoluteFill style={{justifyContent: 'center', alignItems: 'center'}}>
             <div style={{fontFamily: F, fontWeight: 900, fontSize: 96, color: '#fff', textAlign: 'center', lineHeight: 1.05, WebkitTextStroke: '8px #000', paintOrder: 'stroke fill', textShadow: '0 10px 0 #000', transform: `scale(${0.6 + 0.4 * easeOut(ramp(t, T.what, T.what + 0.25))})`, marginTop: -300}}>

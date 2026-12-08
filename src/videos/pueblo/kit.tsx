@@ -39,57 +39,74 @@ export const woodTex = (rep: [number, number]) => cached('wood' + rep, () => can
 }, rep));
 
 export type Face = 'smile' | 'grin' | 'shock' | 'frown' | 'smug' | 'angry' | 'sad' | 'stare';
-/** cara pintada estilo juego de bloques: ojos grandes con contorno y brillo, cejas, pestañas, boca con dientes */
-const faceTex = (f: Face, skin: string, lashes: boolean, iris: string) => cached(['face', f, skin, lashes, iris].join(), () => canvasTex(512, 512, (c) => {
-  c.fillStyle = skin; c.fillRect(0, 0, 512, 512);
-  const ey = 214, open = f === 'shock' ? 1.25 : f === 'stare' ? 0.32 : f === 'smug' ? 0.7 : f === 'angry' ? 0.8 : 1;
+/** cara pintada (estilo clasico de juego de bloques): textura 1024x512 que envuelve la cabeza cilindrica; la cara va en el centro */
+const faceTex = (f: Face, skin: string, lashes: boolean, iris: string) => cached(['face2', f, skin, lashes, iris].join(), () => canvasTex(1024, 512, (c) => {
+  c.fillStyle = skin; c.fillRect(0, 0, 1024, 512);
+  const cx = 512, ey = 236, open = f === 'shock' ? 1.3 : f === 'stare' ? 0.45 : f === 'smug' ? 0.75 : 1;
   const eye = (x: number) => {
-    const rw = 44, rh = 56 * open;
-    c.fillStyle = '#fff'; c.strokeStyle = '#111'; c.lineWidth = 9;
+    const rw = 30, rh = 26 * open + 6;
+    c.fillStyle = '#fff'; c.strokeStyle = '#111'; c.lineWidth = 6;
     c.beginPath(); c.ellipse(x, ey, rw, rh, 0, 0, 7); c.fill(); c.stroke();
-    c.save(); c.beginPath(); c.ellipse(x, ey, rw - 4, rh - 4, 0, 0, 7); c.clip();
-    c.fillStyle = iris; c.beginPath(); c.ellipse(x + 4, ey + 6 * open, 30, 40 * Math.max(open, 0.6), 0, 0, 7); c.fill();
-    c.fillStyle = '#0a0a0a'; c.beginPath(); c.ellipse(x + 4, ey + 8 * open, 18, 26 * Math.max(open, 0.6), 0, 0, 7); c.fill();
-    c.fillStyle = '#fff'; c.beginPath(); c.ellipse(x - 10, ey - 18 * open, 11, 14, -0.4, 0, 7); c.fill();
-    c.beginPath(); c.arc(x + 16, ey + 22 * open, 6, 0, 7); c.fill();
-    c.restore();
-    if (f === 'smug' || f === 'angry' || f === 'stare') { c.fillStyle = skin; c.fillRect(x - 52, ey - 70, 104, 70 - 56 * open + (f === 'stare' ? 4 : 18)); c.strokeStyle = '#111'; c.lineWidth = 9; c.beginPath(); c.moveTo(x - 46, ey - 56 * open + (f === 'stare' ? 4 : 18)); c.lineTo(x + 46, ey - 56 * open + (f === 'stare' ? 4 : 18)); c.stroke(); }
-    if (lashes) { c.strokeStyle = '#111'; c.lineWidth = 8; c.lineCap = 'round'; const s = x < 256 ? -1 : 1; for (let i = 0; i < 3; i++) { c.beginPath(); c.moveTo(x + s * (20 + i * 12), ey - rh + 6 + i * 10); c.lineTo(x + s * (34 + i * 16), ey - rh - 12 + i * 10); c.stroke(); } }
+    c.fillStyle = iris === '#5b3a1e' ? '#111' : iris; c.beginPath(); c.arc(x + (f === 'smug' ? 8 : 3), ey + 2, 13 * Math.min(1, open + 0.2), 0, 7); c.fill();
+    c.fillStyle = '#111'; c.beginPath(); c.arc(x + (f === 'smug' ? 8 : 3), ey + 2, 8 * Math.min(1, open + 0.2), 0, 7); c.fill();
+    c.fillStyle = '#fff'; c.beginPath(); c.arc(x - 4, ey - 6, 4, 0, 7); c.fill();
+    if (f === 'smug' || f === 'stare' || f === 'angry') { c.fillStyle = skin; c.fillRect(x - 36, ey - 40, 72, 40 - rh * 0.35); c.strokeStyle = '#111'; c.lineWidth = 6; c.beginPath(); c.moveTo(x - 32, ey - rh * 0.35); c.lineTo(x + 32, ey - rh * 0.35); c.stroke(); }
+    if (lashes) { c.lineWidth = 5; c.lineCap = 'round'; const sd = x < cx ? -1 : 1; c.beginPath(); c.moveTo(x + sd * 22, ey - rh + 4); c.lineTo(x + sd * 38, ey - rh - 8); c.stroke(); }
   };
-  eye(168); eye(344);
-  const brow = (x: number, a: number, dy = 0) => { c.save(); c.translate(x, ey - 92 + dy); c.rotate(a); c.fillStyle = '#2a1a10'; c.beginPath(); c.ellipse(0, 0, 46, 11, 0, 0, 7); c.fill(); c.restore(); };
-  const bs = (x: number) => x < 256 ? 1 : -1;
-  for (const x of [168, 344]) {
-    const k = bs(x);
-    if (f === 'angry') brow(x, 0.38 * k, 18); else if (f === 'sad') brow(x, -0.32 * k, 0); else if (f === 'shock') brow(x, -0.12 * k, -22); else if (f === 'smug') brow(x, x < 256 ? 0.25 : -0.1, x < 256 ? 14 : -10); else brow(x, -0.08 * k, -6);
+  eye(cx - 58); eye(cx + 58);
+  const brow = (x: number, a: number, dy = 0) => { c.save(); c.translate(x, ey - 52 + dy); c.rotate(a); c.fillStyle = '#2a1a10'; c.fillRect(-26, -4, 52, 8); c.restore(); };
+  for (const x of [cx - 58, cx + 58]) {
+    const k = x < cx ? 1 : -1;
+    if (f === 'angry') brow(x, 0.4 * k, 10); else if (f === 'sad') brow(x, -0.35 * k); else if (f === 'shock') brow(x, -0.1 * k, -14); else if (f === 'smug') brow(x, x < cx ? 0.2 : -0.15, x < cx ? 8 : -8); else brow(x, 0, -4);
   }
-  c.fillStyle = 'rgba(255,110,120,0.42)'; c.beginPath(); c.ellipse(110, 320, 36, 22, 0, 0, 7); c.ellipse(402, 320, 36, 22, 0, 0, 7); c.fill();
-  c.lineWidth = 12; c.lineCap = 'round'; c.strokeStyle = '#111';
-  const my = 340;
-  if (f === 'smile') { c.beginPath(); c.arc(256, my - 30, 64, 0.18 * Math.PI, 0.82 * Math.PI); c.stroke(); }
-  if (f === 'grin') { c.fillStyle = '#5a0f1c'; c.beginPath(); c.moveTo(166, my - 12); c.quadraticCurveTo(256, my + 150, 346, my - 12); c.closePath(); c.fill(); c.stroke(); c.fillStyle = '#fff'; c.fillRect(184, my - 8, 144, 24); c.fillStyle = '#ff6f8a'; c.beginPath(); c.ellipse(256, my + 70, 46, 20, 0, 0, 7); c.fill(); }
-  if (f === 'shock') { c.fillStyle = '#3b0a12'; c.beginPath(); c.ellipse(256, my + 30, 42, 58, 0, 0, 7); c.fill(); c.stroke(); c.fillStyle = '#fff'; c.fillRect(226, my - 22, 60, 14); }
-  if (f === 'frown' || f === 'sad') { c.beginPath(); c.arc(256, my + 70, 60, 1.22 * Math.PI, 1.78 * Math.PI); c.stroke(); }
-  if (f === 'smug') { c.beginPath(); c.moveTo(196, my + 14); c.quadraticCurveTo(280, my + 40, 330, my - 18); c.stroke(); }
-  if (f === 'angry') { c.fillStyle = '#5a0f1c'; c.beginPath(); c.ellipse(256, my + 22, 56, 18, 0, 0, 7); c.fill(); c.stroke(); c.fillStyle = '#fff'; c.fillRect(214, my + 10, 84, 10); }
-  if (f === 'stare') { c.beginPath(); c.moveTo(214, my + 20); c.lineTo(298, my + 20); c.stroke(); }
+  c.lineWidth = 7; c.lineCap = 'round'; c.strokeStyle = '#111';
+  const my = 330;
+  if (f === 'smile') { c.beginPath(); c.arc(cx, my - 30, 34, 0.2 * Math.PI, 0.8 * Math.PI); c.stroke(); }
+  if (f === 'grin') { c.fillStyle = '#4a0d18'; c.beginPath(); c.moveTo(cx - 48, my - 14); c.quadraticCurveTo(cx, my + 70, cx + 48, my - 14); c.closePath(); c.fill(); c.stroke(); c.fillStyle = '#fff'; c.fillRect(cx - 36, my - 12, 72, 12); }
+  if (f === 'shock') { c.fillStyle = '#3b0a12'; c.beginPath(); c.ellipse(cx, my + 4, 20, 28, 0, 0, 7); c.fill(); c.stroke(); }
+  if (f === 'frown' || f === 'sad') { c.beginPath(); c.arc(cx, my + 34, 30, 1.25 * Math.PI, 1.75 * Math.PI); c.stroke(); }
+  if (f === 'smug') { c.beginPath(); c.moveTo(cx - 26, my); c.quadraticCurveTo(cx + 12, my + 10, cx + 36, my - 14); c.stroke(); }
+  if (f === 'angry') { c.beginPath(); c.moveTo(cx - 26, my + 6); c.lineTo(cx + 26, my); c.stroke(); }
+  if (f === 'stare') { c.beginPath(); c.moveTo(cx - 20, my); c.lineTo(cx + 20, my); c.stroke(); }
+}));
+
+/** cabeza cilindrica con bordes redondeados (torno). u=0.5 mira hacia +z */
+const headGeo = (() => {
+  const pts: THREE.Vector2[] = [];
+  const R = 0.38, Hh = 0.37, r = 0.09;
+  pts.push(new THREE.Vector2(0, -Hh));
+  for (let i = 0; i <= 6; i++) { const a = -Math.PI / 2 + (i / 6) * (Math.PI / 2); pts.push(new THREE.Vector2(R - r + Math.cos(a) * r, -Hh + r + Math.sin(a) * r)); }
+  for (let i = 0; i <= 6; i++) { const a = (i / 6) * (Math.PI / 2); pts.push(new THREE.Vector2(R - r + Math.cos(a) * r, Hh - r + Math.sin(a) * r)); }
+  pts.push(new THREE.Vector2(0, Hh));
+  const g = new THREE.LatheGeometry(pts, 48, -Math.PI, Math.PI * 2);
+  // v segun la altura (si no, la cara se estira en el lado recto)
+  const pos = g.attributes.position, uv = g.attributes.uv;
+  for (let i = 0; i < pos.count; i++) uv.setY(i, (pos.getY(i) + Hh) / (2 * Hh));
+  uv.needsUpdate = true;
+  return g;
+})();
+const shirtTex = (kind: string, base: string) => cached('shirt' + kind + base, () => canvasTex(256, 256, (c) => {
+  c.fillStyle = base; c.fillRect(0, 0, 256, 256);
+  if (kind === 'plaid') { c.globalAlpha = 0.35; c.fillStyle = '#111'; for (let i = 0; i < 256; i += 48) { c.fillRect(i, 0, 14, 256); c.fillRect(0, i, 256, 14); } c.globalAlpha = 0.25; c.fillStyle = '#fff'; for (let i = 24; i < 256; i += 48) { c.fillRect(i, 0, 4, 256); c.fillRect(0, i, 256, 4); } }
+  if (kind === 'jeans') { c.globalAlpha = 0.12; for (let i = 0; i < 256; i += 3) { c.fillStyle = i % 2 ? '#fff' : '#000'; c.fillRect(0, i, 256, 1); } }
+  if (kind === 'stripe') { c.fillStyle = 'rgba(255,255,255,0.8)'; for (let i = 0; i < 256; i += 40) c.fillRect(0, i, 256, 14); }
 }));
 
 // ---------- personaje de bloques ----------
 export type Hair = 'spiky' | 'bun' | 'long' | 'short' | 'bald' | 'cap' | 'bob' | 'swoop';
-export type Look = {skin?: string; shirt: string; pants: string; hair: Hair; hairColor?: string; chain?: boolean; collar?: boolean; glasses?: boolean; mop?: boolean; phone?: boolean; lashes?: boolean; iris?: string; shoes?: string; belt?: string; jacket?: string};
-const M: React.FC<{g: THREE.BufferGeometry; at: [number, number, number]; c: string; r?: number; rot?: [number, number, number]; sc?: [number, number, number]}> = ({g, at, c, r = 0.45, rot = [0, 0, 0], sc = [1, 1, 1]}) => (
-  <mesh position={at} rotation={rot} scale={sc} geometry={g} castShadow receiveShadow><meshStandardMaterial color={c} roughness={r} /></mesh>
+export type Look = {skin?: string; shirt: string; pants: string; hair: Hair; hairColor?: string; chain?: boolean; collar?: boolean; glasses?: boolean; mop?: boolean; phone?: boolean; lashes?: boolean; iris?: string; shoes?: string; belt?: string; jacket?: string; pattern?: 'plaid' | 'stripe'; jeans?: boolean; capUnder?: string};
+const M: React.FC<{g: THREE.BufferGeometry; at: [number, number, number]; c: string; r?: number; rot?: [number, number, number]; sc?: [number, number, number]; map?: THREE.Texture}> = ({g, at, c, r = 0.45, rot = [0, 0, 0], sc = [1, 1, 1], map}) => (
+  <mesh position={at} rotation={rot} scale={sc} geometry={g} castShadow receiveShadow><meshStandardMaterial color={map ? '#ffffff' : c} map={map} roughness={r} /></mesh>
 );
 const sph = (() => { const g = new THREE.SphereGeometry(1, 32, 24); return g; })();
-const Hairdo: React.FC<{h: Hair; c: string}> = ({h, c}) => {
+const Hairdo: React.FC<{h: Hair; c: string; under?: string}> = ({h, c, under}) => {
   if (h === 'bald') return null;
-  if (h === 'cap') return <><M g={sph} at={[0, 0.9, 0]} sc={[0.5, 0.3, 0.5]} c={c} /><M g={rbox([0.9, 0.06, 0.42], 0.03)} at={[0, 0.86, 0.56]} c={c} rot={[-0.1, 0, 0]} /></>;
+  if (h === 'cap') return <>{under && <M g={rbox([0.96, 0.4, 0.5], 0.15)} at={[0, 0.62, -0.28]} c={under} r={0.6} />}<M g={sph} at={[0, 0.88, -0.02]} sc={[0.53, 0.32, 0.53]} c={c} r={0.4} /><M g={rbox([0.86, 0.07, 0.5], 0.03)} at={[0, 0.86, 0.58]} c={c} rot={[-0.12, 0, 0]} r={0.4} /><M g={rbox([0.18, 0.1, 0.04], 0.02)} at={[0, 1.05, 0.48]} c="#ffffff" /></>;
   const cap = <M g={sph} at={[0, 0.84, -0.03]} sc={[0.52, 0.36, 0.52]} c={c} r={0.6} />;
   const back = <M g={rbox([0.94, 0.62, 0.3], 0.14)} at={[0, 0.62, -0.36]} c={c} r={0.6} />;
   if (h === 'short') return <>{cap}{back}<M g={rbox([0.9, 0.18, 0.3], 0.09)} at={[0.05, 0.9, 0.34]} rot={[0.3, 0, -0.12]} c={c} /></>;
   if (h === 'swoop') return <>{cap}{back}<M g={rbox([0.7, 0.3, 0.5], 0.14)} at={[0.18, 1.02, 0.2]} rot={[0.5, 0, -0.35]} c={c} /><M g={rbox([0.5, 0.26, 0.4], 0.12)} at={[-0.25, 1.0, 0.25]} rot={[0.4, 0, 0.3]} c={c} /></>;
-  if (h === 'spiky') return <>{cap}{back}{[-0.32, -0.12, 0.08, 0.28, -0.2, 0.18].map((x, i) => <mesh key={i} position={[x * 1.1, 1.12 + (i % 2) * 0.06, i > 3 ? -0.25 : 0.08]} rotation={[i > 3 ? -0.5 : 0.45, 0, -x * 1.1]} castShadow><coneGeometry args={[0.2, 0.75, 5]} /><meshStandardMaterial color={c} roughness={0.5} /></mesh>)}</>;
+  if (h === 'spiky') return <>{cap}{back}{[-0.32, -0.12, 0.08, 0.28, -0.2, 0.18].map((x, i) => <mesh key={i} position={[x * 1.1, 1.12 + (i % 2) * 0.06, i > 3 ? -0.25 : 0.08]} rotation={[i > 3 ? -0.5 : 0.45, 0, -x * 1.1]} castShadow><coneGeometry args={[0.18, 0.5, 5]} /><meshStandardMaterial color={c} roughness={0.5} /></mesh>)}</>;
   if (h === 'bob' || h === 'bun') return <>
     <M g={sph} at={[0, 0.86, -0.06]} sc={[0.56, 0.42, 0.56]} c={c} r={0.6} />
     <M g={rbox([1.06, 0.6, 0.7], 0.26)} at={[0, 0.5, -0.2]} c={c} r={0.6} />
@@ -109,11 +126,11 @@ const Hairdo: React.FC<{h: Hair; c: string}> = ({h, c}) => {
 export const Blocky: React.FC<{look: Look; p: [number, number, number]; ry?: number; face?: Face; headY?: number; headX?: number; arm?: number; armL?: number; bob?: number; jump?: number; walk?: number; s?: number; t?: number; act?: number; ph?: number}> = ({look, p, ry = 0, face = 'smile', headY = 0, headX = 0, arm = 0, armL = 0, bob = 0, jump = 0, walk = 0, s = 1, t = 0, act = 0, ph = 0}) => {
   const skin = look.skin ?? '#f6d7b0', hc = look.hairColor ?? '#3b2412';
   const fmat = useMemo(() => {
-    const side = new THREE.MeshStandardMaterial({color: skin, roughness: 0.42});
-    const front = new THREE.MeshStandardMaterial({map: faceTex(face, skin, !!look.lashes, look.iris ?? '#5b3a1e'), roughness: 0.42});
-    return [side, side, side, side, front, side];
+    return new THREE.MeshStandardMaterial({map: faceTex(face, skin, !!look.lashes, look.iris ?? '#5b3a1e'), roughness: 0.42});
   }, [face, skin, look.lashes, look.iris]);
-  const B: React.FC<{a: [number, number, number]; at: [number, number, number]; c: string; r?: number}> = ({a, at, c, r = 0.45}) => <M g={rbox(a)} at={at} c={c} r={r} />;
+  const B: React.FC<{a: [number, number, number]; at: [number, number, number]; c: string; r?: number; map?: THREE.Texture}> = ({a, at, c, r = 0.45, map}) => <M g={rbox(a)} at={at} c={c} r={r} map={map} />;
+  const sMap = look.pattern ? shirtTex(look.pattern, look.shirt) : undefined;
+  const pMap = look.jeans ? shirtTex('jeans', look.pants) : undefined;
   // movimiento procedural (rapido)
   const T = t * 1.5 + ph;
   const bounce = act * Math.abs(Math.sin(T * 6)) * 0.14;
@@ -129,28 +146,28 @@ export const Blocky: React.FC<{look: Look; p: [number, number, number]; ry?: num
         {/* piernas con zapatos */}
         {[[-0.25, walk], [0.25, -walk]].map(([x, w], i) => (
           <group key={i} position={[x, 1.0, 0]} rotation={[w, 0, 0]}>
-            <B a={[0.48, 0.86, 0.5]} at={[0, -0.43, 0]} c={look.pants} />
+            <B a={[0.48, 0.86, 0.5]} at={[0, -0.43, 0]} c={look.pants} map={pMap} />
             <B a={[0.5, 0.2, 0.6]} at={[0, -0.9, 0.04]} c={shoes} r={0.3} />
           </group>
         ))}
         {/* torso */}
-        <B a={[1.0, 1.0, 0.52]} at={[0, 1.5, 0]} c={look.shirt} />
+        <B a={[1.0, 1.0, 0.52]} at={[0, 1.5, 0]} c={look.shirt} map={sMap} />
         {look.jacket && <><B a={[0.34, 0.98, 0.56]} at={[-0.33, 1.5, 0]} c={look.jacket} /><B a={[0.34, 0.98, 0.56]} at={[0.33, 1.5, 0]} c={look.jacket} /></>}
         <B a={[1.02, 0.12, 0.54]} at={[0, 1.04, 0]} c={look.belt ?? '#1c1917'} r={0.3} />
         {look.collar && <B a={[0.22, 0.16, 0.04]} at={[0, 1.9, 0.27]} c="#ffffff" />}
         {look.chain && <mesh position={[0, 1.72, 0.28]}><torusGeometry args={[0.28, 0.045, 8, 24, Math.PI]} /><meshStandardMaterial color="#ffd23f" metalness={0.9} roughness={0.2} /></mesh>}
         {/* brazos */}
-        <group position={[-0.75, 1.95, 0]} rotation={[aL, 0, -aRz * 0.6]}><B a={[0.48, 0.8, 0.5]} at={[0, -0.4, 0]} c={look.jacket ?? look.shirt} /><B a={[0.46, 0.22, 0.48]} at={[0, -0.9, 0]} c={skin} /></group>
+        <group position={[-0.75, 1.95, 0]} rotation={[aL, 0, -aRz * 0.6]}><B a={[0.48, 0.8, 0.5]} at={[0, -0.4, 0]} c={look.jacket ?? look.shirt} map={look.jacket ? undefined : sMap} /><B a={[0.46, 0.22, 0.48]} at={[0, -0.9, 0]} c={skin} /></group>
         <group position={[0.75, 1.95, 0]} rotation={[aR, 0, aRz]}>
-          <B a={[0.48, 0.8, 0.5]} at={[0, -0.4, 0]} c={look.jacket ?? look.shirt} /><B a={[0.46, 0.22, 0.48]} at={[0, -0.9, 0]} c={skin} />
+          <B a={[0.48, 0.8, 0.5]} at={[0, -0.4, 0]} c={look.jacket ?? look.shirt} map={look.jacket ? undefined : sMap} /><B a={[0.46, 0.22, 0.48]} at={[0, -0.9, 0]} c={skin} />
           {look.phone && <B a={[0.3, 0.5, 0.06]} at={[0, -1.1, 0.28]} c="#111" r={0.2} />}
           {look.mop && <group position={[0, -1.0, 0.1]}><B a={[0.07, 2.4, 0.07]} at={[0, 0, 0]} c="#8b5a2b" /><B a={[0.5, 0.2, 0.3]} at={[0, -1.2, 0]} c="#d8d2c0" /></group>}
         </group>
         {/* cabeza */}
         <group position={[0, 2.0, 0]} rotation={[hX, hY, hZ]}>
-          <mesh position={[0, 0.5, 0]} material={fmat} geometry={rbox([0.92, 0.9, 0.92], 0.34)} castShadow />
-          {look.glasses && <><B a={[0.36, 0.2, 0.05]} at={[-0.2, 0.6, 0.47]} c="#0b0b0b" r={0.1} /><B a={[0.36, 0.2, 0.05]} at={[0.2, 0.6, 0.47]} c="#0b0b0b" r={0.1} /><B a={[0.9, 0.05, 0.05]} at={[0, 0.66, 0.47]} c="#0b0b0b" r={0.1} /></>}
-          <Hairdo h={look.hair} c={hc} />
+          <mesh position={[0, 0.44, 0]} material={fmat} geometry={headGeo} castShadow />
+          {look.glasses && <><B a={[0.3, 0.16, 0.05]} at={[-0.15, 0.5, 0.39]} c="#0b0b0b" r={0.1} /><B a={[0.3, 0.16, 0.05]} at={[0.15, 0.5, 0.39]} c="#0b0b0b" r={0.1} /><B a={[0.7, 0.04, 0.05]} at={[0, 0.55, 0.39]} c="#0b0b0b" r={0.1} /></>}
+          <group scale={[0.84, 0.86, 0.84]} position={[0, 0.06, 0]}><Hairdo h={look.hair} c={hc} under={look.capUnder} /></group>
         </group>
       </group>
     </group>

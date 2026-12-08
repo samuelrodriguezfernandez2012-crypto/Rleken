@@ -15,11 +15,11 @@ type V3 = [number, number, number];
 
 // ---------- reparto ----------
 const L: Record<string, Look> = {
-  me: {shirt: '#f8fafc', jacket: '#2f6bff', pants: '#1d2236', hair: 'swoop', hairColor: '#4a2c14', iris: '#2563eb', shoes: '#f1f1f1'},
-  dad: {shirt: '#b91c1c', pants: '#1e3a8a', hair: 'short', hairColor: '#2b1b10', iris: '#3f2a14'},
+  me: {shirt: '#f8fafc', pants: '#3b5b8c', jeans: true, hair: 'cap', hairColor: '#1d4ed8', capUnder: '#4a2c14', iris: '#5b3a1e', shoes: '#f1f1f1', pattern: 'stripe'},
+  dad: {shirt: '#4d5b3a', pattern: 'plaid', pants: '#1c1c1c', hair: 'short', hairColor: '#2b1b10', iris: '#5b3a1e'},
   mom: {shirt: '#ec4899', pants: '#111827', hair: 'long', hairColor: '#111111', lashes: true, iris: '#7c3a10', shoes: '#be185d'},
   kevin: {shirt: '#18181b', jacket: '#3f3f46', pants: '#27272a', hair: 'spiky', hairColor: '#2563eb', chain: true, glasses: true, shoes: '#f5f5f5'},
-  lopez: {shirt: '#15803d', pants: '#14532d', hair: 'cap', hairColor: '#6b7280', mop: true, skin: '#d9a066'},
+  lopez: {shirt: '#15803d', pants: '#14532d', hair: 'cap', hairColor: '#6b7280', capUnder: '#1c1917', mop: true, skin: '#c98a55'},
   grandma: {shirt: '#a21caf', pants: '#4a044e', hair: 'bun', hairColor: '#d4d4d8', lashes: true, iris: '#3b82f6'},
   priest: {shirt: '#111111', pants: '#111111', hair: 'bald', collar: true, skin: '#e8b98a'},
 };
@@ -145,12 +145,12 @@ const make = (lg: Lang) => {
     else if (t < T.priest) cam = mixT(close(P.grandma, 3.6, 0.8), close(P.grandma, 2.8, 0.4), T.grandma, T.priest);
     else if (t < T.everyone) cam = mixT({p: [9.2, 3.2, -2.4], l: [7.0, 2.2, -6.8], fov: 50}, {p: [9.0, 3.0, -3.2], l: [7.2, 2.2, -6.6], fov: 46}, T.priest, T.everyone);
     else if (t < T.worst) cam = mixT({p: [0, 3.8, 8.5], l: [0, 2.2, -2], fov: 54}, {p: [0, 3.5, 7.2], l: [0, 2.2, -2], fov: 52}, T.everyone, T.worst);
-    else if (t < T.walked) cam = mixT(close(P.me, 2.7, 0.5), close(P.me, 2.1, 0.2), T.worst, T.walked);
+    else if (t < T.walked) cam = mixT(close(P.me, 3.2, 0.5), close(P.me, 2.7, 0.2), T.worst, T.walked);
     else if (t < T.d900) cam = mixT({p: [0, 3.2, 2], l: [-0.5, 2.2, 12], fov: 50}, {p: [-0.3, 3, 4], l: [-0.5, 2.3, 12], fov: 46}, T.walked, T.d900);
     else if (t < T.mom) cam = mixT({p: [-0.5, 2.7, 4.6], l: [-0.5, 2.6, 8], fov: 46}, {p: [-0.5, 2.7, 5.4], l: [-0.5, 2.7, 8], fov: 46}, T.d900, T.mom);
     else if (t < T.dropping) cam = mixT(close(P.mom, 2.4, -0.4), close(P.mom, 1.9, -0.2), T.mom, T.dropping);
     else if (t < T.me) cam = mixT({p: [-5.1, 3.1, 6.8], l: [-5.1, 2.8, 1.75], fov: 50}, {p: [-5.1, 3.1, 6.2], l: [-5.1, 2.8, 1.75], fov: 50}, T.dropping, T.me);
-    else if (t < T.owe) cam = mixT(close(P.me, 2.5, 0.3, 2.4), close(P.me, 2.0, 0.1, 2.2), T.me, T.owe);
+    else if (t < T.owe) cam = mixT(close(P.me, 3.0, 0.3, 2.4), close(P.me, 2.6, 0.1, 2.2), T.me, T.owe);
     else if (t < T.what) cam = close(P.kevin, 2.7, -0.3);
     else cam = mixT({p: [0, 7, 14], l: [0, 1.5, -2], fov: 50}, {p: [0, 6, 12], l: [0, 2, -2], fov: 50}, T.what, DUR);
 

@@ -40,7 +40,7 @@ export const woodTex = (rep: [number, number]) => cached('wood' + rep, () => can
 
 export type Face = 'smile' | 'grin' | 'shock' | 'frown' | 'smug' | 'angry' | 'sad' | 'stare' | 'joy';
 /** cara pintada (estilo clasico de juego de bloques): textura 1024x512 que envuelve la cabeza cilindrica; la cara va en el centro */
-const faceTex = (f: Face, skin: string, lashes: boolean, iris: string) => cached(['face2', f, skin, lashes, iris].join(), () => canvasTex(1024, 512, (c) => {
+const faceTex = (f: Face, skin: string, lashes: boolean, iris: string, closed = false) => cached(['face2', f, skin, lashes, iris, closed ? 'c' : ''].join(), () => canvasTex(1024, 512, (c) => {
   c.fillStyle = skin; c.fillRect(0, 0, 1024, 512);
   const cx = 512, ey = 236, open = f === 'shock' ? 1.3 : f === 'stare' ? 0.45 : f === 'smug' ? 0.75 : 1;
   const eye = (x: number) => {
@@ -53,7 +53,7 @@ const faceTex = (f: Face, skin: string, lashes: boolean, iris: string) => cached
     if (f === 'smug' || f === 'stare' || f === 'angry') { c.fillStyle = skin; c.fillRect(x - 36, ey - 40, 72, 40 - rh * 0.35); c.strokeStyle = '#111'; c.lineWidth = 6; c.beginPath(); c.moveTo(x - 32, ey - rh * 0.35); c.lineTo(x + 32, ey - rh * 0.35); c.stroke(); }
     if (lashes) { c.lineWidth = 5; c.lineCap = 'round'; const sd = x < cx ? -1 : 1; c.beginPath(); c.moveTo(x + sd * 22, ey - rh + 4); c.lineTo(x + sd * 38, ey - rh - 8); c.stroke(); }
   };
-  if (f === 'joy') { c.strokeStyle = '#111'; c.lineWidth = 9; c.lineCap = 'round'; for (const x of [cx - 58, cx + 58]) { c.beginPath(); c.arc(x, ey + 10, 24, 1.15 * Math.PI, 1.85 * Math.PI); c.stroke(); } } else { eye(cx - 58); eye(cx + 58); }
+  if (f === 'joy') { c.strokeStyle = '#111'; c.lineWidth = 9; c.lineCap = 'round'; for (const x of [cx - 58, cx + 58]) { c.beginPath(); c.arc(x, ey + 10, 24, 1.15 * Math.PI, 1.85 * Math.PI); c.stroke(); } } else if (closed) { c.strokeStyle = '#111'; c.lineWidth = 8; c.lineCap = 'round'; for (const x of [cx - 58, cx + 58]) { c.beginPath(); c.arc(x, ey - 14, 30, 0.2 * Math.PI, 0.8 * Math.PI); c.stroke(); } } else { eye(cx - 58); eye(cx + 58); }
   const brow = (x: number, a: number, dy = 0) => { c.save(); c.translate(x, ey - 52 + dy); c.rotate(a); c.fillStyle = '#2a1a10'; c.fillRect(-26, -4, 52, 8); c.restore(); };
   for (const x of [cx - 58, cx + 58]) {
     const k = x < cx ? 1 : -1;
@@ -123,22 +123,35 @@ const Hairdo: React.FC<{h: Hair; c: string; under?: string}> = ({h, c, under}) =
 };
 
 /** personaje de bloques. t + act = movimiento rapido procedural (rebote, gestos, balanceo) */
-export const Blocky: React.FC<{look: Look; p: [number, number, number]; ry?: number; face?: Face; headY?: number; headX?: number; arm?: number; armL?: number; bob?: number; jump?: number; walk?: number; s?: number; t?: number; act?: number; ph?: number}> = ({look, p, ry = 0, face = 'smile', headY = 0, headX = 0, arm = 0, armL = 0, bob = 0, jump = 0, walk = 0, s = 1, t = 0, act = 0, ph = 0}) => {
+export const Blocky: React.FC<{look: Look; p: [number, number, number]; ry?: number; face?: Face; headY?: number; headX?: number; arm?: number; armL?: number; bob?: number; jump?: number; walk?: number; s?: number; t?: number; act?: number; ph?: number; life?: number}> = ({look, p, ry = 0, face = 'smile', headY = 0, headX = 0, arm = 0, armL = 0, bob = 0, jump = 0, walk = 0, s = 1, t = 0, act = 0, ph = 0, life = 0}) => {
+  // parpadeo cada ~3 s (solo con life)
+  const blink = life > 0 && face !== 'joy' && ((t * 0.33 + ph * 0.173) % 1 + 1) % 1 < 0.04;
   const skin = look.skin ?? '#f6d7b0', hc = look.hairColor ?? '#3b2412';
   const fmat = useMemo(() => {
-    return new THREE.MeshStandardMaterial({map: faceTex(face, skin, !!look.lashes, look.iris ?? '#5b3a1e'), roughness: 0.42});
-  }, [face, skin, look.lashes, look.iris]);
+    return new THREE.MeshStandardMaterial({map: faceTex(face, skin, !!look.lashes, look.iris ?? '#5b3a1e', blink), roughness: 0.42});
+  }, [face, skin, look.lashes, look.iris, blink]);
   const B: React.FC<{a: [number, number, number]; at: [number, number, number]; c: string; r?: number; map?: THREE.Texture}> = ({a, at, c, r = 0.45, map}) => <M g={rbox(a)} at={at} c={c} r={r} map={map} />;
   const sMap = look.pattern ? shirtTex(look.pattern, look.shirt) : undefined;
   const pMap = look.jeans ? shirtTex('jeans', look.pants) : undefined;
   // reposo tranquilo (sin bailar): respiracion y miradas lentas; los gestos se piden con arm/armL/headX/headY
   const T = t + ph;
   const bounce = 0.012 * Math.sin(T * 2.2);
-  const aR = arm - walk * 0.8 + act * Math.sin(T * 1.6) * 0.04;
-  const aL = armL + walk * 0.8 + act * Math.sin(T * 1.6 + 1.3) * 0.04;
-  const aRz = 0.05;
-  const sway = 0;
-  const hX = headX + act * Math.sin(T * 0.9) * 0.03, hY = headY + act * Math.sin(T * 0.55) * 0.12, hZ = 0;
+  // "vida" (life): miradas, inclinar cabeza, cambiar el peso, gestos con las manos y reaccion segun la cara. Sin bailar.
+  const sn = (x: number) => (Math.sin(x) + 0.5 * Math.sin(x * 2.31 + 1.7) + 0.33 * Math.sin(x * 3.71 + 0.4)) / 1.83;
+  const hold = (v: number) => Math.max(-1, Math.min(1, v * 1.7));
+  const sst = (a: number, b: number, v: number) => { const k = Math.max(0, Math.min(1, (v - a) / (b - a))); return k * k * (3 - 2 * k); };
+  const free = Math.abs(arm) < 0.01 && Math.abs(armL) < 0.01 && Math.abs(walk) < 0.01;
+  const gR = free ? sst(0.25, 0.6, sn(T * 0.55 + ph * 3.1)) : 0, gL = free ? sst(0.4, 0.75, sn(T * 0.47 + ph * 1.9 + 2)) : 0;
+  const shockA = free && face === 'shock' ? 1 : 0, joyA = free && face === 'joy' ? 1 : 0;
+  const L0 = life;
+  const aR = arm - walk * 0.8 + act * Math.sin(T * 1.6) * 0.04 + L0 * (-0.95 * gR * (1 - shockA - joyA) - shockA * (2.5 + 0.08 * Math.sin(T * 9)) - joyA * (2.7 + 0.25 * Math.sin(T * 5)));
+  const aL = armL + walk * 0.8 + act * Math.sin(T * 1.6 + 1.3) * 0.04 + L0 * (-0.7 * gL * (1 - shockA - joyA) - shockA * (2.5 + 0.08 * Math.sin(T * 9 + 1)) - joyA * (2.7 + 0.25 * Math.sin(T * 5 + 2)));
+  const aRz = 0.05 + L0 * (0.12 * gR + shockA * 0.35 + joyA * 0.25);
+  const sway = L0 * 0.035 * sn(T * 0.5 + ph);
+  const talkNod = L0 * 0.07 * Math.pow(Math.max(0, Math.sin(T * 3.3 + ph)), 4);
+  const hX = headX + act * Math.sin(T * 0.9) * 0.03 + talkNod - L0 * shockA * 0.12;
+  const hY = headY + act * Math.sin(T * 0.55) * 0.12 + L0 * 0.32 * hold(sn(T * 0.62 + ph * 2.3));
+  const hZ = L0 * 0.1 * sn(T * 0.8 + ph * 1.3);
   const shoes = look.shoes ?? '#1f1f1f';
   return (
     <group position={[p[0], p[1] + bob + jump + bounce, p[2]]} rotation={[0, ry + sway * 1.5, 0]} scale={s}>

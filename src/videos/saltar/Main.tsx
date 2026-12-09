@@ -277,7 +277,7 @@ export const SaltarShort: React.FC = () => {
       {sh.set === 'town' && <Town noTramp={sh.noTramp} dip={sh.dip} shine={sh.shine} />}
       {sh.set === 'court' && <><Town noTramp /><Court ballX={999} /></>}
       {sh.set === 'jump' && <JumpPlace t={t} />}
-      {sh.actors.map((a, i) => <Blocky key={i} t={t} ph={i * 1.7} {...a} />)}
+      {sh.actors.map((a, i) => <Blocky key={i} t={t} ph={i * 1.7} life={1} {...a} />)}
       {sh.extra}
     </World>
   );

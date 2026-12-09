@@ -93,3 +93,6 @@ El espectador tiene que quedar enganchado desde el primer fotograma:
   subtítulo de una palabra amarillo-lima en minúscula (estilo goopie), escenarios exteriores luminosos (`src/videos/pueblo/town.tsx`).
   Referencia: PartBlox "In This Town, Every Time Someone Says Your Name, You Get $1". Solo versión en INGLÉS.
 - Con el usuario se habla SIEMPRE en español. Vista previa rápida de fotogramas: `node .stills.mjs <Comp> <dir> frames...`.
+- Música de la serie (9 dic 2026): el usuario quiere "Numbers" de TEMPOREX (con copyright, no se puede meter por código).
+  Entregar SIEMPRE una versión SIN música (`NOMUSIC=1 python3 scripts/audio.py <nombre>` → `public/<nombre>/mezcla_sinmusica.wav`, mux con el MP4)
+  y el usuario la sube desde la app de YouTube añadiendo "Numbers" bajita (15-20 %). No programarla por vidIQ.

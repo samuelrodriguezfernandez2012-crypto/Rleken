@@ -385,5 +385,5 @@ Ve hasta el final: el giro no te lo esperas 🤯
 - MP4: `out/gatita2/chiki_gatita2_short.mp4` (35,2 s) · miniatura `out/gatita2/miniatura.png` · composición `GatitaP2`
 - Escenas 3 y 4 generadas con vidIQ MiniMax H3 (144 créditos). La escena 4 solo vale hasta 7,8 s (luego la IA vuelve a la imagen de referencia).
 - Título: ¿Le abrió la puerta? La gatita de Nochebuena 🥹🎄 (Parte 2) #shorts — programado 9 dic 20:00 (Europe/Madrid), público
-- vidIQ postId db0bebfd-52c9-49d5-ab4e-eb14e92092ef
+- YouTube: https://www.youtube.com/watch?v=jbz2xEmtWq4
 - Comentario para fijar: ¿Quién salvó a quién? 🐱❤️👴 Te leo 👇

@@ -377,6 +377,6 @@ Ve hasta el final: el giro no te lo esperas 🤯
 
 ## In This Town, Nobody Climbs The Wall 🧱 (Part 1) (9 dic 2026)
 - MP4: `out/muralla/chiki_muralla_short.mp4` (53,1 s, con "Numbers" de TEMPOREX de fondo → no está en git) · miniatura `out/muralla/miniatura.png`
-- vidIQ postId 69ec50d6-7fe9-49a2-b7e9-845a5581dbc1 — programado 9 dic 18:15 (Europe/Madrid), público
+- YouTube: https://www.youtube.com/watch?v=w_ui-2G1ECA — programado 9 dic 18:15 (Europe/Madrid), público
 - Final: escaleras de oro al cielo + "PART 2" → la Parte 2 queda prometida para mañana
 - Comentario para fijar: "If they were poor too… who was throwing the trash? 🤔👇"

@@ -104,3 +104,17 @@ El espectador tiene que quedar enganchado desde el primer fotograma:
   2. Personajes VISIBLES desde el primer segundo: el gancho siempre con el protagonista en plano (no planos vacíos de paisaje/objetos).
   3. Voz a "x1,75" en vez de "x2": un poco más lenta que muralla (4,4 pal/s) → ~3,8 palabras/s
      (mismas pausas comprimidas, atempo ~1,3 en vez de 1,5).
+- ESTUDIO de los virales «In this town» (9 dic 2026, el usuario dice que a los nuestros "les falta la esencia, se ven raros"). Aplicar SIEMPRE:
+  · HISTORIA (8 pasos): 1) la regla en la primera frase; 2) 3-6 ejemplos rápidos y graciosos de la regla en distintos vecinos;
+    3) "pero yo…" (el narrador es la excepción, un niño con nombre y edad); 4) un problema con un detalle pequeño sembrado pronto;
+    5) un descubrimiento; 6) un plan con fracasos graciosos (Día 1, Día 2…); 7) giro/reversión al final; 8) última frase que repite la primera.
+    Siempre un corazón emocional (mamá, abuelo, amigo) — no solo un misterio. Una frase corta por plano, sin pausas.
+  · Una PALABRA-SONIDO repetida como coletilla (tipo "ding", "huss huss") que sale en subtítulo grande amarillo.
+  · Duración real de los virales: 2-2:40 min (los Shorts admiten hasta 3 min). Un subtítulo nuevo cada ~2 s.
+  · PERSONAJES estilo juego de bloques fieles: piernas juntas sin hueco, brazos de una pieza SIN cubos de mano, cabeza cilindro redondeado,
+    movimiento rígido solo en hombros y caderas. Colores vivos.
+  · LUZ de juguete: sombras suaves, luz de cielo (hemisférica), algo de oclusión ambiental; nada de noches marrones/oscuras ni muros gigantes llenando la pantalla.
+  · CÁMARA: en cada corte el plano empieza un poco más abierto y "encaja" en 3 fotogramas, luego empuje lento hacia dentro.
+  · SUBTÍTULOS: una palabra cada vez, cambio seco sin animación, BLANCO extra-negrita con borde oscuro, un poco por debajo del centro; la coletilla en amarillo grande.
+  · VOZ del género: voz normal acelerada ~20 % y +4 semitonos (aguda); un único narrador lee también las frases de los personajes.
+  · Antes de renderizar: hoja con un fotograma de cada plano y revisar (cámara dentro de una casa, personaje tapando, plano vacío).

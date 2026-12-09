@@ -380,3 +380,10 @@ Ve hasta el final: el giro no te lo esperas 🤯
 - YouTube: https://www.youtube.com/watch?v=w_ui-2G1ECA — programado 9 dic 18:15 (Europe/Madrid), público
 - Final: escaleras de oro al cielo + "PART 2" → la Parte 2 queda prometida para mañana
 - Comentario para fijar: "If they were poor too… who was throwing the trash? 🤔👇"
+
+## La gatita de Nochebuena — Parte 2 (9 dic 2026)
+- MP4: `out/gatita2/chiki_gatita2_short.mp4` (35,2 s) · miniatura `out/gatita2/miniatura.png` · composición `GatitaP2`
+- Escenas 3 y 4 generadas con vidIQ MiniMax H3 (144 créditos). La escena 4 solo vale hasta 7,8 s (luego la IA vuelve a la imagen de referencia).
+- Título: ¿Le abrió la puerta? La gatita de Nochebuena 🥹🎄 (Parte 2) #shorts — programado 9 dic 20:00 (Europe/Madrid), público
+- vidIQ postId db0bebfd-52c9-49d5-ab4e-eb14e92092ef
+- Comentario para fijar: ¿Quién salvó a quién? 🐱❤️👴 Te leo 👇

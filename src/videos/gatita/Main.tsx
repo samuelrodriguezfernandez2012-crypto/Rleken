@@ -40,12 +40,14 @@ const SHOTS: Shot[] = [
   {clip: 'c2', src: 13.0, at: 28.4, end: T3, z: 1.0, z2: 1.3, cy2: 60},
   // escena 3: abre la puerta y la recoge
   {clip: 'c3', src: 0, at: T3, end: T3 + 3.6, z: 1.0, z2: 1.12},
-  {clip: 'c3', src: 3.6, at: T3 + 3.6, end: T3 + 7.2, z: 1.2, z2: 1.0},
-  {clip: 'c3', src: 7.2, at: T3 + 7.2, end: T4, z: 1.0, z2: 1.15},
+  {clip: 'c3', src: 3.0, at: T3 + 3.6, end: T3 + 7.2, z: 1.2, z2: 1.0},
+  {clip: 'c3', src: 6.0, at: T3 + 7.2, end: T4, z: 1.0, z2: 1.15},
   // escena 4: chimenea, leche, se duerme en su regazo, la camara sale por la ventana
-  {clip: 'c4', src: 0, at: T4, end: T4 + 4.3, z: 1.0, z2: 1.12},
-  {clip: 'c4', src: 4.3, at: T4 + 4.3, end: T4 + 8.6, z: 1.15, z2: 1.0},
-  {clip: 'c4', src: 8.6, at: T4 + 8.6, end: DURATION_S, z: 1.0, z2: 1.08},
+  // (c4 solo vale hasta 7,8 s: despues la IA vuelve a la imagen de referencia)
+  {clip: 'c4', src: 0, at: T4, end: T4 + 3.6, z: 1.0, z2: 1.12},
+  {clip: 'c3', src: 6.8, at: T4 + 3.6, end: T4 + 6.1, z: 1.25, z2: 1.1, cy: 40},
+  {clip: 'c4', src: 5.2, at: T4 + 6.1, end: T4 + 8.6, z: 1.6, z2: 1.85, cy: 26, cy2: 25},
+  {clip: 'c4', src: 2.3, at: T4 + 8.6, end: DURATION_S, z: 1.1, z2: 1.35, cy: 62, cy2: 64},
 ];
 
 const Clip: React.FC<{s: Shot}> = ({s}) => {
@@ -213,6 +215,78 @@ export const GatitaP1: React.FC = () => {
           </div>
         </AbsoluteFill>
       )}
+    </AbsoluteFill>
+  );
+};
+
+/** PARTE 2: avance de 1 s (dormida en su regazo) + desde "Lo que ella no sabía…" hasta el final */
+const P2_OPEN = 1.0, P2_FROM = 21.3; // segundo del video completo donde empieza la parte 2
+const P2_SHIFT = P2_FROM - P2_OPEN; // t(parte 2) = t(completo) - P2_SHIFT
+export const P2_DURATION_S = P2_OPEN + (DURATION_S - P2_FROM);
+export const GatitaP2: React.FC = () => {
+  loadFonts();
+  const t = useCurrentFrame() / FPS;
+  const ft = t < P2_OPEN ? -1 : t + P2_SHIFT; // tiempo en el video completo
+  const shots: Shot[] = [
+    {clip: 'c4', src: 6.6, at: 0, end: P2_OPEN, z: 1.45, z2: 1.2, cy: 62},
+    ...SHOTS.filter((s) => s.end > P2_FROM).map((s) => ({...s, src: s.src + Math.max(0, P2_FROM - s.at), at: Math.max(P2_OPEN, s.at - P2_SHIFT), end: s.end - P2_SHIFT})),
+  ];
+  const cuts = shots.slice(1).map((s) => s.at);
+  const w = (words as {text: string; start_ms: number; end_ms: number; v: number}[])
+    .filter((x) => x.start_ms >= P2_FROM * 1000)
+    .map((x) => ({...x, start_ms: x.start_ms - P2_SHIFT * 1000, end_ms: x.end_ms - P2_SHIFT * 1000}));
+  const punches = wordTimes(w, /tres|solo|pequeña|dos|hogar|sonreír|salvó/i);
+  const T3p = T3 - P2_SHIFT, T4p = T4 - P2_SHIFT, endAt = 52.6 - P2_SHIFT;
+  const endCard = t > endAt;
+  return (
+    <AbsoluteFill style={{background: '#000'}}>
+      <Audio src={staticFile('gatita2/mezcla.wav')} />
+      <Dopa t={t} dur={P2_DURATION_S} cuts={cuts} punches={[...punches, T3p + 0.2]} impacts={[0.02, P2_OPEN, T3p + 1.2]}
+        stickers={[{at: T3p + 6, e: '🥹', x: 120, y: 620, s: 0.8}, {at: T4p + 5, e: '❤️', x: 800, y: 600, s: 0.9}, {at: T4p + 9, e: '🏠', x: 150, y: 640, s: 0.8}]}
+        bar="#fb923c">
+        <AbsoluteFill>
+          {shots.map((s, i) => (
+            <Sequence key={i} from={Math.round(s.at * FPS)} durationInFrames={Math.max(1, Math.round((s.end - s.at) * FPS))}>
+              <Clip s={s} />
+            </Sequence>
+          ))}
+          <Snow t={t} o={t > P2_OPEN && t < T4p ? 0.7 : 0.25} />
+          <AbsoluteFill style={{background: 'radial-gradient(ellipse at center, rgba(0,0,0,0) 55%, rgba(0,0,0,0.55) 100%)'}} />
+        </AbsoluteFill>
+      </Dopa>
+      <Big t={t} at={0} until={P2_OPEN} size={104} color="#fde68a">PARTE 2 🎄<br />¿LE ABRIÓ?</Big>
+      <Big t={t} at={23.6 - P2_SHIFT} until={26.4 - P2_SHIFT} y={240} size={92} color="#fde68a">3 NAVIDADES<br />SOLO</Big>
+      <Big t={t} at={T3p + 2.8} until={T3p + 4.8} y={240} size={110}>SE ABRIÓ 🚪</Big>
+      <Big t={t} at={T4p + 0.5} until={T4p + 2.6} y={240} size={96} color="#fde68a">AHORA SON DOS ❤️</Big>
+      {ft >= 0 && <Who t={ft} />}
+      <Captions t={t} words={w} y={1500} keys={/tres|solo|dos|hogar|sonreír|salvó|quién|comentarios/i} hidden={endCard || !w.some((x) => t * 1000 >= x.start_ms - 100 && t * 1000 < x.end_ms + 900)} />
+      {endCard && (
+        <AbsoluteFill style={{justifyContent: 'center', alignItems: 'center', gap: 26}}>
+          <div style={{fontFamily: F, fontWeight: 900, fontSize: 92, color: '#fff', textAlign: 'center', WebkitTextStroke: '5px #000', paintOrder: 'stroke fill', textShadow: '0 8px 0 #000', opacity: ramp(t, endAt, endAt + 0.3)}}>
+            ¿QUIÉN SALVÓ<br />A QUIÉN? 💬
+          </div>
+          <div style={{fontFamily: F, fontWeight: 900, fontSize: 56, color: '#fff', background: '#e11d48', padding: '14px 34px', borderRadius: 60, opacity: ramp(t, endAt + 0.6, endAt + 0.9), transform: `scale(${t > endAt + 1.6 && t < endAt + 1.9 ? 0.9 : 1})`}}>
+            ▶ SUSCRÍBETE ❤️
+          </div>
+          <div style={{fontSize: 140, transform: `translateY(${Math.abs(Math.sin(t * 6)) * 40}px)`}}>👇</div>
+        </AbsoluteFill>
+      )}
+    </AbsoluteFill>
+  );
+};
+
+export const GatitaThumb2: React.FC = () => {
+  loadFonts();
+  return (
+    <AbsoluteFill style={{background: '#000'}}>
+      <Img src={staticFile('gatita2/thumb.jpg')} style={{width: W, height: H, objectFit: 'cover', transform: 'scale(1.2)', transformOrigin: '50% 60%'}} />
+      <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(0,0,0,0.65) 0%, rgba(0,0,0,0) 40%, rgba(0,0,0,0) 70%, rgba(0,0,0,0.7) 100%)'}} />
+      <div style={{position: 'absolute', left: 40, right: 40, top: 150, textAlign: 'center', fontFamily: F, fontWeight: 900, fontSize: 118, lineHeight: 1.02, color: '#fff', WebkitTextStroke: '7px #000', paintOrder: 'stroke fill', textShadow: '0 10px 0 #000'}}>
+        ¿LE ABRIÓ LA <span style={{color: '#fb923c'}}>PUERTA?</span>
+      </div>
+      <div style={{position: 'absolute', left: 40, right: 40, bottom: 230, textAlign: 'center', fontFamily: F, fontWeight: 900, fontSize: 96, color: '#fde68a', WebkitTextStroke: '6px #000', paintOrder: 'stroke fill', textShadow: '0 10px 0 #000'}}>
+        PARTE 2 🥹
+      </div>
     </AbsoluteFill>
   );
 };

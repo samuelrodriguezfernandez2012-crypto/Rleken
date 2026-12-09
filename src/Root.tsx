@@ -68,7 +68,7 @@ import {MiniShort, MiniThumb, DURATION_S as D_MINI} from './videos/mini/Main';
 import {GtaSecretos2Short, GtaSecretos2Thumb, DURATION_S as D_GS2} from './videos/gtasecretos2/Main';
 import {ObbyEnShort, ObbyEnThumb, DURATION_S as D_OBEN} from './videos/obbyen/Main';
 import {NeveraShort, NeveraThumb, DURATION_S as D_NEV} from './videos/nevera/Main';
-import {GatitaShort, GatitaThumb, GatitaP1, P1_DURATION_S as D_GAT1, DURATION_S as D_GAT} from './videos/gatita/Main';
+import {GatitaShort, GatitaThumb, GatitaThumb2, GatitaP1, GatitaP2, P1_DURATION_S as D_GAT1, P2_DURATION_S as D_GAT2, DURATION_S as D_GAT} from './videos/gatita/Main';
 import {SaltarShort, SaltarThumb, SALTAR_DUR} from './videos/saltar/Main';
 import {MurallaShort, MurallaThumb, MURALLA_DUR} from './videos/muralla/Main';
 import {PuebloShort, PuebloThumb, PUEBLO_DUR, PuebloEnShort, PuebloEnThumb, PUEBLOEN_DUR} from './videos/pueblo/Main';
@@ -209,6 +209,8 @@ export const RemotionRoot: React.FC = () => (
     <Still id="NeveraThumb" component={NeveraThumb} width={W} height={H} />
     <Composition id="GatitaShort" component={GatitaShort} durationInFrames={Math.round(D_GAT * FPS)} fps={FPS} width={W} height={H} />
     <Composition id="GatitaP1" component={GatitaP1} durationInFrames={Math.round(D_GAT1 * FPS)} fps={FPS} width={W} height={H} />
+    <Composition id="GatitaP2" component={GatitaP2} durationInFrames={Math.round(D_GAT2 * FPS)} fps={FPS} width={W} height={H} />
+    <Still id="GatitaThumb2" component={GatitaThumb2} width={W} height={H} />
     <Still id="GatitaThumb" component={GatitaThumb} width={W} height={H} />
     <Composition id="SaltarShort" component={SaltarShort} durationInFrames={Math.round(SALTAR_DUR * FPS)} fps={FPS} width={W} height={H} />
     <Still id="SaltarThumb" component={SaltarThumb} width={W} height={H} />

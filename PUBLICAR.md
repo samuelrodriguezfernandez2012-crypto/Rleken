@@ -366,3 +366,9 @@ Ve hasta el final: el giro no te lo esperas 🤯
 - YouTube: https://www.youtube.com/watch?v=iN2MFYb9Iiw
 - MP4: out/puebloen/chiki_puebloen_short.mp4 (65,9 s, voz Adam, subtítulos amarillos estilo goopie, final "huss huss")
 - Título: In This Town, Everyone Can See Your Money 💰 #shorts
+
+## In This Town, If You Jump, You Vanish 😰 (9 dic 2026)
+- MP4: `out/saltar/chiki_saltar_short.mp4` (64,8 s) · miniatura `out/saltar/miniatura.png`
+- YouTube: https://www.youtube.com/watch?v=HPyC863h8mA — programado 9 dic 18:30 (Europe/Madrid), público
+- Etiquetas: in this town, if you jump you vanish, animation, story, funny shorts, what if, town rules
+- Comentario para fijar: "Would YOU jump to find out where they go? 👇"

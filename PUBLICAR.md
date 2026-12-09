@@ -369,6 +369,6 @@ Ve hasta el final: el giro no te lo esperas 🤯
 
 ## In This Town, If You Jump, You Vanish 😰 (9 dic 2026)
 - MP4: `out/saltar/chiki_saltar_short.mp4` (64,8 s) · miniatura `out/saltar/miniatura.png`
-- YouTube: https://www.youtube.com/watch?v=HPyC863h8mA — programado 9 dic 18:30 (Europe/Madrid), público
+- YouTube: https://www.youtube.com/watch?v=HPyC863h8mA — CANCELADO (queda privado). El usuario sube a mano `chiki_saltar_SIN_MUSICA.mp4` con "Numbers" de TEMPOREX desde la app
 - Etiquetas: in this town, if you jump you vanish, animation, story, funny shorts, what if, town rules
 - Comentario para fijar: "Would YOU jump to find out where they go? 👇"

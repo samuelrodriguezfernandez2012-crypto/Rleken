@@ -1736,7 +1736,34 @@ def cfg_saltar(m):
     return dur, ev
 
 
-CFG = {'saltar': cfg_saltar, 'pueblo': cfg_pueblo, 'puebloen': cfg_puebloen, 'gatita1': cfg_gatita1, 'gatita': cfg_gatita, 'nevera': cfg_nevera, 'obbyen': cfg_obbyen, 'gtasecretos2': cfg_gtasecretos2, 'mini': cfg_mini, 'cumple': cfg_cumple, 'sahara': cfg_sahara, 'obby': cfg_obby, 'gtatrucos4': cfg_gtatrucos4, 'everest': cfg_everest, 'huracan': cfg_huracan, 'gtatrucos3': cfg_gtatrucos3, 'gtasecretos': cfg_gtasecretos, 'gtasecretosen': cfg_gtasecretosen, 'gtarico': cfg_gtarico, 'antartida': cfg_antartida, 'jupiter': cfg_jupiter, 'gtatrucos2': cfg_gtatrucos2, 'venus': cfg_venus, 'gtareal': cfg_gtareal, 'gtatrucos': cfg_gtatrucos, 'gtatipsen': cfg_gtatipsen, 'gtaleaken': cfg_gtaleaken, 'gtahoyen': cfg_gtahoyen, 'gtaflorida': cfg_gtaflorida, 'gtaeggs': cfg_gtaeggs, 'gtaleak': cfg_gtaleak, 'gtahoy': cfg_gtahoy, 'congela': cfg_congela, 'avion': cfg_avion, 'rueda': cfg_rueda, 'inventa': cfg_inventa, 'gta19': cfg_gta19, 'anios': cfg_anios, 'volcan': cfg_volcan, 'marte': cfg_marte, 'salto': cfg_salto, 'mar': cfg_mar, 'rapido': cfg_rapido, 'limites': cfg_limites, 'agua': cfg_agua, 'espacio': cfg_espacio, 'tiempo': cfg_tiempo, 'insomnio': cfg_insomnio, 'presente': cfg_presente, 'oceanos': cfg_oceanos, 'nombre': cfg_nombre, 'nivel0largo': cfg_nivel0largo, 'doble': cfg_doble, 'luna': cfg_luna, 'fuerte': cfg_fuerte, 'nivel0': cfg_nivel0, 'futuro': cfg_futuro, 'gta6': cfg_gta6, 'agujero': cfg_agujero, 'parpadeo': cfg_parpadeo, 'sol': cfg_sol, 'duplicar': cfg_duplicar, 'largo1': cfg_largo1, 'mentiras': cfg_mentiras, 'reflejo': cfg_reflejo, 'mentes': cfg_mentes, 'tierra': cfg_tierra}
+def cfg_muralla(m):
+    ws = json.load(open('src/videos/muralla/words.json'))
+    def at(pre, n=1):
+        c = 0
+        for w in ws:
+            if w['text'].startswith(pre):
+                c += 1
+                if c == n:
+                    return w['start_ms'] / 1000
+        raise KeyError(pre)
+    dur = round(ws[-1]['end_ms'] / 1000 + 2.6, 1)
+    m.beat = 60 / 118
+    bouncy(m, 0.0, dur)
+    ev = [('whoosh', 0.0, 0.5), ('impact', 0.75, 0.9), ('glass', 0.78, 0.5), ('rumble', at('giant'), 0.4), ('rise', at('50') - 0.3, 0.4),
+          ('sparkle', at('rich'), 0.5), ('coin', at('rich') + 0.1, 0.4)]
+    t0 = at('And', 1)
+    for i in range(7):
+        ev.append(('thud', t0 + 0.5 + i * 0.25, 0.35))
+    ev += [('thud', at('old') + 0.25, 0.5), ('thud', at('old') + 0.45, 0.4), ('pop', at('half') + 0.3, 0.5), ('impact', at('a', 4) + 0.3, 0.7), ('glass', at('a', 4) + 0.32, 0.5),
+           ('ding', at('dinner.'), 0.4), ('sparkle', at('crown'), 0.5), ('screech', at('ever.'), 0.25), ('heartbeat', at('starve.'), 0.6),
+           ('whoosh', at('So'), 0.4), ('scratch', at('started'), 0.4), ('tick', at('Day', 1), 0.6), ('tick', at('Day', 2), 0.6), ('tick', at('Day', 3), 0.6),
+           ('screech', at('fell.') - 0.1, 0.5), ('thud', at('fell.') + 0.3, 0.6), ('rise', at('On') - 0.2, 0.5), ('whoosh', at('looked'), 0.5),
+           ('freeze', at('There'), 0.4), ('pop', at('Look,'), 0.6), ('heartbeat', at('They', 2), 0.5), ('whoosh', at('then'), 0.5),
+           ('swell', at('And', 3), 0.7), ('chime', at('staircase'), 0.8), ('sparkle', at('gold'), 0.7), ('chime', at('Part'), 0.7)]
+    return dur, ev
+
+
+CFG = {'muralla': cfg_muralla, 'saltar': cfg_saltar, 'pueblo': cfg_pueblo, 'puebloen': cfg_puebloen, 'gatita1': cfg_gatita1, 'gatita': cfg_gatita, 'nevera': cfg_nevera, 'obbyen': cfg_obbyen, 'gtasecretos2': cfg_gtasecretos2, 'mini': cfg_mini, 'cumple': cfg_cumple, 'sahara': cfg_sahara, 'obby': cfg_obby, 'gtatrucos4': cfg_gtatrucos4, 'everest': cfg_everest, 'huracan': cfg_huracan, 'gtatrucos3': cfg_gtatrucos3, 'gtasecretos': cfg_gtasecretos, 'gtasecretosen': cfg_gtasecretosen, 'gtarico': cfg_gtarico, 'antartida': cfg_antartida, 'jupiter': cfg_jupiter, 'gtatrucos2': cfg_gtatrucos2, 'venus': cfg_venus, 'gtareal': cfg_gtareal, 'gtatrucos': cfg_gtatrucos, 'gtatipsen': cfg_gtatipsen, 'gtaleaken': cfg_gtaleaken, 'gtahoyen': cfg_gtahoyen, 'gtaflorida': cfg_gtaflorida, 'gtaeggs': cfg_gtaeggs, 'gtaleak': cfg_gtaleak, 'gtahoy': cfg_gtahoy, 'congela': cfg_congela, 'avion': cfg_avion, 'rueda': cfg_rueda, 'inventa': cfg_inventa, 'gta19': cfg_gta19, 'anios': cfg_anios, 'volcan': cfg_volcan, 'marte': cfg_marte, 'salto': cfg_salto, 'mar': cfg_mar, 'rapido': cfg_rapido, 'limites': cfg_limites, 'agua': cfg_agua, 'espacio': cfg_espacio, 'tiempo': cfg_tiempo, 'insomnio': cfg_insomnio, 'presente': cfg_presente, 'oceanos': cfg_oceanos, 'nombre': cfg_nombre, 'nivel0largo': cfg_nivel0largo, 'doble': cfg_doble, 'luna': cfg_luna, 'fuerte': cfg_fuerte, 'nivel0': cfg_nivel0, 'futuro': cfg_futuro, 'gta6': cfg_gta6, 'agujero': cfg_agujero, 'parpadeo': cfg_parpadeo, 'sol': cfg_sol, 'duplicar': cfg_duplicar, 'largo1': cfg_largo1, 'mentiras': cfg_mentiras, 'reflejo': cfg_reflejo, 'mentes': cfg_mentes, 'tierra': cfg_tierra}
 
 
 def read_wav(p):

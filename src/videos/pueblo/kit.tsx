@@ -34,6 +34,21 @@ export const brickTex = (rep: [number, number]) => cached('brick' + rep, () => c
     c.fillRect(x + 3, y + 3, bw - 6, bh - 6);
   }
 }, rep));
+/** piedra de muralla: bloques grises irregulares con juntas oscuras y algo de musgo */
+export const stoneTex = (rep: [number, number]) => cached('stone' + rep, () => canvasTex(512, 512, (c) => {
+  c.fillStyle = '#4b4842'; c.fillRect(0, 0, 512, 512);
+  const bh = 64, bw = 128;
+  let s = 7; const rnd = () => { s = (s * 9301 + 49297) % 233280; return s / 233280; };
+  for (let r = 0; r < 512 / bh; r++) for (let i = -1; i < 512 / bw + 1; i++) {
+    const x = i * bw + (r % 2 ? bw / 2 : 0) + (rnd() - 0.5) * 10, y = r * bh;
+    const v = Math.floor(rnd() * 34);
+    c.fillStyle = `rgb(${128 + v},${124 + v},${116 + v})`;
+    c.beginPath(); c.roundRect(x + 4, y + 4, bw - 8, bh - 8, 10); c.fill();
+    c.fillStyle = 'rgba(255,255,255,0.10)'; c.fillRect(x + 8, y + 7, bw - 18, 6);
+    c.fillStyle = 'rgba(0,0,0,0.16)'; c.fillRect(x + 8, y + bh - 14, bw - 16, 6);
+    if (rnd() < 0.12) { c.fillStyle = 'rgba(70,110,50,0.55)'; c.beginPath(); c.ellipse(x + rnd() * bw, y + bh - 8, 22, 9, 0, 0, 7); c.fill(); }
+  }
+}, rep));
 export const woodTex = (rep: [number, number]) => cached('wood' + rep, () => canvasTex(256, 256, (c) => {
   for (let i = 0; i < 8; i++) { const v = (i * 37) % 4 * 8; c.fillStyle = `rgb(${150 + v},${92 + v / 2},${48})`; c.fillRect(0, i * 32, 256, 32); c.fillStyle = 'rgba(0,0,0,0.25)'; c.fillRect(0, i * 32, 256, 2); }
 }, rep));
@@ -94,7 +109,7 @@ const shirtTex = (kind: string, base: string) => cached('shirt' + kind + base, (
 
 // ---------- personaje de bloques ----------
 export type Hair = 'spiky' | 'bun' | 'long' | 'short' | 'bald' | 'cap' | 'bob' | 'swoop';
-export type Look = {skin?: string; shirt: string; pants: string; hair: Hair; hairColor?: string; chain?: boolean; collar?: boolean; glasses?: boolean; mop?: boolean; phone?: boolean; lashes?: boolean; iris?: string; shoes?: string; belt?: string; jacket?: string; pattern?: 'plaid' | 'stripe'; jeans?: boolean; capUnder?: string};
+export type Look = {skin?: string; shirt: string; pants: string; hair: Hair; hairColor?: string; chain?: boolean; collar?: boolean; glasses?: boolean; mop?: boolean; phone?: boolean; lashes?: boolean; iris?: string; shoes?: string; belt?: string; jacket?: string; pattern?: 'plaid' | 'stripe'; jeans?: boolean; capUnder?: string; stick?: boolean; can?: boolean; blanket?: string};
 const M: React.FC<{g: THREE.BufferGeometry; at: [number, number, number]; c: string; r?: number; rot?: [number, number, number]; sc?: [number, number, number]; map?: THREE.Texture}> = ({g, at, c, r = 0.45, rot = [0, 0, 0], sc = [1, 1, 1], map}) => (
   <mesh position={at} rotation={rot} scale={sc} geometry={g} castShadow receiveShadow><meshStandardMaterial color={map ? '#ffffff' : c} map={map} roughness={r} /></mesh>
 );
@@ -170,17 +185,25 @@ export const Blocky: React.FC<{look: Look; p: [number, number, number]; ry?: num
         {look.collar && <B a={[0.22, 0.16, 0.04]} at={[0, 1.9, 0.27]} c="#ffffff" />}
         {look.chain && <mesh position={[0, 1.72, 0.28]}><torusGeometry args={[0.28, 0.045, 8, 24, Math.PI]} /><meshStandardMaterial color="#ffd23f" metalness={0.9} roughness={0.2} /></mesh>}
         {/* brazos */}
-        <group position={[-0.75, 1.95, 0]} rotation={[aL, 0, -aRz * 0.6]}><B a={[0.48, 0.8, 0.5]} at={[0, -0.4, 0]} c={look.jacket ?? look.shirt} map={look.jacket ? undefined : sMap} /><B a={[0.46, 0.22, 0.48]} at={[0, -0.9, 0]} c={skin} /></group>
+        <group position={[-0.75, 1.95, 0]} rotation={[aL, 0, -aRz * 0.6]}><B a={[0.48, 0.8, 0.5]} at={[0, -0.4, 0]} c={look.jacket ?? look.shirt} map={look.jacket ? undefined : sMap} /><B a={[0.46, 0.22, 0.48]} at={[0, -0.9, 0]} c={skin} />
+          {look.stick && <M g={rbox([0.12, 1.9, 0.12])} at={[0, -1.0, 0.25]} rot={[1.35, 0, 0]} c="#7c4a24" r={0.8} />}</group>
         <group position={[0.75, 1.95, 0]} rotation={[aR, 0, aRz]}>
           <B a={[0.48, 0.8, 0.5]} at={[0, -0.4, 0]} c={look.jacket ?? look.shirt} map={look.jacket ? undefined : sMap} /><B a={[0.46, 0.22, 0.48]} at={[0, -0.9, 0]} c={skin} />
           {look.phone && <B a={[0.3, 0.5, 0.06]} at={[0, -1.1, 0.28]} c="#111" r={0.2} />}
+          {look.stick && <M g={rbox([0.12, 1.9, 0.12])} at={[0, -1.0, 0.25]} rot={[1.35, 0, 0]} c="#8b5a2b" r={0.8} />}
           {look.mop && <group position={[0, -1.0, 0.1]}><B a={[0.07, 2.4, 0.07]} at={[0, 0, 0]} c="#8b5a2b" /><B a={[0.5, 0.2, 0.3]} at={[0, -1.2, 0]} c="#d8d2c0" /></group>}
         </group>
+        {look.blanket && <><B a={[1.25, 1.25, 0.7]} at={[0, 1.42, 0]} c={look.blanket} r={0.9} /><B a={[1.9, 0.9, 0.72]} at={[0, 1.95, 0]} c={look.blanket} r={0.9} /></>}
         {/* cabeza */}
         <group position={[0, 2.0, 0]} rotation={[hX, hY, hZ]}>
           <mesh position={[0, 0.44, 0]} material={fmat} geometry={headGeo} castShadow />
           {look.glasses && <><B a={[0.3, 0.16, 0.05]} at={[-0.15, 0.5, 0.39]} c="#0b0b0b" r={0.1} /><B a={[0.3, 0.16, 0.05]} at={[0.15, 0.5, 0.39]} c="#0b0b0b" r={0.1} /><B a={[0.7, 0.04, 0.05]} at={[0, 0.55, 0.39]} c="#0b0b0b" r={0.1} /></>}
           <group scale={[0.84, 0.86, 0.84]} position={[0, 0.06, 0]}><Hairdo h={look.hair} c={hc} under={look.capUnder} /></group>
+          {look.can && <group position={[0, 1.12, 0]}>
+            <mesh castShadow><cylinderGeometry args={[0.42, 0.42, 0.55, 24, 1, true]} /><meshStandardMaterial color="#d4d4d8" metalness={0.85} roughness={0.25} side={THREE.DoubleSide} /></mesh>
+            <mesh position={[0, -0.02, 0]}><cylinderGeometry args={[0.425, 0.425, 0.3, 24, 1, true]} /><meshStandardMaterial color="#dc2626" roughness={0.5} side={THREE.DoubleSide} /></mesh>
+            {[0, 1, 2, 3, 4, 5].map((i) => <mesh key={i} position={[Math.cos(i / 6 * Math.PI * 2) * 0.4, 0.36, Math.sin(i / 6 * Math.PI * 2) * 0.4]}><coneGeometry args={[0.09, 0.2, 4]} /><meshStandardMaterial color="#e5e7eb" metalness={0.9} roughness={0.2} /></mesh>)}
+          </group>}
         </group>
       </group>
     </group>

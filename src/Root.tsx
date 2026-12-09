@@ -70,6 +70,7 @@ import {ObbyEnShort, ObbyEnThumb, DURATION_S as D_OBEN} from './videos/obbyen/Ma
 import {NeveraShort, NeveraThumb, DURATION_S as D_NEV} from './videos/nevera/Main';
 import {GatitaShort, GatitaThumb, GatitaP1, P1_DURATION_S as D_GAT1, DURATION_S as D_GAT} from './videos/gatita/Main';
 import {SaltarShort, SaltarThumb, SALTAR_DUR} from './videos/saltar/Main';
+import {MurallaShort, MurallaThumb, MURALLA_DUR} from './videos/muralla/Main';
 import {PuebloShort, PuebloThumb, PUEBLO_DUR, PuebloEnShort, PuebloEnThumb, PUEBLOEN_DUR} from './videos/pueblo/Main';
 import {FPS, W, H} from './fx';
 
@@ -211,6 +212,8 @@ export const RemotionRoot: React.FC = () => (
     <Still id="GatitaThumb" component={GatitaThumb} width={W} height={H} />
     <Composition id="SaltarShort" component={SaltarShort} durationInFrames={Math.round(SALTAR_DUR * FPS)} fps={FPS} width={W} height={H} />
     <Still id="SaltarThumb" component={SaltarThumb} width={W} height={H} />
+    <Composition id="MurallaShort" component={MurallaShort} durationInFrames={Math.round(MURALLA_DUR * FPS)} fps={FPS} width={W} height={H} />
+    <Still id="MurallaThumb" component={MurallaThumb} width={W} height={H} />
     <Composition id="PuebloShort" component={PuebloShort} durationInFrames={Math.round(PUEBLO_DUR * FPS)} fps={FPS} width={W} height={H} />
     <Still id="PuebloThumb" component={PuebloThumb} width={W} height={H} />
     <Composition id="PuebloEnShort" component={PuebloEnShort} durationInFrames={Math.round(PUEBLOEN_DUR * FPS)} fps={FPS} width={W} height={H} />

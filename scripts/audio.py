@@ -1654,7 +1654,89 @@ def cfg_puebloen(m):
     return _cfg_pueblo(m, 'puebloen')
 
 
-CFG = {'pueblo': cfg_pueblo, 'puebloen': cfg_puebloen, 'gatita1': cfg_gatita1, 'gatita': cfg_gatita, 'nevera': cfg_nevera, 'obbyen': cfg_obbyen, 'gtasecretos2': cfg_gtasecretos2, 'mini': cfg_mini, 'cumple': cfg_cumple, 'sahara': cfg_sahara, 'obby': cfg_obby, 'gtatrucos4': cfg_gtatrucos4, 'everest': cfg_everest, 'huracan': cfg_huracan, 'gtatrucos3': cfg_gtatrucos3, 'gtasecretos': cfg_gtasecretos, 'gtasecretosen': cfg_gtasecretosen, 'gtarico': cfg_gtarico, 'antartida': cfg_antartida, 'jupiter': cfg_jupiter, 'gtatrucos2': cfg_gtatrucos2, 'venus': cfg_venus, 'gtareal': cfg_gtareal, 'gtatrucos': cfg_gtatrucos, 'gtatipsen': cfg_gtatipsen, 'gtaleaken': cfg_gtaleaken, 'gtahoyen': cfg_gtahoyen, 'gtaflorida': cfg_gtaflorida, 'gtaeggs': cfg_gtaeggs, 'gtaleak': cfg_gtaleak, 'gtahoy': cfg_gtahoy, 'congela': cfg_congela, 'avion': cfg_avion, 'rueda': cfg_rueda, 'inventa': cfg_inventa, 'gta19': cfg_gta19, 'anios': cfg_anios, 'volcan': cfg_volcan, 'marte': cfg_marte, 'salto': cfg_salto, 'mar': cfg_mar, 'rapido': cfg_rapido, 'limites': cfg_limites, 'agua': cfg_agua, 'espacio': cfg_espacio, 'tiempo': cfg_tiempo, 'insomnio': cfg_insomnio, 'presente': cfg_presente, 'oceanos': cfg_oceanos, 'nombre': cfg_nombre, 'nivel0largo': cfg_nivel0largo, 'doble': cfg_doble, 'luna': cfg_luna, 'fuerte': cfg_fuerte, 'nivel0': cfg_nivel0, 'futuro': cfg_futuro, 'gta6': cfg_gta6, 'agujero': cfg_agujero, 'parpadeo': cfg_parpadeo, 'sol': cfg_sol, 'duplicar': cfg_duplicar, 'largo1': cfg_largo1, 'mentiras': cfg_mentiras, 'reflejo': cfg_reflejo, 'mentes': cfg_mentes, 'tierra': cfg_tierra}
+# ---------- musica alegre y saltarina (serie pueblo, estilo historias de bloques) ----------
+def marimba(f, d=0.35):
+    t = t_(d)
+    s = np.sin(2 * np.pi * f * t) + 0.35 * np.sin(2 * np.pi * f * 4 * t) * np.exp(-t * 40)
+    return s * np.exp(-t * 9) * env(len(t), 0.002, 0.04)
+
+
+def pizz(f, d=0.18):
+    t = t_(d)
+    s = np.sin(2 * np.pi * f * t) + 0.5 * np.sin(2 * np.pi * f * 2 * t) + 0.2 * np.sin(2 * np.pi * f * 3 * t)
+    return s * np.exp(-t * 22) * env(len(t), 0.002, 0.02)
+
+
+def clap(d=0.15):
+    t = t_(d)
+    n = noise(d)
+    n = n - lowpass(n, 0.3)
+    e = np.exp(-t * 35) + 0.6 * np.exp(-np.maximum(t - 0.012, 0) * 35) * (t > 0.012)
+    return n * e * 0.8
+
+
+def bouncy(m, s, e, minor=False):
+    """bucle pegadizo: pizzicato en el bajo, marimba con melodia, palmas en 2 y 4"""
+    B = m.beat
+    prog = [(57, 'm'), (53, 'M'), (48, 'M'), (55, 'M')] if minor else [(48, 'M'), (57, 'm'), (53, 'M'), (55, 'M')]
+    mel = [12, 16, 19, 16, 21, 19, 16, 14, 12, 16, 19, 24, 23, 19, 21, 19]
+
+    def f(b, t):
+        root, q = prog[(b // 4) % 4]
+        third = 3 if q == 'm' else 4
+        # bajo pizzicato: raiz - quinta
+        add(m.b, pizz(note(root - 12)), t, 0.55)
+        add(m.b, pizz(note(root - 5)), t + B / 2, 0.35)
+        # acorde staccato en los contratiempos
+        for k in (0, third, 7):
+            add(m.b, pizz(note(root + 12 + k), 0.12), t + B / 2, 0.12)
+        # palmas en 2 y 4, shaker en corcheas
+        if b % 2:
+            add(m.b, clap(), t, 0.35)
+        add(m.b, hat(0.04), t, 0.08)
+        add(m.b, hat(0.04), t + B / 2, 0.12)
+        # melodia de marimba (cada corchea, con huecos)
+        for k in range(2):
+            i = (b * 2 + k) % 32
+            if i % 8 in (5, 7) and (b // 8) % 2 == 0:
+                continue
+            iv = mel[i % 16] - (3 if (minor and mel[i % 16] % 12 == 4) else 0)
+            add(m.b, marimba(note(root + iv - (12 if root > 52 else 0))), t + k * B / 2, 0.22)
+
+    m.loop(s, e, f)
+
+
+def cfg_saltar(m):
+    ws = json.load(open('src/videos/saltar/words.json'))
+    def at(pre, n=1):
+        c = 0
+        for w in ws:
+            if w['text'].lower().startswith(pre.lower()):
+                c += 1
+                if c == n:
+                    return w['start_ms'] / 1000
+        raise KeyError(pre)
+    dur = round(ws[-1]['end_ms'] / 1000 + 2.4, 1)
+    m.beat = 60 / 118
+    twist = at('wasn')
+    bouncy(m, 0.0, twist - 0.3)
+    bouncy(m, twist - 0.3 + 0.0, dur, minor=True)
+    ev = [('poof', 0.05, 0.9), ('whoosh', 0.0, 0.5)]
+    for i in range(1, 30):
+        try:
+            ev.append(('poof', at('poof', i) + 0.02, 0.8))
+        except KeyError:
+            break
+    ev += [('pop', at('stairs'), 0.5), ('pop', at('rolling'), 0.4), ('ding', at('standing'), 0.5), ('pop', at('skateboard'), 0.5),
+           ('pop', at('sneezed'), 0.6), ('thud', at('hat.'), 0.5), ('ding', at('Max'), 0.5), ('whoosh', at('family') - 0.2, 0.4),
+           ('sparkle', at('shiny'), 0.6), ('pop', at('covered'), 0.4), ('whoosh', at('climbed'), 0.4), ('pop', at('sipped'), 0.4),
+           ('sparkle', at('pizza'), 0.5), ('chime', at('fountain'), 0.5), ('thud', at('dropped'), 0.5),
+           ('rise', at('checked') - 0.2, 0.5), ('whoosh', at('jumped.', 3), 0.6), ('sparkle', at('Everyone', 2), 0.6),
+           ('heartbeat', twist, 0.6), ('ding', at('Would'), 0.5)]
+    return dur, ev
+
+
+CFG = {'saltar': cfg_saltar, 'pueblo': cfg_pueblo, 'puebloen': cfg_puebloen, 'gatita1': cfg_gatita1, 'gatita': cfg_gatita, 'nevera': cfg_nevera, 'obbyen': cfg_obbyen, 'gtasecretos2': cfg_gtasecretos2, 'mini': cfg_mini, 'cumple': cfg_cumple, 'sahara': cfg_sahara, 'obby': cfg_obby, 'gtatrucos4': cfg_gtatrucos4, 'everest': cfg_everest, 'huracan': cfg_huracan, 'gtatrucos3': cfg_gtatrucos3, 'gtasecretos': cfg_gtasecretos, 'gtasecretosen': cfg_gtasecretosen, 'gtarico': cfg_gtarico, 'antartida': cfg_antartida, 'jupiter': cfg_jupiter, 'gtatrucos2': cfg_gtatrucos2, 'venus': cfg_venus, 'gtareal': cfg_gtareal, 'gtatrucos': cfg_gtatrucos, 'gtatipsen': cfg_gtatipsen, 'gtaleaken': cfg_gtaleaken, 'gtahoyen': cfg_gtahoyen, 'gtaflorida': cfg_gtaflorida, 'gtaeggs': cfg_gtaeggs, 'gtaleak': cfg_gtaleak, 'gtahoy': cfg_gtahoy, 'congela': cfg_congela, 'avion': cfg_avion, 'rueda': cfg_rueda, 'inventa': cfg_inventa, 'gta19': cfg_gta19, 'anios': cfg_anios, 'volcan': cfg_volcan, 'marte': cfg_marte, 'salto': cfg_salto, 'mar': cfg_mar, 'rapido': cfg_rapido, 'limites': cfg_limites, 'agua': cfg_agua, 'espacio': cfg_espacio, 'tiempo': cfg_tiempo, 'insomnio': cfg_insomnio, 'presente': cfg_presente, 'oceanos': cfg_oceanos, 'nombre': cfg_nombre, 'nivel0largo': cfg_nivel0largo, 'doble': cfg_doble, 'luna': cfg_luna, 'fuerte': cfg_fuerte, 'nivel0': cfg_nivel0, 'futuro': cfg_futuro, 'gta6': cfg_gta6, 'agujero': cfg_agujero, 'parpadeo': cfg_parpadeo, 'sol': cfg_sol, 'duplicar': cfg_duplicar, 'largo1': cfg_largo1, 'mentiras': cfg_mentiras, 'reflejo': cfg_reflejo, 'mentes': cfg_mentes, 'tierra': cfg_tierra}
 
 
 def read_wav(p):
@@ -1688,7 +1770,9 @@ def main(name):
     duck = lowpass(duck, 0.0008)
 
     nz = lambda x: x / (np.max(np.abs(x)) + 1e-9)
-    mix = nz(voice) * 0.95 + nz(music) * 0.32 * duck + nz(sfx) * 0.45
+    mg, dk = (0.42, 0.62) if name == 'saltar' else (0.32, 0.45)
+    duck = 1 - (1 - duck) * (1 - dk) / 0.55
+    mix = nz(voice) * 0.95 + nz(music) * mg * duck + nz(sfx) * 0.45
     mix /= np.max(np.abs(mix)) / 0.95
     pre = f'/tmp/mezcla_{name}.wav'
     with wave.open(pre, 'wb') as w:

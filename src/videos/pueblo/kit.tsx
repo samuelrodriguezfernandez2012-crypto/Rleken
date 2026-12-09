@@ -38,7 +38,7 @@ export const woodTex = (rep: [number, number]) => cached('wood' + rep, () => can
   for (let i = 0; i < 8; i++) { const v = (i * 37) % 4 * 8; c.fillStyle = `rgb(${150 + v},${92 + v / 2},${48})`; c.fillRect(0, i * 32, 256, 32); c.fillStyle = 'rgba(0,0,0,0.25)'; c.fillRect(0, i * 32, 256, 2); }
 }, rep));
 
-export type Face = 'smile' | 'grin' | 'shock' | 'frown' | 'smug' | 'angry' | 'sad' | 'stare';
+export type Face = 'smile' | 'grin' | 'shock' | 'frown' | 'smug' | 'angry' | 'sad' | 'stare' | 'joy';
 /** cara pintada (estilo clasico de juego de bloques): textura 1024x512 que envuelve la cabeza cilindrica; la cara va en el centro */
 const faceTex = (f: Face, skin: string, lashes: boolean, iris: string) => cached(['face2', f, skin, lashes, iris].join(), () => canvasTex(1024, 512, (c) => {
   c.fillStyle = skin; c.fillRect(0, 0, 1024, 512);
@@ -53,7 +53,7 @@ const faceTex = (f: Face, skin: string, lashes: boolean, iris: string) => cached
     if (f === 'smug' || f === 'stare' || f === 'angry') { c.fillStyle = skin; c.fillRect(x - 36, ey - 40, 72, 40 - rh * 0.35); c.strokeStyle = '#111'; c.lineWidth = 6; c.beginPath(); c.moveTo(x - 32, ey - rh * 0.35); c.lineTo(x + 32, ey - rh * 0.35); c.stroke(); }
     if (lashes) { c.lineWidth = 5; c.lineCap = 'round'; const sd = x < cx ? -1 : 1; c.beginPath(); c.moveTo(x + sd * 22, ey - rh + 4); c.lineTo(x + sd * 38, ey - rh - 8); c.stroke(); }
   };
-  eye(cx - 58); eye(cx + 58);
+  if (f === 'joy') { c.strokeStyle = '#111'; c.lineWidth = 9; c.lineCap = 'round'; for (const x of [cx - 58, cx + 58]) { c.beginPath(); c.arc(x, ey + 10, 24, 1.15 * Math.PI, 1.85 * Math.PI); c.stroke(); } } else { eye(cx - 58); eye(cx + 58); }
   const brow = (x: number, a: number, dy = 0) => { c.save(); c.translate(x, ey - 52 + dy); c.rotate(a); c.fillStyle = '#2a1a10'; c.fillRect(-26, -4, 52, 8); c.restore(); };
   for (const x of [cx - 58, cx + 58]) {
     const k = x < cx ? 1 : -1;
@@ -62,7 +62,7 @@ const faceTex = (f: Face, skin: string, lashes: boolean, iris: string) => cached
   c.lineWidth = 7; c.lineCap = 'round'; c.strokeStyle = '#111';
   const my = 330;
   if (f === 'smile') { c.beginPath(); c.arc(cx, my - 30, 34, 0.2 * Math.PI, 0.8 * Math.PI); c.stroke(); }
-  if (f === 'grin') { c.fillStyle = '#4a0d18'; c.beginPath(); c.moveTo(cx - 48, my - 14); c.quadraticCurveTo(cx, my + 70, cx + 48, my - 14); c.closePath(); c.fill(); c.stroke(); c.fillStyle = '#fff'; c.fillRect(cx - 36, my - 12, 72, 12); }
+  if (f === 'grin' || f === 'joy') { c.fillStyle = '#4a0d18'; c.beginPath(); c.moveTo(cx - 48, my - 14); c.quadraticCurveTo(cx, my + 70, cx + 48, my - 14); c.closePath(); c.fill(); c.stroke(); c.fillStyle = '#fff'; c.fillRect(cx - 36, my - 12, 72, 12); }
   if (f === 'shock') { c.fillStyle = '#3b0a12'; c.beginPath(); c.ellipse(cx, my + 4, 20, 28, 0, 0, 7); c.fill(); c.stroke(); }
   if (f === 'frown' || f === 'sad') { c.beginPath(); c.arc(cx, my + 34, 30, 1.25 * Math.PI, 1.75 * Math.PI); c.stroke(); }
   if (f === 'smug') { c.beginPath(); c.moveTo(cx - 26, my); c.quadraticCurveTo(cx + 12, my + 10, cx + 36, my - 14); c.stroke(); }
@@ -131,14 +131,14 @@ export const Blocky: React.FC<{look: Look; p: [number, number, number]; ry?: num
   const B: React.FC<{a: [number, number, number]; at: [number, number, number]; c: string; r?: number; map?: THREE.Texture}> = ({a, at, c, r = 0.45, map}) => <M g={rbox(a)} at={at} c={c} r={r} map={map} />;
   const sMap = look.pattern ? shirtTex(look.pattern, look.shirt) : undefined;
   const pMap = look.jeans ? shirtTex('jeans', look.pants) : undefined;
-  // movimiento procedural (rapido)
-  const T = t * 1.5 + ph;
-  const bounce = act * Math.abs(Math.sin(T * 6)) * 0.14;
-  const aR = arm + act * Math.sin(T * 5) * 0.75;
-  const aL = armL + act * Math.sin(T * 5 + 2.2) * 0.55;
-  const aRz = act * (0.15 + 0.2 * Math.sin(T * 3));
-  const sway = act * Math.sin(T * 3) * 0.1;
-  const hX = headX + act * Math.sin(T * 6) * 0.09, hY = headY + act * Math.sin(T * 2.3) * 0.28, hZ = act * Math.sin(T * 3.1) * 0.12;
+  // reposo tranquilo (sin bailar): respiracion y miradas lentas; los gestos se piden con arm/armL/headX/headY
+  const T = t + ph;
+  const bounce = 0.012 * Math.sin(T * 2.2);
+  const aR = arm - walk * 0.8 + act * Math.sin(T * 1.6) * 0.04;
+  const aL = armL + walk * 0.8 + act * Math.sin(T * 1.6 + 1.3) * 0.04;
+  const aRz = 0.05;
+  const sway = 0;
+  const hX = headX + act * Math.sin(T * 0.9) * 0.03, hY = headY + act * Math.sin(T * 0.55) * 0.12, hZ = 0;
   const shoes = look.shoes ?? '#1f1f1f';
   return (
     <group position={[p[0], p[1] + bob + jump + bounce, p[2]]} rotation={[0, ry + sway * 1.5, 0]} scale={s}>

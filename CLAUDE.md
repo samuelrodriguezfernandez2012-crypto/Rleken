@@ -88,3 +88,8 @@ El espectador tiene que quedar enganchado desde el primer fotograma:
   iglesia/escenarios de ladrillo, etiquetas flotantes sobre la cabeza, subtítulo de UNA palabra en el centro. Ejemplo: `src/videos/pueblo/Main.tsx`.
 - Voz: ElevenLabs "Adam" vía Speko (voice `pNInz6obpgDQGcFmaJgB`, allowedProviders `elevenlabs`), acelerada x1.22 con atempo. Dos versiones: EN y ES.
 - Historias originales (no copiar las del canal de referencia). Sin logo ni nombre de la marca del juego.
+- Estilo corregido (9 dic 2026, tras quejas): personajes QUIETOS (nada de bailar; solo respirar y gestos puntuales), voz Adam casi x2
+  (pausas comprimidas + atempo ~1.5, ~4 palabras/s), música alegre de fondo SIEMPRE (`bouncy` en `scripts/audio.py`),
+  subtítulo de una palabra amarillo-lima en minúscula (estilo goopie), escenarios exteriores luminosos (`src/videos/pueblo/town.tsx`).
+  Referencia: PartBlox "In This Town, Every Time Someone Says Your Name, You Get $1". Solo versión en INGLÉS.
+- Con el usuario se habla SIEMPRE en español. Vista previa rápida de fotogramas: `node .stills.mjs <Comp> <dir> frames...`.

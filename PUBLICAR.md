@@ -372,3 +372,5 @@ Ve hasta el final: el giro no te lo esperas 🤯
 - YouTube: https://www.youtube.com/watch?v=HPyC863h8mA — CANCELADO (queda privado). El usuario sube a mano `chiki_saltar_SIN_MUSICA.mp4` con "Numbers" de TEMPOREX desde la app
 - Etiquetas: in this town, if you jump you vanish, animation, story, funny shorts, what if, town rules
 - Comentario para fijar: "Would YOU jump to find out where they go? 👇"
+- Versión final con música "Numbers" (TEMPOREX) en bucle de fondo: `out/saltar/chiki_saltar_NUMBERS.mp4` (no está en git)
+  → https://www.youtube.com/watch?v=RQeibhg12LQ — programado 9 dic 18:30 (Europe/Madrid), público

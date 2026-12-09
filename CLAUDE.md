@@ -96,3 +96,5 @@ El espectador tiene que quedar enganchado desde el primer fotograma:
 - Música de la serie (9 dic 2026): el usuario quiere "Numbers" de TEMPOREX (con copyright, no se puede meter por código).
   Entregar SIEMPRE una versión SIN música (`NOMUSIC=1 python3 scripts/audio.py <nombre>` → `public/<nombre>/mezcla_sinmusica.wav`, mux con el MP4)
   y el usuario la sube desde la app de YouTube añadiendo "Numbers" bajita (15-20 %). No programarla por vidIQ.
+- Feedback 9 dic 2026 (al usuario le ENCANTÓ «saltar»). Para los PRÓXIMOS episodios: cámara más alejada (planos medios/generales
+  la mayor parte del tiempo, primeros planos de cara solo en momentos clave) y pueblo MÁS GRANDE (muchas más casas, calles, no solo 4 casas).

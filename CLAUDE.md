@@ -98,3 +98,9 @@ El espectador tiene que quedar enganchado desde el primer fotograma:
   y el usuario la sube desde la app de YouTube añadiendo "Numbers" bajita (15-20 %). No programarla por vidIQ.
 - Feedback 9 dic 2026 (al usuario le ENCANTÓ «saltar»). Para los PRÓXIMOS episodios: cámara más alejada (planos medios/generales
   la mayor parte del tiempo, primeros planos de cara solo en momentos clave) y pueblo MÁS GRANDE (muchas más casas, calles, no solo 4 casas).
+- Feedback 9 dic 2026 tras «muralla» (le gustó la historia). Para los PRÓXIMOS episodios:
+  1. Casas MÁS CLARAS y bonitas: formas reconocibles (tejado a dos aguas bien marcado, puerta, ventanas con marco, colores distintos por casa),
+     nada de bloques raros u oscuros; escenarios bien iluminados donde se entienda qué es cada cosa.
+  2. Personajes VISIBLES desde el primer segundo: el gancho siempre con el protagonista en plano (no planos vacíos de paisaje/objetos).
+  3. Voz a "x1,75" en vez de "x2": un poco más lenta que muralla (4,4 pal/s) → ~3,8 palabras/s
+     (mismas pausas comprimidas, atempo ~1,3 en vez de 1,5).

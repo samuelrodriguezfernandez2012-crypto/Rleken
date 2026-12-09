@@ -361,3 +361,8 @@ Ve hasta el final: el giro no te lo esperas 🤯
 - Título: La abandonaron en Nochebuena… 🥺🎄 (Parte 1) #shorts
 - Final: "¿Le abrirá la puerta? Parte 2 mañana" → la Parte 2 (escenas 3-4) se genera el 9 dic con vidIQ MiniMax H3.
 - Comentario para fijar: ¿Le abrirá la puerta? 🐱 SÍ o NO 👇 Mañana lo descubres.
+
+## In This Town, Everyone Can See Your Money (EN) — serie «In this town»
+- YouTube: https://www.youtube.com/watch?v=iN2MFYb9Iiw
+- MP4: out/puebloen/chiki_puebloen_short.mp4 (65,9 s, voz Adam, subtítulos amarillos estilo goopie, final "huss huss")
+- Título: In This Town, Everyone Can See Your Money 💰 #shorts

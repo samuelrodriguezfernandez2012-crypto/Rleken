@@ -1771,6 +1771,9 @@ def main(name):
 
     nz = lambda x: x / (np.max(np.abs(x)) + 1e-9)
     mg, dk = (0.42, 0.62) if name == 'saltar' else (0.32, 0.45)
+    nomus = bool(os.environ.get('NOMUSIC'))  # version sin musica (para poner la musica en la app de YouTube)
+    if nomus:
+        mg = 0.0
     duck = 1 - (1 - duck) * (1 - dk) / 0.55
     mix = nz(voice) * 0.95 + nz(music) * mg * duck + nz(sfx) * 0.45
     mix /= np.max(np.abs(mix)) / 0.95
@@ -1782,7 +1785,7 @@ def main(name):
         w.writeframes((mix * 32767).astype(np.int16).tobytes())
     os.makedirs(f'public/{name}', exist_ok=True)
     subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', pre, '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11', '-ar', str(SR),
-                    f'public/{name}/mezcla.wav'], check=True)
+                    f'public/{name}/mezcla_sinmusica.wav' if nomus else f'public/{name}/mezcla.wav'], check=True)
     print(name, 'ok', dur, 's')
 
 

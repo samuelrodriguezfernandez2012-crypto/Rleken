@@ -7,6 +7,7 @@ import {Dopa, Sticker} from '../dopa';
 import {World, Blocky, Look, Face, Cam, mixCam} from '../pueblo/kit';
 import {WallWorld, WALL_H, WALL_T, Shoe, Sandwich, TV, Junk, GoldStairs, HighClouds} from './set';
 import words from './words.json';
+import wordsEs from '../murallaes/words.json';
 
 /** «In this town, there's a wall» (Parte 1) */
 type Wd = {text: string; start_ms: number; end_ms: number};
@@ -201,9 +202,9 @@ const shotAt = (t: number): Shot => {
 };
 
 // ---------- subtitulo de una palabra (amarillo, centro) ----------
-const OneWord: React.FC<{t: number}> = ({t}) => {
+const OneWord: React.FC<{t: number; ws?: Wd[]}> = ({t, ws = WS}) => {
   const ms = t * 1000;
-  const w = WS.find((x, i) => ms >= x.start_ms - 30 && ms < (WS[i + 1] ? Math.min(WS[i + 1].start_ms - 30, x.end_ms + 400) : x.end_ms + 400));
+  const w = ws.find((x, i) => ms >= x.start_ms - 30 && ms < (ws[i + 1] ? Math.min(ws[i + 1].start_ms - 30, x.end_ms + 400) : x.end_ms + 400));
   if (!w) return null;
   const k = easeOut(ramp(t, w.start_ms / 1000 - 0.03, w.start_ms / 1000 + 0.05));
   return (
@@ -217,7 +218,9 @@ const Big: React.FC<{text: string; t: number; t0: number; color?: string; top?: 
   <div style={{position: 'absolute', left: 0, right: 0, top, textAlign: 'center', fontFamily: 'Baloo', fontWeight: 800, fontSize: 120, color, WebkitTextStroke: '10px #000', paintOrder: 'stroke fill', textShadow: '0 10px 0 #000', transform: `scale(${1.35 - 0.35 * easeOut(ramp(t, t0, t0 + 0.18))})`}}>{text}</div>
 );
 
-export const MurallaShort: React.FC = () => {
+/** es: version en espanol (misma imagen, voz y textos en espanol) */
+export const MurallaShort: React.FC<{es?: boolean}> = ({es = false}) => {
+  const tr = (en: string, sp: string) => (es ? sp : en);
   loadFonts();
   const t = useCurrentFrame() / FPS;
   const sh = shotAt(t);
@@ -229,17 +232,17 @@ export const MurallaShort: React.FC = () => {
     {at: T.ever, e: '🚫', x: 820, y: 540, s: 0.9}, {at: T.fellD, e: '😱', x: 800, y: 560, s: 0.9}, {at: T.shine + 0.4, e: '✨', x: 820, y: 520, s: 1}];
   const scene = (
     <World cam={cam} sky={sh.sky}>
-      <WallWorld />
+      <WallWorld es={es} />
       {sh.clouds && <HighClouds y={WALL_H + 110} />}
       {sh.actors.map((a, i) => <Blocky key={i} t={t} ph={i * 1.7} life={1} {...a} />)}
       {sh.extra}
     </World>
   );
-  const day = t >= T.day1 && t < T.fourth ? (t < T.day2 ? 'DAY 1' : t < T.day3 ? 'DAY 2' : 'DAY 3') : t >= T.fourth && t < T.looked ? 'DAY 4' : null;
+  const day = t >= T.day1 && t < T.fourth ? (t < T.day2 ? tr('DAY 1', 'DÍA 1') : t < T.day3 ? tr('DAY 2', 'DÍA 2') : tr('DAY 3', 'DÍA 3')) : t >= T.fourth && t < T.looked ? tr('DAY 4', 'DÍA 4') : null;
   const day0 = t < T.day2 ? T.day1 : t < T.day3 ? T.day2 : t < T.fourth ? T.day3 : T.fourth;
   return (
     <AbsoluteFill style={{background: '#000'}}>
-      <Audio src={staticFile('muralla/mezcla.wav')} />
+      <Audio src={staticFile(es ? 'murallaes/mezcla.wav' : 'muralla/mezcla.wav')} />
       <Dopa t={t} dur={MURALLA_DUR} cuts={cuts} punches={punches} impacts={impacts} stickers={stickers} bar="#ecff3d">
         <AbsoluteFill>{scene}
           {(sh.tint ?? 0) > 0 && <AbsoluteFill style={{background: '#0b1640', opacity: sh.tint, mixBlendMode: 'multiply'}} />}
@@ -247,17 +250,17 @@ export const MurallaShort: React.FC = () => {
           {t >= T.shine && <AbsoluteFill style={{background: 'radial-gradient(circle at 50% 30%, rgba(255,226,120,0.55), rgba(255,200,60,0) 60%)', opacity: easeOut(ramp(t, T.shine, T.stair))}} />}
         </AbsoluteFill>
       </Dopa>
-      {t < T.giant && <div style={{position: 'absolute', left: 0, right: 0, top: 200, textAlign: 'center', fontFamily: 'Baloo', fontWeight: 800, fontSize: 84, color: '#fff', WebkitTextStroke: '8px #000', paintOrder: 'stroke fill', transform: `scale(${t < 0.12 ? 1.4 - t * 3.3 : 1})`}}>IN THIS TOWN…</div>}
-      {t >= T.giant && t < T.nobody && <Big text="50 METERS" t={t} t0={at('50')} color="#ecff3d" top={330} />}
+      {t < T.giant && <div style={{position: 'absolute', left: 0, right: 0, top: 200, textAlign: 'center', fontFamily: 'Baloo', fontWeight: 800, fontSize: 84, color: '#fff', WebkitTextStroke: '8px #000', paintOrder: 'stroke fill', transform: `scale(${t < 0.12 ? 1.4 - t * 3.3 : 1})`}}>{tr('IN THIS TOWN…', 'EN ESTE PUEBLO…')}</div>}
+      {t >= T.giant && t < T.nobody && <Big text={tr('50 METERS', '50 METROS')} t={t} t0={at('50')} color="#ecff3d" top={330} />}
       {day && <Big text={day} t={t} t0={day0} />}
-      {t < T.part && <OneWord t={t} />}
+      {t < T.part && <OneWord t={t} ws={es ? (wordsEs as Wd[]) : WS} />}
       {t >= T.part && (
         <AbsoluteFill style={{justifyContent: 'center', alignItems: 'center'}}>
           <div style={{fontFamily: 'Baloo', fontWeight: 800, fontSize: 190, color: '#ffd84a', textAlign: 'center', lineHeight: 0.95, WebkitTextStroke: '12px #3b2400', paintOrder: 'stroke fill', textShadow: '0 12px 0 #3b2400', transform: `scale(${0.5 + 0.5 * easeOut(ramp(t, T.part, T.part + 0.3))})`, marginTop: -200}}>
-            PART 2
+            {tr('PART 2', 'PARTE 2')}
           </div>
           <div style={{fontFamily: 'Baloo', fontWeight: 800, fontSize: 78, color: '#fff', WebkitTextStroke: '7px #000', paintOrder: 'stroke fill', marginTop: 20, opacity: ramp(t, T.part + 0.4, T.part + 0.7)}}>
-            follow so you don't miss it 🔔
+            {tr("follow so you don't miss it 🔔", 'sígueme para verla 🔔')}
           </div>
         </AbsoluteFill>
       )}
@@ -277,6 +280,25 @@ export const MurallaThumb: React.FC = () => {
       </World>
       <div style={{position: 'absolute', left: 30, right: 30, top: 150, textAlign: 'center', fontFamily: 'Baloo', fontWeight: 800, fontSize: 120, lineHeight: 1.0, color: '#fff', WebkitTextStroke: '9px #000', paintOrder: 'stroke fill', textShadow: '0 10px 0 #000'}}>
         DON'T CLIMB<br /><span style={{color: '#ecff3d'}}>THE WALL</span>
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+export const MurallaEsShort: React.FC = () => <MurallaShort es />;
+
+export const MurallaEsThumb: React.FC = () => {
+  loadFonts();
+  const cam: Cam = {p: [30, 18, 70], l: [0, 42, 4], fov: 55};
+  return (
+    <AbsoluteFill style={{background: '#000'}}>
+      <World cam={cam} sky={SKY_DAWN}>
+        <WallWorld es />
+        <Blocky look={L.meClimb} p={[2, 44, FACE_Z + 0.75]} ry={Math.PI} face="frown" arm={-2.9} armL={-2.4} s={2.4} />
+        <GoldStairs k={1} t={0.3} />
+      </World>
+      <div style={{position: 'absolute', left: 30, right: 30, top: 150, textAlign: 'center', fontFamily: 'Baloo', fontWeight: 800, fontSize: 118, lineHeight: 1.0, color: '#fff', WebkitTextStroke: '9px #000', paintOrder: 'stroke fill', textShadow: '0 10px 0 #000'}}>
+        NO ESCALES<br /><span style={{color: '#ecff3d'}}>EL MURO</span>
       </div>
     </AbsoluteFill>
   );

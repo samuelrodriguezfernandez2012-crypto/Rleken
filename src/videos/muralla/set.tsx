@@ -101,26 +101,27 @@ const Slum: React.FC = () => {
 
 /** cartel de madera "DO NOT CLIMB" en la muralla */
 const signTex = (() => {
-  let tx: THREE.Texture | null = null;
-  return () => {
-    if (tx) return tx;
+  const cache: Record<string, THREE.Texture> = {};
+  return (es = false) => {
+    const key = es ? 'es' : 'en';
+    if (cache[key]) return cache[key];
     const cv = document.createElement('canvas'); cv.width = 512; cv.height = 256;
     const c = cv.getContext('2d')!;
     c.fillStyle = '#b45309'; c.fillRect(0, 0, 512, 256);
     for (let i = 0; i < 4; i++) { c.fillStyle = 'rgba(0,0,0,0.18)'; c.fillRect(0, i * 64, 512, 3); }
-    c.fillStyle = '#fff7ed'; c.font = 'bold 92px sans-serif'; c.textAlign = 'center'; c.fillText('DO NOT', 256, 110); c.fillText('CLIMB', 256, 214);
-    tx = new THREE.CanvasTexture(cv); tx.colorSpace = THREE.SRGBColorSpace; return tx;
+    c.fillStyle = '#fff7ed'; c.font = `bold ${es ? 78 : 92}px sans-serif`; c.textAlign = 'center'; c.fillText(es ? 'PROHIBIDO' : 'DO NOT', 256, 110); c.fillText(es ? 'ESCALAR' : 'CLIMB', 256, 214);
+    const tx = new THREE.CanvasTexture(cv); tx.colorSpace = THREE.SRGBColorSpace; cache[key] = tx; return tx;
   };
 })();
 
-export const WallWorld: React.FC<{other?: boolean}> = ({other = true}) => (
+export const WallWorld: React.FC<{other?: boolean; es?: boolean}> = ({other = true, es = false}) => (
   <group>
     <Wall />
     <Slum />
     {other && <group rotation={[0, Math.PI, 0]}><Slum /></group>}
     <group position={[-9, 0, FACE + 0.05]}>
       <Bx a={[0.3, 4, 0.3]} at={[0, 2, 0.4]} c="#5b3a1e" />
-      <mesh position={[0, 4.4, 0.6]}><planeGeometry args={[4, 2]} /><meshStandardMaterial map={signTex()} roughness={0.9} /></mesh>
+      <mesh position={[0, 4.4, 0.6]}><planeGeometry args={[4, 2]} /><meshStandardMaterial map={signTex(es)} roughness={0.9} /></mesh>
     </group>
     {[[-80, 20], [80, 30]].map(([x, z], i) => <Tree key={i} at={[x, 0, z]} s={1.2} />)}
   </group>

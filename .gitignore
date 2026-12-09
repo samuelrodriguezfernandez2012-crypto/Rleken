@@ -3,3 +3,7 @@ node_modules/
 assets/mezcla_pre.wav
 assets/voz_48k.wav
 out/*.log
+
+# musica con copyright del usuario (no subir al repo)
+out/*/numbers_*.mp3
+out/*/*_NUMBERS.mp4

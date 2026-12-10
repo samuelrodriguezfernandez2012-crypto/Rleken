@@ -408,3 +408,8 @@ Ve hasta el final: el giro no te lo esperas 🤯
 - Voz Adam +3,5 semitonos y x1,15 (mismo tono/velocidad que la referencia: ~186 Hz); HUSS en tandas de 3 como el original
 - YouTube: https://www.youtube.com/watch?v=TJfP3IUH_V8 — programado 10 dic 19:00 (Europe/Madrid), público
 - Comentario para fijar: Tag the friend who's still single 😭👇
+
+## Preparados la noche del 10 dic 2026 (subida programada)
+- 11 dic: GTA 6 Trucos #6 (`out/gtatrucos6`), ¿Cuánto aguantarías DENTRO del Sol? #13 (`out/dentrosol`), HUSS "everybody got a gift… except me" (`out/regalo`).
+- 12 dic: ¿Cuánto aguantarías en una ESTRELLA DE NEUTRONES? #14 (`out/neutrones`). Título: "¿Cuánto aguantarías en una ESTRELLA DE NEUTRONES? 💫 #14 #shorts".
+  Comentario fijado: "¿Sabías que el oro de tu anillo viene de un choque de estrellas? 🤯 Mañana #15: dentro de un tornado 🌪️"

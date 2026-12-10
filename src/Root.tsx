@@ -75,6 +75,7 @@ import {SaltarShort, SaltarThumb, SALTAR_DUR} from './videos/saltar/Main';
 import {NoviaShort, NoviaThumb, NOVIA_DUR} from './videos/novia/Main';
 import {GtaTrucos6Short, GtaTrucos6Thumb, DURATION_S as GTATRUCOS6_DUR} from './videos/gtatrucos6/Main';
 import {RegaloShort, RegaloThumb, REGALO_DUR} from './videos/regalo/Main';
+import {NeutronesShort, NeutronesThumb, DURATION_S as NEUTRONES_DUR} from './videos/neutrones/Main';
 import {DentroSolShort, DentroSolThumb, DURATION_S as DENTROSOL_DUR} from './videos/dentrosol/Main';
 import {MurallaShort, MurallaThumb, MurallaEsShort, MurallaEsThumb, MURALLA_DUR} from './videos/muralla/Main';
 import {PuebloShort, PuebloThumb, PUEBLO_DUR, PuebloEnShort, PuebloEnThumb, PUEBLOEN_DUR} from './videos/pueblo/Main';
@@ -230,6 +231,8 @@ export const RemotionRoot: React.FC = () => (
     <Still id="GtaTrucos6Thumb" component={GtaTrucos6Thumb} width={W} height={H} />
     <Composition id="RegaloShort" component={RegaloShort} durationInFrames={Math.round(REGALO_DUR * FPS)} fps={FPS} width={W} height={H} />
     <Still id="RegaloThumb" component={RegaloThumb} width={W} height={H} />
+    <Composition id="NeutronesShort" component={NeutronesShort} durationInFrames={Math.round(NEUTRONES_DUR * FPS)} fps={FPS} width={W} height={H} />
+    <Still id="NeutronesThumb" component={NeutronesThumb} width={W} height={H} />
     <Composition id="DentroSolShort" component={DentroSolShort} durationInFrames={Math.round(DENTROSOL_DUR * FPS)} fps={FPS} width={W} height={H} />
     <Still id="DentroSolThumb" component={DentroSolThumb} width={W} height={H} />
     <Composition id="MurallaShort" component={MurallaShort} durationInFrames={Math.round(MURALLA_DUR * FPS)} fps={FPS} width={W} height={H} />

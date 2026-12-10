@@ -401,3 +401,10 @@ Ve hasta el final: el giro no te lo esperas 🤯
 
 ## En este pueblo, nadie escala el muro 🧱 (Parte 1, ES, voz Álvaro x1,5)
 - NO se ha subido por vidIQ (bloqueado: lleva "Numbers" con copyright). Subir a mano `out/murallaes/chiki_murallaes_SIN_MUSICA.mp4` + "Numbers" desde la app.
+
+## In this town everybody has a girlfriend… except me 💔 HUSS (10 dic 2026, EN, meme de 5 s)
+- Copia del formato de https://youtube.com/shorts/HBPP5kXp8a4 ("everybody goes out partying except me" + HUSS botando el balón)
+- MP4: `out/novia/chiki_novia_short.mp4` (5,2 s) · miniatura `out/novia/miniatura.png` · composición `NoviaShort`
+- Voz Adam +3,5 semitonos y x1,15 (mismo tono/velocidad que la referencia: ~186 Hz); HUSS en tandas de 3 como el original
+- YouTube: https://www.youtube.com/watch?v=TJfP3IUH_V8 — programado 10 dic 19:00 (Europe/Madrid), público
+- Comentario para fijar: Tag the friend who's still single 😭👇

@@ -118,3 +118,5 @@ El espectador tiene que quedar enganchado desde el primer fotograma:
   · SUBTÍTULOS: una palabra cada vez, cambio seco sin animación, BLANCO extra-negrita con borde oscuro, un poco por debajo del centro; la coletilla en amarillo grande.
   · VOZ del género: voz normal acelerada ~20 % y +4 semitonos (aguda); un único narrador lee también las frases de los personajes.
   · Antes de renderizar: hoja con un fotograma de cada plano y revisar (cámara dentro de una casa, personaje tapando, plano vacío).
+- VOZ EN ESPAÑOL (10 dic 2026): el usuario odia "Rafa". Elegida **Álvaro** (ElevenLabs `3xATW5paiEuC6JI5e3fg`, acento de España, NO latino),
+  con tono +6 semitonos (`asetrate=24000*2^(6/12),aresample,atempo=1/2^(6/12)`) y velocidad **x1,5** (RMIN 1.45 / RMAX 1.6 en `scripts/align_es.py`).

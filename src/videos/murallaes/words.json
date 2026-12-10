@@ -1,408 +1,408 @@
 [
 {
 "text": "En",
-"start_ms": 67,
-"end_ms": 126
+"start_ms": 86,
+"end_ms": 148
 },
 {
 "text": "este",
-"start_ms": 126,
-"end_ms": 304
+"start_ms": 148,
+"end_ms": 273
 },
 {
 "text": "pueblo",
-"start_ms": 304,
-"end_ms": 483
+"start_ms": 273,
+"end_ms": 586
 },
 {
 "text": "hay",
-"start_ms": 483,
-"end_ms": 542
+"start_ms": 586,
+"end_ms": 648
 },
 {
 "text": "un",
-"start_ms": 542,
-"end_ms": 661
+"start_ms": 648,
+"end_ms": 773
 },
 {
 "text": "muro,",
-"start_ms": 661,
-"end_ms": 1076
+"start_ms": 773,
+"end_ms": 1273
 },
 {
 "text": "un",
-"start_ms": 1217,
-"end_ms": 1331
+"start_ms": 1380,
+"end_ms": 1443
 },
 {
 "text": "muro",
-"start_ms": 1331,
-"end_ms": 1503
+"start_ms": 1443,
+"end_ms": 1630
 },
 {
 "text": "gigante",
-"start_ms": 1503,
-"end_ms": 1789
+"start_ms": 1630,
+"end_ms": 1943
 },
 {
 "text": "de",
-"start_ms": 1789,
-"end_ms": 1846
+"start_ms": 1943,
+"end_ms": 2005
 },
 {
 "text": "piedra,",
-"start_ms": 1846,
-"end_ms": 2189
+"start_ms": 2005,
+"end_ms": 2318
 },
 {
 "text": "de",
-"start_ms": 2246,
-"end_ms": 2303
+"start_ms": 2318,
+"end_ms": 2380
 },
 {
 "text": "50",
-"start_ms": 2303,
-"end_ms": 2589
+"start_ms": 2380,
+"end_ms": 2755
 },
 {
 "text": "metros.",
-"start_ms": 2589,
-"end_ms": 3103
+"start_ms": 2755,
+"end_ms": 3068
 },
 {
 "text": "Nadie",
-"start_ms": 3208,
-"end_ms": 3494
+"start_ms": 3187,
+"end_ms": 3374
 },
 {
 "text": "sabe",
-"start_ms": 3494,
-"end_ms": 3665
+"start_ms": 3374,
+"end_ms": 3562
 },
 {
 "text": "quién",
-"start_ms": 3665,
-"end_ms": 3779
+"start_ms": 3562,
+"end_ms": 3687
 },
 {
 "text": "lo",
-"start_ms": 3779,
-"end_ms": 3836
+"start_ms": 3687,
+"end_ms": 3749
 },
 {
 "text": "construyó.",
-"start_ms": 3836,
-"end_ms": 4236
+"start_ms": 3749,
+"end_ms": 4124
 },
 {
 "text": "Dicen",
-"start_ms": 4342,
-"end_ms": 4514
+"start_ms": 4229,
+"end_ms": 4417
 },
 {
 "text": "que",
-"start_ms": 4514,
-"end_ms": 4628
+"start_ms": 4417,
+"end_ms": 4479
 },
 {
 "text": "al",
-"start_ms": 4628,
-"end_ms": 4685
+"start_ms": 4479,
+"end_ms": 4542
 },
 {
 "text": "otro",
-"start_ms": 4685,
-"end_ms": 4799
+"start_ms": 4542,
+"end_ms": 4729
 },
 {
 "text": "lado",
-"start_ms": 4799,
-"end_ms": 4971
+"start_ms": 4729,
+"end_ms": 4917
 },
 {
 "text": "vive",
-"start_ms": 4971,
-"end_ms": 5085
+"start_ms": 4917,
+"end_ms": 5104
 },
 {
 "text": "el",
-"start_ms": 5085,
-"end_ms": 5142
+"start_ms": 5104,
+"end_ms": 5167
 },
 {
 "text": "pueblo",
-"start_ms": 5142,
-"end_ms": 5371
+"start_ms": 5167,
+"end_ms": 5479
 },
 {
 "text": "rico.",
-"start_ms": 5371,
-"end_ms": 5656
+"start_ms": 5479,
+"end_ms": 5792
 },
 {
 "text": "Y",
-"start_ms": 5767,
-"end_ms": 5925
+"start_ms": 5905,
+"end_ms": 5968
 },
 {
 "text": "cada",
-"start_ms": 5925,
-"end_ms": 6083
+"start_ms": 5968,
+"end_ms": 6093
 },
 {
 "text": "noche",
-"start_ms": 6083,
-"end_ms": 6321
+"start_ms": 6093,
+"end_ms": 6468
 },
 {
 "text": "tiran",
-"start_ms": 6321,
-"end_ms": 6558
+"start_ms": 6530,
+"end_ms": 6718
 },
 {
 "text": "su",
-"start_ms": 6558,
-"end_ms": 6717
+"start_ms": 6718,
+"end_ms": 6780
 },
 {
 "text": "basura",
-"start_ms": 6717,
-"end_ms": 7033
+"start_ms": 6780,
+"end_ms": 7093
 },
 {
 "text": "por",
-"start_ms": 7033,
-"end_ms": 7113
+"start_ms": 7093,
+"end_ms": 7218
 },
 {
 "text": "encima.",
-"start_ms": 7113,
-"end_ms": 7508
+"start_ms": 7218,
+"end_ms": 7593
 },
 {
 "text": "Zapatos",
-"start_ms": 7659,
-"end_ms": 7984
+"start_ms": 7706,
+"end_ms": 8019
 },
 {
 "text": "viejos,",
-"start_ms": 7984,
-"end_ms": 8374
+"start_ms": 8019,
+"end_ms": 8394
 },
 {
 "text": "medio",
-"start_ms": 8524,
-"end_ms": 8759
+"start_ms": 8521,
+"end_ms": 8659
 },
 {
 "text": "bocadillo,",
-"start_ms": 8759,
-"end_ms": 9229
+"start_ms": 8659,
+"end_ms": 9210
 },
 {
 "text": "una",
-"start_ms": 9385,
-"end_ms": 9552
+"start_ms": 9381,
+"end_ms": 9519
 },
 {
 "text": "tele",
-"start_ms": 9552,
-"end_ms": 9718
+"start_ms": 9519,
+"end_ms": 9726
 },
 {
 "text": "rota.",
-"start_ms": 9718,
-"end_ms": 10135
+"start_ms": 9726,
+"end_ms": 10001
 },
 {
 "text": "Para",
-"start_ms": 10309,
-"end_ms": 10452
+"start_ms": 10306,
+"end_ms": 10431
 },
 {
 "text": "nosotros",
-"start_ms": 10452,
-"end_ms": 10811
+"start_ms": 10431,
+"end_ms": 10868
 },
 {
 "text": "no",
-"start_ms": 10811,
-"end_ms": 10883
+"start_ms": 10931,
+"end_ms": 11056
 },
 {
 "text": "es",
-"start_ms": 10883,
-"end_ms": 10955
+"start_ms": 11056,
+"end_ms": 11118
 },
 {
 "text": "basura.",
-"start_ms": 10955,
-"end_ms": 11386
+"start_ms": 11118,
+"end_ms": 11493
 },
 {
 "text": "Es",
-"start_ms": 11508,
-"end_ms": 11652
-},
-{
-"text": "la",
-"start_ms": 11652,
+"start_ms": 11599,
 "end_ms": 11724
 },
 {
-"text": "cena.",
+"text": "la",
 "start_ms": 11724,
-"end_ms": 12011
+"end_ms": 11787
+},
+{
+"text": "cena.",
+"start_ms": 11787,
+"end_ms": 12099
 },
 {
 "text": "La",
-"start_ms": 12160,
-"end_ms": 12292
+"start_ms": 12218,
+"end_ms": 12281
 },
 {
 "text": "abuela",
-"start_ms": 12292,
-"end_ms": 12490
+"start_ms": 12281,
+"end_ms": 12469
 },
 {
 "text": "Rosa",
-"start_ms": 12490,
-"end_ms": 12688
+"start_ms": 12469,
+"end_ms": 12656
 },
 {
 "text": "duerme",
-"start_ms": 12688,
-"end_ms": 12887
+"start_ms": 12656,
+"end_ms": 12906
 },
 {
 "text": "con",
-"start_ms": 12887,
-"end_ms": 13019
+"start_ms": 12906,
+"end_ms": 13032
 },
 {
 "text": "la",
-"start_ms": 13019,
-"end_ms": 13085
+"start_ms": 13032,
+"end_ms": 13094
 },
 {
 "text": "misma",
-"start_ms": 13085,
-"end_ms": 13283
+"start_ms": 13094,
+"end_ms": 13282
 },
 {
 "text": "manta",
-"start_ms": 13283,
-"end_ms": 13481
+"start_ms": 13282,
+"end_ms": 13532
 },
 {
 "text": "desde",
-"start_ms": 13481,
-"end_ms": 13680
+"start_ms": 13532,
+"end_ms": 13720
 },
 {
 "text": "hace",
-"start_ms": 13680,
-"end_ms": 13812
+"start_ms": 13720,
+"end_ms": 13845
 },
 {
 "text": "veinte",
-"start_ms": 13812,
-"end_ms": 14076
+"start_ms": 13845,
+"end_ms": 14095
 },
 {
 "text": "años.",
-"start_ms": 14076,
-"end_ms": 14407
+"start_ms": 14095,
+"end_ms": 14408
 },
 {
 "text": "Cayó",
-"start_ms": 14558,
-"end_ms": 14808
+"start_ms": 14554,
+"end_ms": 14761
 },
 {
 "text": "del",
-"start_ms": 14808,
-"end_ms": 14891
+"start_ms": 14761,
+"end_ms": 14899
 },
 {
 "text": "cielo.",
-"start_ms": 14891,
-"end_ms": 15308
+"start_ms": 14899,
+"end_ms": 15243
 },
 {
 "text": "Mi",
-"start_ms": 15611,
-"end_ms": 15733
+"start_ms": 15613,
+"end_ms": 15680
 },
 {
 "text": "mejor",
-"start_ms": 15733,
-"end_ms": 15916
+"start_ms": 15680,
+"end_ms": 15880
 },
 {
 "text": "amigo,",
-"start_ms": 15916,
-"end_ms": 16282
+"start_ms": 15880,
+"end_ms": 16213
 },
 {
 "text": "Sam,",
-"start_ms": 16282,
-"end_ms": 16648
+"start_ms": 16280,
+"end_ms": 16613
 },
 {
 "text": "lleva",
-"start_ms": 16709,
-"end_ms": 16892
+"start_ms": 16726,
+"end_ms": 16860
 },
 {
 "text": "una",
-"start_ms": 16892,
-"end_ms": 17014
+"start_ms": 16860,
+"end_ms": 16993
 },
 {
 "text": "corona",
-"start_ms": 17014,
-"end_ms": 17258
+"start_ms": 16993,
+"end_ms": 17260
 },
 {
 "text": "hecha",
-"start_ms": 17258,
-"end_ms": 17441
+"start_ms": 17260,
+"end_ms": 17393
 },
 {
 "text": "con",
-"start_ms": 17441,
-"end_ms": 17502
+"start_ms": 17393,
+"end_ms": 17526
 },
 {
 "text": "una",
-"start_ms": 17502,
-"end_ms": 17624
+"start_ms": 17526,
+"end_ms": 17660
 },
 {
 "text": "lata.",
-"start_ms": 17624,
-"end_ms": 17929
+"start_ms": 17660,
+"end_ms": 17926
 },
 {
 "text": "Y",
-"start_ms": 18076,
-"end_ms": 18231
+"start_ms": 18074,
+"end_ms": 18143
 },
 {
 "text": "hay",
-"start_ms": 18231,
-"end_ms": 18308
+"start_ms": 18143,
+"end_ms": 18281
 },
 {
 "text": "una",
-"start_ms": 18308,
-"end_ms": 18463
+"start_ms": 18281,
+"end_ms": 18419
 },
 {
 "text": "norma.",
-"start_ms": 18463,
-"end_ms": 18849
+"start_ms": 18419,
+"end_ms": 18763
 },
 {
 "text": "Nadie",
@@ -417,91 +417,91 @@
 {
 "text": "el",
 "start_ms": 19506,
-"end_ms": 19506
+"end_ms": 19570
 },
 {
 "text": "muro.",
-"start_ms": 19506,
-"end_ms": 19823
+"start_ms": 19570,
+"end_ms": 19887
 },
 {
 "text": "Nunca.",
-"start_ms": 19931,
+"start_ms": 19994,
 "end_ms": 20375
 },
 {
 "text": "Porque",
-"start_ms": 20522,
-"end_ms": 20745
+"start_ms": 20521,
+"end_ms": 20659
 },
 {
 "text": "si",
-"start_ms": 20745,
-"end_ms": 20819
+"start_ms": 20659,
+"end_ms": 20797
 },
 {
 "text": "los",
-"start_ms": 20819,
-"end_ms": 20968
+"start_ms": 20797,
+"end_ms": 20866
 },
 {
 "text": "ricos",
-"start_ms": 20968,
-"end_ms": 21265
+"start_ms": 20866,
+"end_ms": 21141
 },
 {
 "text": "nos",
-"start_ms": 21265,
-"end_ms": 21413
+"start_ms": 21141,
+"end_ms": 21279
 },
 {
 "text": "ven,",
-"start_ms": 21413,
-"end_ms": 21636
+"start_ms": 21279,
+"end_ms": 21555
 },
 {
 "text": "deja",
-"start_ms": 21710,
-"end_ms": 21933
+"start_ms": 21624,
+"end_ms": 21831
 },
 {
 "text": "de",
-"start_ms": 21933,
-"end_ms": 22007
+"start_ms": 21831,
+"end_ms": 21900
 },
 {
 "text": "caer",
-"start_ms": 22007,
-"end_ms": 22155
+"start_ms": 21900,
+"end_ms": 22038
 },
 {
 "text": "basura",
-"start_ms": 22155,
-"end_ms": 22527
+"start_ms": 22038,
+"end_ms": 22452
 },
 {
 "text": "y",
-"start_ms": 22527,
-"end_ms": 22527
+"start_ms": 22521,
+"end_ms": 22590
 },
 {
 "text": "nos",
-"start_ms": 22527,
-"end_ms": 22675
+"start_ms": 22590,
+"end_ms": 22728
 },
 {
 "text": "morimos",
-"start_ms": 22675,
-"end_ms": 23046
+"start_ms": 22728,
+"end_ms": 23072
 },
 {
 "text": "de",
-"start_ms": 23046,
-"end_ms": 23120
+"start_ms": 23072,
+"end_ms": 23141
 },
 {
 "text": "hambre.",
-"start_ms": 23120,
+"start_ms": 23141,
 "end_ms": 23417
 },
 {
@@ -512,531 +512,531 @@
 {
 "text": "yo",
 "start_ms": 23691,
-"end_ms": 23754
+"end_ms": 23753
 },
 {
 "text": "estaba",
-"start_ms": 23754,
-"end_ms": 24006
+"start_ms": 23753,
+"end_ms": 24003
 },
 {
 "text": "harto",
-"start_ms": 24006,
-"end_ms": 24194
+"start_ms": 24003,
+"end_ms": 24191
 },
 {
 "text": "de",
-"start_ms": 24194,
-"end_ms": 24257
+"start_ms": 24191,
+"end_ms": 24253
 },
 {
 "text": "comer",
-"start_ms": 24257,
-"end_ms": 24445
+"start_ms": 24253,
+"end_ms": 24441
 },
 {
 "text": "sus",
-"start_ms": 24445,
-"end_ms": 24571
+"start_ms": 24441,
+"end_ms": 24566
 },
 {
 "text": "sobras.",
-"start_ms": 24571,
-"end_ms": 24948
+"start_ms": 24566,
+"end_ms": 25003
 },
 {
 "text": "Así",
-"start_ms": 25098,
-"end_ms": 25344
+"start_ms": 25116,
+"end_ms": 25323
 },
 {
 "text": "que",
-"start_ms": 25344,
-"end_ms": 25427
+"start_ms": 25323,
+"end_ms": 25392
 },
 {
 "text": "una",
-"start_ms": 25427,
-"end_ms": 25591
+"start_ms": 25392,
+"end_ms": 25530
 },
 {
 "text": "noche",
-"start_ms": 25591,
-"end_ms": 25838
+"start_ms": 25530,
+"end_ms": 25806
 },
 {
 "text": "cogí",
-"start_ms": 25838,
-"end_ms": 26084
+"start_ms": 25806,
+"end_ms": 25944
 },
 {
 "text": "dos",
-"start_ms": 26084,
-"end_ms": 26249
+"start_ms": 25944,
+"end_ms": 26151
 },
 {
 "text": "palos",
-"start_ms": 26249,
-"end_ms": 26578
+"start_ms": 26151,
+"end_ms": 26427
 },
 {
 "text": "y",
-"start_ms": 26578,
-"end_ms": 26660
+"start_ms": 26427,
+"end_ms": 26461
 },
 {
 "text": "empecé",
-"start_ms": 26660,
-"end_ms": 26907
+"start_ms": 26427,
+"end_ms": 26703
 },
 {
 "text": "a",
-"start_ms": 26907,
-"end_ms": 26989
+"start_ms": 26703,
+"end_ms": 26737
 },
 {
 "text": "escalar.",
-"start_ms": 26989,
-"end_ms": 27400
+"start_ms": 26703,
+"end_ms": 27116
 },
 {
 "text": "Día",
-"start_ms": 27550,
-"end_ms": 27783
+"start_ms": 27552,
+"end_ms": 27739
 },
 {
 "text": "uno:",
-"start_ms": 27783,
-"end_ms": 28016
+"start_ms": 27739,
+"end_ms": 28052
 },
 {
 "text": "me",
-"start_ms": 28115,
-"end_ms": 28173
+"start_ms": 28158,
+"end_ms": 28220
 },
 {
 "text": "sangraban",
-"start_ms": 28173,
-"end_ms": 28522
+"start_ms": 28220,
+"end_ms": 28533
 },
 {
 "text": "las",
-"start_ms": 28522,
-"end_ms": 28639
+"start_ms": 28533,
+"end_ms": 28658
 },
 {
 "text": "manos.",
-"start_ms": 28639,
-"end_ms": 28930
+"start_ms": 28658,
+"end_ms": 28970
 },
 {
 "text": "Día",
-"start_ms": 29072,
-"end_ms": 29263
+"start_ms": 29078,
+"end_ms": 29274
 },
 {
 "text": "dos:",
-"start_ms": 29263,
-"end_ms": 29582
+"start_ms": 29274,
+"end_ms": 29601
 },
 {
 "text": "no",
-"start_ms": 29690,
-"end_ms": 29754
+"start_ms": 29666,
+"end_ms": 29797
 },
 {
 "text": "sentía",
-"start_ms": 29754,
-"end_ms": 30072
+"start_ms": 29797,
+"end_ms": 30058
 },
 {
 "text": "los",
-"start_ms": 30072,
-"end_ms": 30199
+"start_ms": 30058,
+"end_ms": 30189
 },
 {
 "text": "brazos.",
-"start_ms": 30199,
-"end_ms": 30582
+"start_ms": 30189,
+"end_ms": 30581
 },
 {
 "text": "Día",
-"start_ms": 30724,
-"end_ms": 30953
+"start_ms": 30726,
+"end_ms": 30852
 },
 {
 "text": "tres:",
-"start_ms": 30953,
-"end_ms": 31240
+"start_ms": 30852,
+"end_ms": 31232
 },
 {
 "text": "casi",
-"start_ms": 31337,
-"end_ms": 31509
+"start_ms": 31339,
+"end_ms": 31529
 },
 {
 "text": "me",
-"start_ms": 31509,
-"end_ms": 31624
+"start_ms": 31529,
+"end_ms": 31592
 },
 {
 "text": "caigo.",
-"start_ms": 31624,
-"end_ms": 31910
+"start_ms": 31592,
+"end_ms": 31908
 },
 {
 "text": "La",
-"start_ms": 32058,
-"end_ms": 32141
+"start_ms": 32054,
+"end_ms": 32192
 },
 {
 "text": "cuarta",
-"start_ms": 32141,
-"end_ms": 32475
+"start_ms": 32192,
+"end_ms": 32399
 },
 {
 "text": "mañana",
-"start_ms": 32475,
-"end_ms": 32808
+"start_ms": 32399,
+"end_ms": 32743
 },
 {
 "text": "llegué",
-"start_ms": 32808,
-"end_ms": 33058
+"start_ms": 32743,
+"end_ms": 32950
 },
 {
 "text": "arriba",
-"start_ms": 33058,
-"end_ms": 33308
+"start_ms": 32950,
+"end_ms": 33295
 },
 {
 "text": "y",
-"start_ms": 33308,
-"end_ms": 33391
+"start_ms": 33364,
+"end_ms": 33433
 },
 {
 "text": "miré",
-"start_ms": 33391,
-"end_ms": 33641
+"start_ms": 33433,
+"end_ms": 33640
 },
 {
 "text": "abajo.",
-"start_ms": 33641,
-"end_ms": 34141
+"start_ms": 33640,
+"end_ms": 33985
 },
 {
 "text": "Había",
-"start_ms": 34364,
-"end_ms": 34538
+"start_ms": 34366,
+"end_ms": 34553
 },
 {
 "text": "un",
-"start_ms": 34538,
-"end_ms": 34653
+"start_ms": 34553,
+"end_ms": 34616
 },
 {
 "text": "pueblo",
-"start_ms": 34653,
-"end_ms": 34827
+"start_ms": 34616,
+"end_ms": 34803
 },
 {
 "text": "exactamente",
-"start_ms": 34827,
-"end_ms": 35232
+"start_ms": 34803,
+"end_ms": 35303
 },
 {
 "text": "igual",
-"start_ms": 35232,
-"end_ms": 35405
+"start_ms": 35303,
+"end_ms": 35428
 },
 {
 "text": "que",
-"start_ms": 35405,
-"end_ms": 35463
+"start_ms": 35428,
+"end_ms": 35553
 },
 {
 "text": "el",
-"start_ms": 35463,
-"end_ms": 35521
+"start_ms": 35553,
+"end_ms": 35585
 },
 {
 "text": "nuestro.",
-"start_ms": 35521,
-"end_ms": 35810
+"start_ms": 35553,
+"end_ms": 35866
 },
 {
 "text": "Las",
-"start_ms": 35953,
-"end_ms": 36083
+"start_ms": 35967,
+"end_ms": 36092
 },
 {
 "text": "mismas",
-"start_ms": 36083,
-"end_ms": 36343
+"start_ms": 36092,
+"end_ms": 36342
 },
 {
 "text": "casas",
-"start_ms": 36343,
-"end_ms": 36538
+"start_ms": 36342,
+"end_ms": 36530
 },
 {
 "text": "rotas,",
-"start_ms": 36538,
-"end_ms": 36994
+"start_ms": 36530,
+"end_ms": 36905
 },
 {
 "text": "la",
-"start_ms": 36994,
-"end_ms": 37124
+"start_ms": 37011,
+"end_ms": 37074
 },
 {
 "text": "misma",
-"start_ms": 37124,
-"end_ms": 37319
+"start_ms": 37074,
+"end_ms": 37261
 },
 {
 "text": "basura,",
-"start_ms": 37319,
-"end_ms": 37710
+"start_ms": 37261,
+"end_ms": 37636
 },
 {
 "text": "las",
-"start_ms": 37820,
-"end_ms": 37951
+"start_ms": 37742,
+"end_ms": 37867
 },
 {
 "text": "mismas",
-"start_ms": 37951,
-"end_ms": 38211
+"start_ms": 37867,
+"end_ms": 38180
 },
 {
 "text": "caras",
-"start_ms": 38211,
-"end_ms": 38406
+"start_ms": 38180,
+"end_ms": 38430
 },
 {
 "text": "cansadas.",
-"start_ms": 38406,
-"end_ms": 38927
+"start_ms": 38430,
+"end_ms": 38930
 },
 {
 "text": "Un",
-"start_ms": 39073,
-"end_ms": 39205
+"start_ms": 39072,
+"end_ms": 39135
 },
 {
 "text": "niño",
-"start_ms": 39205,
-"end_ms": 39470
+"start_ms": 39135,
+"end_ms": 39389
 },
 {
 "text": "del",
-"start_ms": 39470,
-"end_ms": 39536
+"start_ms": 39389,
+"end_ms": 39516
 },
 {
 "text": "otro",
-"start_ms": 39536,
-"end_ms": 39668
+"start_ms": 39516,
+"end_ms": 39643
 },
 {
 "text": "lado",
-"start_ms": 39668,
-"end_ms": 39866
+"start_ms": 39643,
+"end_ms": 39833
 },
 {
 "text": "me",
-"start_ms": 39866,
-"end_ms": 39932
+"start_ms": 39833,
+"end_ms": 39897
 },
 {
 "text": "señaló",
-"start_ms": 39932,
-"end_ms": 40197
+"start_ms": 39897,
+"end_ms": 40214
 },
 {
 "text": "y",
-"start_ms": 40197,
-"end_ms": 40263
+"start_ms": 40214,
+"end_ms": 40277
 },
 {
 "text": "gritó:",
-"start_ms": 40263,
-"end_ms": 40594
+"start_ms": 40277,
+"end_ms": 40595
 },
 {
 "text": "¡Mirad!",
-"start_ms": 40739,
-"end_ms": 41184
+"start_ms": 40741,
+"end_ms": 41223
 },
 {
 "text": "¡Uno",
 "start_ms": 41292,
-"end_ms": 41483
+"end_ms": 41430
 },
 {
 "text": "de",
-"start_ms": 41483,
-"end_ms": 41546
+"start_ms": 41430,
+"end_ms": 41499
 },
 {
 "text": "los",
-"start_ms": 41546,
-"end_ms": 41673
+"start_ms": 41499,
+"end_ms": 41637
 },
 {
 "text": "ricos!",
-"start_ms": 41673,
-"end_ms": 42055
+"start_ms": 41637,
+"end_ms": 42051
 },
 {
 "text": "Ellos",
-"start_ms": 42199,
-"end_ms": 42447
+"start_ms": 42200,
+"end_ms": 42396
 },
 {
 "text": "esperaban",
-"start_ms": 42447,
-"end_ms": 42757
+"start_ms": 42396,
+"end_ms": 42789
 },
 {
 "text": "nuestra",
-"start_ms": 42757,
-"end_ms": 42943
+"start_ms": 42789,
+"end_ms": 42986
 },
 {
 "text": "basura.",
-"start_ms": 42943,
-"end_ms": 43315
+"start_ms": 42986,
+"end_ms": 43314
 },
 {
 "text": "Miré",
-"start_ms": 43462,
-"end_ms": 43605
+"start_ms": 43461,
+"end_ms": 43668
 },
 {
 "text": "mi",
-"start_ms": 43605,
-"end_ms": 43749
+"start_ms": 43668,
+"end_ms": 43737
 },
 {
 "text": "pueblo.",
-"start_ms": 43749,
-"end_ms": 44180
+"start_ms": 43737,
+"end_ms": 44081
 },
 {
 "text": "Luego",
-"start_ms": 44252,
-"end_ms": 44467
+"start_ms": 44199,
+"end_ms": 44337
 },
 {
 "text": "el",
-"start_ms": 44467,
-"end_ms": 44539
+"start_ms": 44337,
+"end_ms": 44406
 },
 {
 "text": "suyo.",
-"start_ms": 44539,
-"end_ms": 44898
+"start_ms": 44406,
+"end_ms": 44750
 },
 {
 "text": "Y",
-"start_ms": 45049,
-"end_ms": 45196
+"start_ms": 45046,
+"end_ms": 45109
 },
 {
 "text": "entonces,",
-"start_ms": 45196,
-"end_ms": 45565
+"start_ms": 45109,
+"end_ms": 45617
 },
 {
 "text": "algo",
-"start_ms": 45565,
-"end_ms": 45712
+"start_ms": 45680,
+"end_ms": 45870
 },
 {
 "text": "empezó",
-"start_ms": 45712,
-"end_ms": 45933
+"start_ms": 45870,
+"end_ms": 46061
 },
 {
 "text": "a",
-"start_ms": 45933,
-"end_ms": 46007
+"start_ms": 46061,
+"end_ms": 46124
 },
 {
 "text": "brillar",
-"start_ms": 46007,
-"end_ms": 46228
+"start_ms": 46124,
+"end_ms": 46378
 },
 {
 "text": "encima",
-"start_ms": 46228,
-"end_ms": 46523
+"start_ms": 46378,
+"end_ms": 46568
 },
 {
 "text": "de",
-"start_ms": 46523,
-"end_ms": 46596
+"start_ms": 46568,
+"end_ms": 46695
 },
 {
 "text": "mí.",
-"start_ms": 46596,
-"end_ms": 46818
+"start_ms": 46695,
+"end_ms": 46822
 },
 {
 "text": "Una",
-"start_ms": 46972,
-"end_ms": 47139
+"start_ms": 46968,
+"end_ms": 47106
 },
 {
 "text": "escalera",
-"start_ms": 47139,
-"end_ms": 47555
+"start_ms": 47106,
+"end_ms": 47450
 },
 {
 "text": "de",
-"start_ms": 47555,
-"end_ms": 47639
+"start_ms": 47450,
+"end_ms": 47519
 },
 {
 "text": "oro,",
-"start_ms": 47639,
-"end_ms": 47972
+"start_ms": 47519,
+"end_ms": 47795
 },
 {
 "text": "subiendo",
-"start_ms": 47972,
-"end_ms": 48389
+"start_ms": 47795,
+"end_ms": 48209
 },
 {
 "text": "hasta",
-"start_ms": 48389,
-"end_ms": 48555
+"start_ms": 48209,
+"end_ms": 48347
 },
 {
 "text": "las",
-"start_ms": 48555,
-"end_ms": 48639
+"start_ms": 48347,
+"end_ms": 48485
 },
 {
 "text": "nubes.",
-"start_ms": 48639,
-"end_ms": 49055
+"start_ms": 48485,
+"end_ms": 48830
 },
 {
 "text": "Parte",
-"start_ms": 49611,
-"end_ms": 49855
+"start_ms": 49614,
+"end_ms": 49821
 },
 {
 "text": "dos,",
-"start_ms": 49855,
-"end_ms": 50160
+"start_ms": 49821,
+"end_ms": 50165
 },
 {
 "text": "mañana.",
-"start_ms": 50263,
-"end_ms": 50629
+"start_ms": 50234,
+"end_ms": 50579
 }
 ]

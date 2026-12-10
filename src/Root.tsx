@@ -73,6 +73,9 @@ import {NeveraShort, NeveraThumb, DURATION_S as D_NEV} from './videos/nevera/Mai
 import {GatitaShort, GatitaThumb, GatitaThumb2, GatitaP1, GatitaP2, P1_DURATION_S as D_GAT1, P2_DURATION_S as D_GAT2, DURATION_S as D_GAT} from './videos/gatita/Main';
 import {SaltarShort, SaltarThumb, SALTAR_DUR} from './videos/saltar/Main';
 import {NoviaShort, NoviaThumb, NOVIA_DUR} from './videos/novia/Main';
+import {GtaTrucos6Short, GtaTrucos6Thumb, DURATION_S as GTATRUCOS6_DUR} from './videos/gtatrucos6/Main';
+import {RegaloShort, RegaloThumb, REGALO_DUR} from './videos/regalo/Main';
+import {DentroSolShort, DentroSolThumb, DURATION_S as DENTROSOL_DUR} from './videos/dentrosol/Main';
 import {MurallaShort, MurallaThumb, MurallaEsShort, MurallaEsThumb, MURALLA_DUR} from './videos/muralla/Main';
 import {PuebloShort, PuebloThumb, PUEBLO_DUR, PuebloEnShort, PuebloEnThumb, PUEBLOEN_DUR} from './videos/pueblo/Main';
 import {FPS, W, H} from './fx';
@@ -223,6 +226,12 @@ export const RemotionRoot: React.FC = () => (
     <Still id="SaltarThumb" component={SaltarThumb} width={W} height={H} />
     <Composition id="NoviaShort" component={NoviaShort} durationInFrames={Math.round(NOVIA_DUR * FPS)} fps={FPS} width={W} height={H} />
     <Still id="NoviaThumb" component={NoviaThumb} width={W} height={H} />
+    <Composition id="GtaTrucos6Short" component={GtaTrucos6Short} durationInFrames={Math.round(GTATRUCOS6_DUR * FPS)} fps={FPS} width={W} height={H} />
+    <Still id="GtaTrucos6Thumb" component={GtaTrucos6Thumb} width={W} height={H} />
+    <Composition id="RegaloShort" component={RegaloShort} durationInFrames={Math.round(REGALO_DUR * FPS)} fps={FPS} width={W} height={H} />
+    <Still id="RegaloThumb" component={RegaloThumb} width={W} height={H} />
+    <Composition id="DentroSolShort" component={DentroSolShort} durationInFrames={Math.round(DENTROSOL_DUR * FPS)} fps={FPS} width={W} height={H} />
+    <Still id="DentroSolThumb" component={DentroSolThumb} width={W} height={H} />
     <Composition id="MurallaShort" component={MurallaShort} durationInFrames={Math.round(MURALLA_DUR * FPS)} fps={FPS} width={W} height={H} />
     <Composition id="MurallaEsShort" component={MurallaEsShort} durationInFrames={Math.round(MURALLA_DUR * FPS)} fps={FPS} width={W} height={H} />
     <Still id="MurallaEsThumb" component={MurallaEsThumb} width={W} height={H} />

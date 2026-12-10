@@ -1,0 +1,702 @@
+[
+{
+"text": "Caes",
+"start_ms": 100,
+"end_ms": 500
+},
+{
+"text": "hacia",
+"start_ms": 500,
+"end_ms": 700
+},
+{
+"text": "un",
+"start_ms": 700,
+"end_ms": 800
+},
+{
+"text": "agujero",
+"start_ms": 800,
+"end_ms": 1300
+},
+{
+"text": "negro.",
+"start_ms": 1300,
+"end_ms": 1800
+},
+{
+"text": "¿Cuánto",
+"start_ms": 2100,
+"end_ms": 2400
+},
+{
+"text": "aguantarías?",
+"start_ms": 2400,
+"end_ms": 3100
+},
+{
+"text": "El",
+"start_ms": 3500,
+"end_ms": 3600
+},
+{
+"text": "de",
+"start_ms": 3600,
+"end_ms": 3700
+},
+{
+"text": "nuestra",
+"start_ms": 3700,
+"end_ms": 4000
+},
+{
+"text": "galaxia,",
+"start_ms": 4000,
+"end_ms": 4600
+},
+{
+"text": "Sagitario",
+"start_ms": 4600,
+"end_ms": 5300
+},
+{
+"text": "A,",
+"start_ms": 5300,
+"end_ms": 5400
+},
+{
+"text": "tiene",
+"start_ms": 5700,
+"end_ms": 6000
+},
+{
+"text": "la",
+"start_ms": 6000,
+"end_ms": 6100
+},
+{
+"text": "masa",
+"start_ms": 6100,
+"end_ms": 6400
+},
+{
+"text": "de",
+"start_ms": 6400,
+"end_ms": 6500
+},
+{
+"text": "4",
+"start_ms": 6500,
+"end_ms": 6900
+},
+{
+"text": "millones",
+"start_ms": 6900,
+"end_ms": 7300
+},
+{
+"text": "de",
+"start_ms": 7300,
+"end_ms": 7500
+},
+{
+"text": "soles.",
+"start_ms": 7500,
+"end_ms": 7900
+},
+{
+"text": "Paso",
+"start_ms": 8400,
+"end_ms": 8700
+},
+{
+"text": "uno:",
+"start_ms": 8700,
+"end_ms": 9000
+},
+{
+"text": "desde",
+"start_ms": 9600,
+"end_ms": 9800
+},
+{
+"text": "lejos,",
+"start_ms": 9800,
+"end_ms": 10300
+},
+{
+"text": "todo",
+"start_ms": 10300,
+"end_ms": 10600
+},
+{
+"text": "parece",
+"start_ms": 10600,
+"end_ms": 10900
+},
+{
+"text": "normal.",
+"start_ms": 10900,
+"end_ms": 11400
+},
+{
+"text": "Pero",
+"start_ms": 11800,
+"end_ms": 12000
+},
+{
+"text": "tu",
+"start_ms": 12000,
+"end_ms": 12100
+},
+{
+"text": "tiempo",
+"start_ms": 12100,
+"end_ms": 12400
+},
+{
+"text": "empieza",
+"start_ms": 12400,
+"end_ms": 12800
+},
+{
+"text": "a",
+"start_ms": 12800,
+"end_ms": 12850
+},
+{
+"text": "ir",
+"start_ms": 12800,
+"end_ms": 13000
+},
+{
+"text": "más",
+"start_ms": 13000,
+"end_ms": 13200
+},
+{
+"text": "lento",
+"start_ms": 13200,
+"end_ms": 13600
+},
+{
+"text": "que",
+"start_ms": 13600,
+"end_ms": 13700
+},
+{
+"text": "el",
+"start_ms": 13700,
+"end_ms": 13750
+},
+{
+"text": "de",
+"start_ms": 13700,
+"end_ms": 13800
+},
+{
+"text": "la",
+"start_ms": 13800,
+"end_ms": 13900
+},
+{
+"text": "Tierra.",
+"start_ms": 13900,
+"end_ms": 14400
+},
+{
+"text": "Paso",
+"start_ms": 14900,
+"end_ms": 15200
+},
+{
+"text": "dos:",
+"start_ms": 15200,
+"end_ms": 15600
+},
+{
+"text": "llegas",
+"start_ms": 16100,
+"end_ms": 16500
+},
+{
+"text": "al",
+"start_ms": 16500,
+"end_ms": 16600
+},
+{
+"text": "horizonte",
+"start_ms": 16600,
+"end_ms": 17100
+},
+{
+"text": "de",
+"start_ms": 17100,
+"end_ms": 17200
+},
+{
+"text": "sucesos.",
+"start_ms": 17200,
+"end_ms": 17900
+},
+{
+"text": "A",
+"start_ms": 18300,
+"end_ms": 18400
+},
+{
+"text": "partir",
+"start_ms": 18400,
+"end_ms": 18700
+},
+{
+"text": "de",
+"start_ms": 18700,
+"end_ms": 18800
+},
+{
+"text": "aquí,",
+"start_ms": 18800,
+"end_ms": 19200
+},
+{
+"text": "ni",
+"start_ms": 19300,
+"end_ms": 19500
+},
+{
+"text": "la",
+"start_ms": 19500,
+"end_ms": 19600
+},
+{
+"text": "luz",
+"start_ms": 19600,
+"end_ms": 19900
+},
+{
+"text": "puede",
+"start_ms": 19900,
+"end_ms": 20100
+},
+{
+"text": "escapar.",
+"start_ms": 20100,
+"end_ms": 20600
+},
+{
+"text": "Paso",
+"start_ms": 21200,
+"end_ms": 21500
+},
+{
+"text": "tres:",
+"start_ms": 21500,
+"end_ms": 22000
+},
+{
+"text": "la",
+"start_ms": 22200,
+"end_ms": 22400
+},
+{
+"text": "espaguetización.",
+"start_ms": 22400,
+"end_ms": 23400
+},
+{
+"text": "La",
+"start_ms": 23900,
+"end_ms": 24000
+},
+{
+"text": "gravedad",
+"start_ms": 24000,
+"end_ms": 24500
+},
+{
+"text": "tira",
+"start_ms": 24500,
+"end_ms": 24700
+},
+{
+"text": "mucho",
+"start_ms": 24700,
+"end_ms": 25000
+},
+{
+"text": "más",
+"start_ms": 25000,
+"end_ms": 25300
+},
+{
+"text": "de",
+"start_ms": 25300,
+"end_ms": 25400
+},
+{
+"text": "tus",
+"start_ms": 25400,
+"end_ms": 25600
+},
+{
+"text": "pies",
+"start_ms": 25600,
+"end_ms": 25800
+},
+{
+"text": "que",
+"start_ms": 25800,
+"end_ms": 26000
+},
+{
+"text": "de",
+"start_ms": 26000,
+"end_ms": 26100
+},
+{
+"text": "tu",
+"start_ms": 26100,
+"end_ms": 26200
+},
+{
+"text": "cabeza,",
+"start_ms": 26200,
+"end_ms": 26800
+},
+{
+"text": "y",
+"start_ms": 26800,
+"end_ms": 27000
+},
+{
+"text": "te",
+"start_ms": 27000,
+"end_ms": 27100
+},
+{
+"text": "estira",
+"start_ms": 27100,
+"end_ms": 27400
+},
+{
+"text": "como",
+"start_ms": 27400,
+"end_ms": 27700
+},
+{
+"text": "un",
+"start_ms": 27700,
+"end_ms": 27800
+},
+{
+"text": "fideo.",
+"start_ms": 27800,
+"end_ms": 28200
+},
+{
+"text": "En",
+"start_ms": 28700,
+"end_ms": 28800
+},
+{
+"text": "un",
+"start_ms": 28800,
+"end_ms": 28900
+},
+{
+"text": "agujero",
+"start_ms": 28900,
+"end_ms": 29400
+},
+{
+"text": "negro",
+"start_ms": 29400,
+"end_ms": 29700
+},
+{
+"text": "pequeño,",
+"start_ms": 29700,
+"end_ms": 30300
+},
+{
+"text": "te",
+"start_ms": 30400,
+"end_ms": 30500
+},
+{
+"text": "despedaza",
+"start_ms": 30500,
+"end_ms": 31100
+},
+{
+"text": "antes",
+"start_ms": 31100,
+"end_ms": 31400
+},
+{
+"text": "de",
+"start_ms": 31400,
+"end_ms": 31500
+},
+{
+"text": "llegar",
+"start_ms": 31500,
+"end_ms": 31700
+},
+{
+"text": "al",
+"start_ms": 31700,
+"end_ms": 31800
+},
+{
+"text": "borde.",
+"start_ms": 31800,
+"end_ms": 32200
+},
+{
+"text": "Pero",
+"start_ms": 32800,
+"end_ms": 33000
+},
+{
+"text": "lo",
+"start_ms": 33000,
+"end_ms": 33100
+},
+{
+"text": "más",
+"start_ms": 33100,
+"end_ms": 33300
+},
+{
+"text": "raro:",
+"start_ms": 33300,
+"end_ms": 33600
+},
+{
+"text": "en",
+"start_ms": 34000,
+"end_ms": 34200
+},
+{
+"text": "uno",
+"start_ms": 34200,
+"end_ms": 34300
+},
+{
+"text": "gigante",
+"start_ms": 34300,
+"end_ms": 34800
+},
+{
+"text": "como",
+"start_ms": 34800,
+"end_ms": 35000
+},
+{
+"text": "Sagitario",
+"start_ms": 35000,
+"end_ms": 35700
+},
+{
+"text": "A,",
+"start_ms": 35700,
+"end_ms": 35900
+},
+{
+"text": "cruzarías",
+"start_ms": 36100,
+"end_ms": 36600
+},
+{
+"text": "el",
+"start_ms": 36600,
+"end_ms": 36700
+},
+{
+"text": "borde",
+"start_ms": 36700,
+"end_ms": 37000
+},
+{
+"text": "sin",
+"start_ms": 37000,
+"end_ms": 37200
+},
+{
+"text": "notar",
+"start_ms": 37200,
+"end_ms": 37500
+},
+{
+"text": "nada.",
+"start_ms": 37500,
+"end_ms": 37900
+},
+{
+"text": "Y",
+"start_ms": 38300,
+"end_ms": 38400
+},
+{
+"text": "desde",
+"start_ms": 38400,
+"end_ms": 38600
+},
+{
+"text": "fuera,",
+"start_ms": 38600,
+"end_ms": 39100
+},
+{
+"text": "nadie",
+"start_ms": 39200,
+"end_ms": 39600
+},
+{
+"text": "te",
+"start_ms": 39600,
+"end_ms": 39700
+},
+{
+"text": "vería",
+"start_ms": 39700,
+"end_ms": 40000
+},
+{
+"text": "entrar",
+"start_ms": 40000,
+"end_ms": 40300
+},
+{
+"text": "nunca.",
+"start_ms": 40300,
+"end_ms": 40700
+},
+{
+"text": "Te",
+"start_ms": 41100,
+"end_ms": 41200
+},
+{
+"text": "verían",
+"start_ms": 41200,
+"end_ms": 41600
+},
+{
+"text": "congelado",
+"start_ms": 41600,
+"end_ms": 42100
+},
+{
+"text": "en",
+"start_ms": 42100,
+"end_ms": 42200
+},
+{
+"text": "el",
+"start_ms": 42200,
+"end_ms": 42300
+},
+{
+"text": "borde,",
+"start_ms": 42300,
+"end_ms": 42700
+},
+{
+"text": "cada",
+"start_ms": 42900,
+"end_ms": 43200
+},
+{
+"text": "vez",
+"start_ms": 43200,
+"end_ms": 43400
+},
+{
+"text": "más",
+"start_ms": 43400,
+"end_ms": 43600
+},
+{
+"text": "rojo,",
+"start_ms": 43600,
+"end_ms": 44000
+},
+{
+"text": "para",
+"start_ms": 44300,
+"end_ms": 44500
+},
+{
+"text": "siempre.",
+"start_ms": 44500,
+"end_ms": 45000
+},
+{
+"text": "¿Tú",
+"start_ms": 45600,
+"end_ms": 45700
+},
+{
+"text": "te",
+"start_ms": 45700,
+"end_ms": 45800
+},
+{
+"text": "asomarías?",
+"start_ms": 45800,
+"end_ms": 46500
+},
+{
+"text": "Mañana:",
+"start_ms": 47100,
+"end_ms": 47600
+},
+{
+"text": "episodio",
+"start_ms": 47800,
+"end_ms": 48400
+},
+{
+"text": "13,",
+"start_ms": 48400,
+"end_ms": 48800
+},
+{
+"text": "dentro",
+"start_ms": 49000,
+"end_ms": 49300
+},
+{
+"text": "del",
+"start_ms": 49300,
+"end_ms": 49500
+},
+{
+"text": "Sol.",
+"start_ms": 49500,
+"end_ms": 49800
+},
+{
+"text": "Sígueme",
+"start_ms": 50200,
+"end_ms": 50700
+},
+{
+"text": "para",
+"start_ms": 50700,
+"end_ms": 50900
+},
+{
+"text": "no",
+"start_ms": 50900,
+"end_ms": 51000
+},
+{
+"text": "perdértelo.",
+"start_ms": 51000,
+"end_ms": 51600
+}
+]

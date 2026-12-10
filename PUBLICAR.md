@@ -387,3 +387,17 @@ Ve hasta el final: el giro no te lo esperas 🤯
 - Título: ¿Le abrió la puerta? La gatita de Nochebuena 🥹🎄 (Parte 2) #shorts — programado 9 dic 20:00 (Europe/Madrid), público
 - YouTube: https://www.youtube.com/watch?v=jbz2xEmtWq4
 - Comentario para fijar: ¿Quién salvó a quién? 🐱❤️👴 Te leo 👇
+
+## 5 TRUCOS de #GTA6 que NADIE te ha contado 🤫 #5 (10 dic 2026)
+- MP4: `out/gtatrucos5/chiki_gtatrucos5_short.mp4` (80 s, Dopa, voz Adrian)
+- YouTube: https://www.youtube.com/watch?v=CwJt2EjYQGk — programado 10 dic 17:30 (Europe/Madrid), público
+- Comentario para fijar: ¿Cuál vas a probar primero? 👇 ¿Quieres la parte #6?
+
+## ¿Cuánto aguantarías DENTRO de un agujero negro? 🕳️ #12 (10 dic 2026)
+- MP4: `out/negro/chiki_negro_short.mp4` (55 s) · miniatura `out/negro/miniatura.png`
+- YouTube: https://www.youtube.com/watch?v=3icv6uJz4Hw — programado 10 dic 20:00 (Europe/Madrid), público
+- Siguiente prometido: #13 dentro del Sol (11 dic)
+- Comentario para fijar: ¿Entrarías en uno gigante sabiendo que no volverías? 🕳️👇
+
+## En este pueblo, nadie escala el muro 🧱 (Parte 1, ES, voz Álvaro x1,5)
+- NO se ha subido por vidIQ (bloqueado: lleva "Numbers" con copyright). Subir a mano `out/murallaes/chiki_murallaes_SIN_MUSICA.mp4` + "Numbers" desde la app.

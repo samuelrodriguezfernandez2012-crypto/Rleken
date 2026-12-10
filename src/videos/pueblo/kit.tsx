@@ -233,11 +233,11 @@ export const mixCam = (a: Cam, b: Cam, k: number): Cam => ({
   fov: (a.fov ?? 45) + ((b.fov ?? 45) - (a.fov ?? 45)) * k,
 });
 
-export const World: React.FC<{cam: Cam; sky?: string; children: React.ReactNode}> = ({cam, sky = '#8fd0ff', children}) => (
-  <ThreeCanvas width={W} height={H} shadows style={{background: `linear-gradient(${sky}, #e8f6ff)`}}>
+export const World: React.FC<{cam: Cam; sky?: string; night?: boolean; children: React.ReactNode}> = ({cam, sky = '#8fd0ff', night = false, children}) => (
+  <ThreeCanvas width={W} height={H} shadows style={{background: night ? 'linear-gradient(#0b1430, #23345e 70%, #34477a)' : `linear-gradient(${sky}, #e8f6ff)`}}>
     <CamSet cam={cam} />
-    <hemisphereLight args={['#ffffff', '#8a7a66', 1.1]} />
-    <directionalLight position={[8, 14, 10]} intensity={1.7} castShadow shadow-mapSize-width={2048} shadow-mapSize-height={2048} shadow-camera-left={-14} shadow-camera-right={14} shadow-camera-top={14} shadow-camera-bottom={-14} />
+    <hemisphereLight args={night ? ['#7f95d6', '#1d2238', 0.75] : ['#ffffff', '#8a7a66', 1.1]} />
+    <directionalLight position={[8, 14, 10]} intensity={night ? 0.75 : 1.7} color={night ? '#b9c8ff' : '#ffffff'} castShadow shadow-mapSize-width={2048} shadow-mapSize-height={2048} shadow-camera-left={-14} shadow-camera-right={14} shadow-camera-top={14} shadow-camera-bottom={-14} />
     {children}
   </ThreeCanvas>
 );

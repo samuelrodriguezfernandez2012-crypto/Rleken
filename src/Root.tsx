@@ -76,6 +76,8 @@ import {NoviaShort, NoviaThumb, NOVIA_DUR} from './videos/novia/Main';
 import {GtaTrucos6Short, GtaTrucos6Thumb, DURATION_S as GTATRUCOS6_DUR} from './videos/gtatrucos6/Main';
 import {RegaloShort, RegaloThumb, REGALO_DUR} from './videos/regalo/Main';
 import {ArbolShort, ArbolThumb, ARBOL_DUR} from './videos/arbol/Main';
+import {Muralla2Short, Muralla2Thumb, MURALLA2_DUR} from './videos/muralla2/Main';
+import {NieveShort, PerroShort, BiciShort, NieveThumb, PerroThumb, BiciThumb, hussDur} from './videos/huss/Main';
 import {AmigoShort, AmigoThumb, AMIGO_DUR} from './videos/amigo/Main';
 import {NeutronesShort, NeutronesThumb, DURATION_S as NEUTRONES_DUR} from './videos/neutrones/Main';
 import {DentroSolShort, DentroSolThumb, DURATION_S as DENTROSOL_DUR} from './videos/dentrosol/Main';
@@ -235,6 +237,14 @@ export const RemotionRoot: React.FC = () => (
     <Still id="RegaloThumb" component={RegaloThumb} width={W} height={H} />
     <Composition id="ArbolShort" component={ArbolShort} durationInFrames={Math.round(ARBOL_DUR * FPS)} fps={FPS} width={W} height={H} />
     <Still id="ArbolThumb" component={ArbolThumb} width={W} height={H} />
+    <Composition id="Muralla2Short" component={Muralla2Short} durationInFrames={Math.round(MURALLA2_DUR * FPS)} fps={FPS} width={W} height={H} />
+    <Still id="Muralla2Thumb" component={Muralla2Thumb} width={W} height={H} />
+    <Composition id="NieveShort" component={NieveShort} durationInFrames={Math.round(hussDur('nieve') * FPS)} fps={FPS} width={W} height={H} />
+    <Still id="NieveThumb" component={NieveThumb} width={W} height={H} />
+    <Composition id="PerroShort" component={PerroShort} durationInFrames={Math.round(hussDur('perro') * FPS)} fps={FPS} width={W} height={H} />
+    <Still id="PerroThumb" component={PerroThumb} width={W} height={H} />
+    <Composition id="BiciShort" component={BiciShort} durationInFrames={Math.round(hussDur('bici') * FPS)} fps={FPS} width={W} height={H} />
+    <Still id="BiciThumb" component={BiciThumb} width={W} height={H} />
     <Composition id="AmigoShort" component={AmigoShort} durationInFrames={Math.round(AMIGO_DUR * FPS)} fps={FPS} width={W} height={H} />
     <Still id="AmigoThumb" component={AmigoThumb} width={W} height={H} />
     <Composition id="NeutronesShort" component={NeutronesShort} durationInFrames={Math.round(NEUTRONES_DUR * FPS)} fps={FPS} width={W} height={H} />

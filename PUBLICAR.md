@@ -423,3 +423,32 @@ Ve hasta el final: el giro no te lo esperas 🤯
 - HUSS "everybody has a Christmas tree… except me" (EN) — 14:00 Madrid — https://www.youtube.com/watch?v=Nb5007M8qBE
 - ¿Cuánto aguantarías en una ESTRELLA DE NEUTRONES? #14 — 17:00 — https://www.youtube.com/watch?v=uz_uPhqZXCc
 - HUSS "everybody has a best friend… except me" (EN) — 19:00 — https://www.youtube.com/watch?v=cSNqTv9k1_U
+
+## Preparados el 12 dic 2026 (pendientes de subir)
+
+### In This Town, Nobody Climbs The Wall 🧱 (Part 2) — «In this town», EN, ~71 s
+- MP4 con música bouncy: `out/muralla2/chiki_muralla2_short.mp4` · SIN música (para añadir "Numbers" desde la app): `out/muralla2/chiki_muralla2_SIN_MUSICA.mp4` · miniatura `out/muralla2/miniatura.png`
+- NO subir por vidIQ (serie «In this town»: el usuario añade "Numbers" a mano, 15-20 %).
+- Título: `In This Town, Nobody Climbs The Wall 🧱 (Part 2) #shorts`
+- Descripción:
+```
+I climbed the golden staircase… and found the man who BUILT the wall 🧱👴
+Fifty years ago there was only ONE town. Then a red blanket fell from the sky… 🟥
+Part 2 of "In This Town, Nobody Climbs The Wall".
+
+👇 Would YOU have told the truth?
+🔔 Subscribe for more "In this town…" stories.
+
+#shorts #inthistown #animation #story #roblox #blocks #wall #plottwist
+```
+- Etiquetas: in this town, in this town shorts, nobody climbs the wall, part 2, animation story, block animation, plot twist, wholesome story
+- Comentario para fijar: `Would YOU have told the truth? 👇`
+
+### HUSS ×3 (EN, memes de 5 s, mismo formato que «novia»/«arbol»)
+| Vídeo | MP4 | Título | Comentario fijado |
+|---|---|---|---|
+| Muñeco de nieve | `out/nieve/chiki_nieve_short.mp4` | `In this town everybody has a snowman… except me ⛄ HUSS #shorts` | Tag the friend who never builds a snowman ⛄👇 |
+| Perro | `out/perro/chiki_perro_short.mp4` | `In this town everybody has a dog… except me 🐶 HUSS #shorts` | Tag the friend who still wants a dog 🐶👇 |
+| Bici nueva | `out/bici/chiki_bici_short.mp4` | `In this town everybody got a new bike… except me 🚲 HUSS #shorts` | Tag the friend who still rides the old bike 🚲👇 |
+- Descripción: `HUSS HUSS HUSS 🏀 Everybody has one… except me 😭 #shorts #huss #meme #inthistown #exceptme #relatable`
+- Etiquetas: huss, huss huss, except me, everybody except me, meme, in this town, relatable, shorts

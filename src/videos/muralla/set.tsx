@@ -12,19 +12,61 @@ const FACE = WALL_T / 2;
 let seed = 11;
 const rnd = () => { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
 
-const Wall: React.FC = () => {
+/** hueco por donde cae la muralla en la Parte 2 */
+export const BREACH_X = 0, BREACH_W = 24;
+const WallPiece: React.FC<{x0: number; x1: number}> = ({x0, x1}) => {
+  const w = x1 - x0;
+  const tx = stoneTex([Math.max(1, Math.round(60 * w / 480)), 7]);
+  const top = stoneTex([Math.max(1, Math.round(60 * w / 480)), 1]);
+  return (
+    <mesh position={[(x0 + x1) / 2, WALL_H / 2, 0]} castShadow receiveShadow>
+      <boxGeometry args={[w, WALL_H, WALL_T]} />
+      {[0, 1, 2, 3, 4, 5].map((i) => <meshStandardMaterial key={i} attach={`material-${i}`} map={i === 2 || i === 3 ? top : tx} color="#ffffff" roughness={0.95} />)}
+    </mesh>
+  );
+};
+/** bloques del hueco cayendo (k: 0 entero, 1 derrumbado) */
+const Rubble: React.FC<{k: number}> = ({k}) => {
+  const st = stoneTex([1, 1]);
+  const p = k * 1.7;
+  const blocks: React.ReactNode[] = [];
+  for (let r = 0; r < 10; r++) for (let c = 0; c < 4; c++) {
+    const i = r * 4 + c;
+    const h1 = ((i * 7919) % 101) / 101, h2 = ((i * 4513) % 97) / 97, h3 = ((i * 2617) % 89) / 89;
+    const y0 = 4 + r * 8, x = BREACH_X - 9 + c * 6;
+    const d = (9 - r) * 0.035 + h1 * 0.15;
+    const tt = Math.max(0, p - d);
+    const rest = 1.2 + h2 * 2.2 + (r % 3) * 0.7;
+    const tf = Math.sqrt(Math.max(0, (y0 - rest) * 2 / 90));
+    const tc = Math.min(tt, tf);
+    const y = tt >= tf ? rest : y0 - 45 * tt * tt;
+    const vz = (h3 - 0.5) * 3, vx = (h1 - 0.5) * 5;
+    blocks.push(<mesh key={i} position={[x + vx * tc, y, vz * tc]} rotation={[h2 * 3 * tc, h3 * 2 * tc, h1 * 2.5 * tc]} castShadow receiveShadow>
+      <boxGeometry args={[6, 8, WALL_T]} /><meshStandardMaterial map={st} color="#e7e2d8" roughness={0.95} />
+    </mesh>);
+  }
+  const dk = Math.min(1, Math.max(0, (p - 0.35) / 1.3));
+  return <group>
+    {blocks}
+    {dk > 0 && dk < 1 && [[-8, 6], [0, -6], [8, 4], [3, 10], [-4, -12]].map(([dx, dz], j) => <mesh key={'d' + j} position={[BREACH_X + dx, 6 + dk * 10, dz]}><sphereGeometry args={[6 + dk * 22, 16, 12]} /><meshStandardMaterial color="#d6cbb5" transparent opacity={0.55 * (1 - dk)} depthWrite={false} /></mesh>)}
+  </group>;
+};
+
+const Wall: React.FC<{breach?: number}> = ({breach = 0}) => {
   const tx = stoneTex([60, 7]);
   const top = stoneTex([60, 1]);
+  const gap = (x: number) => breach > 0 && Math.abs(x - BREACH_X) < BREACH_W / 2 + 1.5;
   return (
     <group>
+      {breach > 0 ? <><WallPiece x0={-240} x1={BREACH_X - BREACH_W / 2} /><WallPiece x0={BREACH_X + BREACH_W / 2} x1={240} /><Rubble k={breach} /></> :
       <mesh position={[0, WALL_H / 2, 0]} castShadow receiveShadow>
         <boxGeometry args={[480, WALL_H, WALL_T]} />
         {[0, 1, 2, 3, 4, 5].map((i) => <meshStandardMaterial key={i} attach={`material-${i}`} map={i === 2 || i === 3 ? top : tx} color="#ffffff" roughness={0.95} />)}
-      </mesh>
+      </mesh>}
       {/* zocalo mas oscuro y musgo abajo */}
       <mesh position={[0, 1.5, 0]}><boxGeometry args={[481, 3, WALL_T + 0.6]} /><meshStandardMaterial color="#57534e" roughness={1} /></mesh>
       {/* almenas a los dos lados del camino de ronda */}
-      {Array.from({length: 40}, (_, i) => -117 + i * 6).map((x) => <React.Fragment key={x}>
+      {Array.from({length: 40}, (_, i) => -117 + i * 6).filter((x) => !gap(x)).map((x) => <React.Fragment key={x}>
         <Bx a={[3, 3, 1.4]} at={[x, WALL_H + 1.5, FACE - 0.7]} c="#8a857c" r={0.15} rough={1} />
         <Bx a={[3, 3, 1.4]} at={[x, WALL_H + 1.5, -FACE + 0.7]} c="#8a857c" r={0.15} rough={1} />
       </React.Fragment>)}
@@ -114,15 +156,15 @@ const signTex = (() => {
   };
 })();
 
-export const WallWorld: React.FC<{other?: boolean; es?: boolean}> = ({other = true, es = false}) => (
+export const WallWorld: React.FC<{other?: boolean; es?: boolean; breach?: number; grow?: number}> = ({other = true, es = false, breach = 0, grow = 1}) => (
   <group>
-    <Wall />
+    {grow > 0 && <group scale={[1, grow, 1]}><Wall breach={breach} /></group>}
     <Slum />
     {other && <group rotation={[0, Math.PI, 0]}><Slum /></group>}
-    <group position={[-9, 0, FACE + 0.05]}>
+    {grow >= 1 && breach <= 0 && <group position={[-9, 0, FACE + 0.05]}>
       <Bx a={[0.3, 4, 0.3]} at={[0, 2, 0.4]} c="#5b3a1e" />
       <mesh position={[0, 4.4, 0.6]}><planeGeometry args={[4, 2]} /><meshStandardMaterial map={signTex(es)} roughness={0.9} /></mesh>
-    </group>
+    </group>}
     {[[-80, 20], [80, 30]].map(([x, z], i) => <Tree key={i} at={[x, 0, z]} s={1.2} />)}
   </group>
 );

@@ -8,6 +8,7 @@ import {World, Blocky, Look, Face, Cam, mixCam} from '../pueblo/kit';
 import {WallWorld, WALL_H, WALL_T, Shoe, Sandwich, Junk, GoldStairs, HighClouds, BREACH_X} from '../muralla/set';
 import {SkyIsle, ISLE, ISLE_Y, Photo, Hammer, Bowl, FallingBlanket} from './set2';
 import words from './words.json';
+import wordsEs from '../murallaes2/words.json';
 
 /** «In this town, there's a wall» (Parte 2): el anciano que construyó la muralla */
 type Wd = {text: string; start_ms: number; end_ms: number};
@@ -228,16 +229,16 @@ const shotAt = (t: number): Shot => {
 };
 
 // ---------- subtítulos: una palabra; "thud" en amarillo grande ----------
-const OneWord: React.FC<{t: number}> = ({t}) => {
+const OneWord: React.FC<{t: number; ws: Wd[]}> = ({t, ws}) => {
   const ms = t * 1000;
-  const w = WS.find((x, i) => ms >= x.start_ms - 30 && ms < (WS[i + 1] ? Math.min(WS[i + 1].start_ms - 30, x.end_ms + 400) : x.end_ms + 400));
+  const w = ws.find((x, i) => ms >= x.start_ms - 30 && ms < (ws[i + 1] ? Math.min(ws[i + 1].start_ms - 30, x.end_ms + 400) : x.end_ms + 400));
   if (!w) return null;
   const k = easeOut(ramp(t, w.start_ms / 1000 - 0.03, w.start_ms / 1000 + 0.05));
   const txt = w.text.replace(/[,.;!?¿¡"]/g, '').toLowerCase();
-  const thud = txt === 'thud';
+  const thud = txt === 'thud' || txt === 'pum';
   return (
     <div style={{position: 'absolute', left: 0, right: 0, top: thud ? 1080 : 1150, textAlign: 'center', transform: `scale(${(thud ? 1.3 : 0.85) + (thud ? 0.1 : 0.15) * k})`}}>
-      <span style={{fontFamily: 'Baloo', fontWeight: 800, fontSize: thud ? 170 : 104, letterSpacing: 1, color: thud ? '#ffd23f' : '#ecff3d', WebkitTextStroke: '8px #1c1f00', paintOrder: 'stroke fill', textShadow: '0 6px 0 #1c1f00, 0 0 18px rgba(0,0,0,0.45)'}}>{thud ? 'THUD!' : txt}</span>
+      <span style={{fontFamily: 'Baloo', fontWeight: 800, fontSize: thud ? 170 : 104, letterSpacing: 1, color: thud ? '#ffd23f' : '#ecff3d', WebkitTextStroke: '8px #1c1f00', paintOrder: 'stroke fill', textShadow: '0 6px 0 #1c1f00, 0 0 18px rgba(0,0,0,0.45)'}}>{thud ? (txt === 'pum' ? '¡PUM!' : 'THUD!') : txt}</span>
     </div>
   );
 };
@@ -246,8 +247,9 @@ const Big: React.FC<{text: string; t: number; t0: number; color?: string; top?: 
   <div style={{position: 'absolute', left: 0, right: 0, top, textAlign: 'center', fontFamily: 'Baloo', fontWeight: 800, fontSize: size, color, WebkitTextStroke: '10px #000', paintOrder: 'stroke fill', textShadow: '0 10px 0 #000', transform: `scale(${1.35 - 0.35 * easeOut(ramp(t, t0, t0 + 0.18))})`}}>{text}</div>
 );
 
-export const Muralla2Short: React.FC = () => {
+export const Muralla2Short: React.FC<{es?: boolean}> = ({es = false}) => {
   loadFonts();
+  const tr = (en: string, sp: string) => (es ? sp : en);
   const t = useCurrentFrame() / FPS;
   const sh = shotAt(t);
   const cam: Cam = {p: [sh.cam.p[0] + Math.sin(t * 1.3) * 0.04, sh.cam.p[1] + Math.sin(t * 1.7) * 0.03, sh.cam.p[2]], l: sh.cam.l, fov: sh.cam.fov};
@@ -260,7 +262,7 @@ export const Muralla2Short: React.FC = () => {
     {at: T.grandma1, e: '❤️', x: 820, y: 520, s: 0.9}, {at: T.nobody, e: '😂', x: 800, y: 540, s: 0.9}, {at: T.broke, e: '🔨', x: 820, y: 540, s: 0.9}, {at: T.andWall + 0.4, e: '💥', x: 800, y: 520, s: 1.1}, {at: T.dropped, e: '🥣', x: 820, y: 560, s: 0.9}];
   const scene = (
     <World cam={cam} sky={sh.sky}>
-      <WallWorld breach={breach} grow={sh.grow ?? 1} />
+      <WallWorld es={es} breach={breach} grow={sh.grow ?? 1} />
       {sh.clouds && <HighClouds y={WALL_H + 110} />}
       {(sh.stairs ?? 0) > 0 && (sh.grow ?? 1) >= 1 && <group position={[SX, 0, 0]}><GoldStairs k={1} t={t} /></group>}
       {sh.isle && <><HighClouds y={WALL_H + 110} /><group position={[SX, 0, 0]}><SkyIsle t={t} /></group></>}
@@ -268,12 +270,12 @@ export const Muralla2Short: React.FC = () => {
       {sh.extra}
     </World>
   );
-  const day = t >= T.day1 && t < T.then2 ? (t < T.day2 ? 'DAY 1' : t < T.day3 ? 'DAY 2' : 'DAY 3') : null;
+  const day = t >= T.day1 && t < T.then2 ? tr('DAY', 'DÍA') + (t < T.day2 ? ' 1' : t < T.day3 ? ' 2' : ' 3') : null;
   const day0 = t < T.day2 ? T.day1 : t < T.day3 ? T.day2 : T.day3;
   const end = t >= T.not + 1.0;
   return (
     <AbsoluteFill style={{background: '#000'}}>
-      <Audio src={staticFile('muralla2/mezcla.wav')} />
+      <Audio src={staticFile(es ? 'murallaes2/mezcla.wav' : 'muralla2/mezcla.wav')} />
       <Dopa t={t} dur={MURALLA2_DUR} cuts={cuts} punches={punches} impacts={impacts} stickers={stickers} bar="#ecff3d">
         <AbsoluteFill>{scene}
           {(sh.tint ?? 0) > 0 && <AbsoluteFill style={{background: '#0b1640', opacity: sh.tint, mixBlendMode: 'multiply'}} />}
@@ -283,18 +285,18 @@ export const Muralla2Short: React.FC = () => {
           {t >= T.andWall + 0.3 && t < T.andWall + 1.0 && <AbsoluteFill style={{background: '#fff', opacity: Math.max(0, 0.6 - (t - T.andWall - 0.3) * 1.2)}} />}
         </AbsoluteFill>
       </Dopa>
-      {t < T.andTop && <div style={{position: 'absolute', left: 0, right: 0, top: 200, textAlign: 'center', fontFamily: 'Baloo', fontWeight: 800, fontSize: 92, color: '#ffd84a', WebkitTextStroke: '8px #3b2400', paintOrder: 'stroke fill', transform: `scale(${t < 0.12 ? 1.4 - t * 3.3 : 1})`}}>PART 2</div>}
-      {t >= T.fifty && t < T.everybody && <Big text="50 YEARS AGO" t={t} t0={T.fifty} color="#ffe7b0" top={300} size={110} />}
-      {t >= T.im && t < T.fifty && <Big text="HE BUILT IT" t={t} t0={T.im + 0.4} color="#ecff3d" top={300} size={110} />}
+      {t < T.andTop && <div style={{position: 'absolute', left: 0, right: 0, top: 200, textAlign: 'center', fontFamily: 'Baloo', fontWeight: 800, fontSize: 92, color: '#ffd84a', WebkitTextStroke: '8px #3b2400', paintOrder: 'stroke fill', transform: `scale(${t < 0.12 ? 1.4 - t * 3.3 : 1})`}}>{tr('PART 2', 'PARTE 2')}</div>}
+      {t >= T.fifty && t < T.everybody && <Big text={tr('50 YEARS AGO', 'HACE 50 AÑOS')} t={t} t0={T.fifty} color="#ffe7b0" top={300} size={110} />}
+      {t >= T.im && t < T.fifty && <Big text={tr('HE BUILT IT', 'LA HIZO ÉL')} t={t} t0={T.im + 0.4} color="#ecff3d" top={300} size={110} />}
       {day && <Big text={day} t={t} t0={day0} />}
-      {!end && <OneWord t={t} />}
+      {!end && <OneWord t={t} ws={es ? (wordsEs as Wd[]) : WS} />}
       {end && (
         <AbsoluteFill style={{justifyContent: 'center', alignItems: 'center'}}>
           <div style={{fontFamily: 'Baloo', fontWeight: 800, fontSize: 150, color: '#ffd84a', textAlign: 'center', lineHeight: 0.95, WebkitTextStroke: '12px #3b2400', paintOrder: 'stroke fill', textShadow: '0 12px 0 #3b2400', transform: `scale(${0.5 + 0.5 * easeOut(ramp(t, T.not + 1.0, T.not + 1.3))})`, marginTop: -260}}>
-            THE END
+            {tr('THE END', 'FIN')}
           </div>
           <div style={{fontFamily: 'Baloo', fontWeight: 800, fontSize: 70, color: '#fff', WebkitTextStroke: '7px #000', paintOrder: 'stroke fill', marginTop: 20, textAlign: 'center', opacity: ramp(t, T.not + 1.3, T.not + 1.6)}}>
-            would YOU have told<br />the truth? 👇
+            {es ? <>¿TÚ habrías contado<br />la verdad? 👇</> : <>would YOU have told<br />the truth? 👇</>}
           </div>
         </AbsoluteFill>
       )}
@@ -302,19 +304,23 @@ export const Muralla2Short: React.FC = () => {
   );
 };
 
-export const Muralla2Thumb: React.FC = () => {
+export const Muralla2EsShort: React.FC = () => <Muralla2Short es />;
+
+export const Muralla2Thumb: React.FC<{es?: boolean}> = ({es = false}) => {
   loadFonts();
   const cam: Cam = {p: [34, 16, 23], l: [-4, 22, 0], fov: 62};
   return (
     <AbsoluteFill style={{background: '#000'}}>
       <World cam={cam} sky={SKY_DAWN}>
-        <WallWorld breach={0.55} />
+        <WallWorld es={es} breach={0.55} />
         <group position={[SX, 0, 0]}><GoldStairs k={1} t={0.3} /></group>
         {ourCrowd('shock', 0).map((a, i) => <Blocky key={i} {...a} s={1.6} />)}
       </World>
       <div style={{position: 'absolute', left: 30, right: 30, top: 150, textAlign: 'center', fontFamily: 'Baloo', fontWeight: 800, fontSize: 118, lineHeight: 1.0, color: '#fff', WebkitTextStroke: '9px #000', paintOrder: 'stroke fill', textShadow: '0 10px 0 #000'}}>
-        WHO BUILT<br /><span style={{color: '#ecff3d'}}>THE WALL?</span>
+        {es ? <>¿QUIÉN HIZO<br /><span style={{color: '#ecff3d'}}>LA MURALLA?</span></> : <>WHO BUILT<br /><span style={{color: '#ecff3d'}}>THE WALL?</span></>}
       </div>
     </AbsoluteFill>
   );
 };
+
+export const Muralla2EsThumb: React.FC = () => <Muralla2Thumb es />;

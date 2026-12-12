@@ -420,6 +420,6 @@ Ve hasta el final: el giro no te lo esperas 🤯
 - HUSS "everybody got a gift… except me" (EN) — 19:00 — https://www.youtube.com/watch?v=NQLq5gpNqrk
 
 ## Subidos 12 dic 2026 (vidIQ, programados)
-- HUSS "everybody has a Christmas tree… except me" (EN) — 14:00 Madrid — (ver estado en vidIQ)
+- HUSS "everybody has a Christmas tree… except me" (EN) — 14:00 Madrid — https://www.youtube.com/watch?v=Nb5007M8qBE
 - ¿Cuánto aguantarías en una ESTRELLA DE NEUTRONES? #14 — 17:00 — https://www.youtube.com/watch?v=uz_uPhqZXCc
 - HUSS "everybody has a best friend… except me" (EN) — 19:00 — https://www.youtube.com/watch?v=cSNqTv9k1_U

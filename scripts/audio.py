@@ -1902,7 +1902,7 @@ def main(name):
     duck = lowpass(duck, 0.0008)
 
     nz = lambda x: x / (np.max(np.abs(x)) + 1e-9)
-    mg, dk = (0.42, 0.62) if name == 'saltar' else (0.32, 0.45)
+    mg, dk = {'saltar': (0.42, 0.62), 'muralla2': (0.6, 0.8)}.get(name, (0.32, 0.45))
     nomus = bool(os.environ.get('NOMUSIC'))  # version sin musica (para poner la musica en la app de YouTube)
     if nomus:
         mg = 0.0

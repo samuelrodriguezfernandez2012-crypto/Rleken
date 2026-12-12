@@ -418,3 +418,8 @@ Ve hasta el final: el giro no te lo esperas 🤯
 - GTA 6 Trucos #6 — 14:00 Madrid — https://www.youtube.com/watch?v=3Z02lm6vONc
 - ¿Cuánto aguantarías DENTRO del Sol? #13 — 17:00 — https://www.youtube.com/watch?v=o13KA2muHD4
 - HUSS "everybody got a gift… except me" (EN) — 19:00 — https://www.youtube.com/watch?v=NQLq5gpNqrk
+
+## Subidos 12 dic 2026 (vidIQ, programados)
+- HUSS "everybody has a Christmas tree… except me" (EN) — 14:00 Madrid — (ver estado en vidIQ)
+- ¿Cuánto aguantarías en una ESTRELLA DE NEUTRONES? #14 — 17:00 — https://www.youtube.com/watch?v=uz_uPhqZXCc
+- HUSS "everybody has a best friend… except me" (EN) — 19:00 — https://www.youtube.com/watch?v=cSNqTv9k1_U

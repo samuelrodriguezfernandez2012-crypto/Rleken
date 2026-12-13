@@ -461,3 +461,5 @@ Part 2 of "In This Town, Nobody Climbs The Wall".
 ## Subidos 13 dic 2026 (vidIQ, programados)
 - HUSS "everybody has a snowman… except me" (EN) — 14:00 Madrid — https://www.youtube.com/watch?v=ZQJbUEWKPJM
 - HUSS "everybody has a dog… except me" (EN) — 19:00 — https://www.youtube.com/watch?v=EfLL5GAyTYM
+- ¿Cuánto aguantarías DENTRO de un tornado? #15 — 17:00 — https://www.youtube.com/watch?v=s6Bzltl5PWs
+  Comentario fijado: "Matt Suter voló 398 metros dentro de un tornado y sobrevivió 😮 Mañana #16: ¿si te cae un rayo? ⚡"

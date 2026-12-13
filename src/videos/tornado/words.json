@@ -1,0 +1,957 @@
+[
+{
+"text": "Estás",
+"start_ms": 0,
+"end_ms": 324
+},
+{
+"text": "volando",
+"start_ms": 324,
+"end_ms": 566
+},
+{
+"text": "a",
+"start_ms": 566,
+"end_ms": 566
+},
+{
+"text": "480",
+"start_ms": 566,
+"end_ms": 1538
+},
+{
+"text": "km",
+"start_ms": 1538,
+"end_ms": 1942
+},
+{
+"text": "por",
+"start_ms": 1942,
+"end_ms": 2104
+},
+{
+"text": "hora.",
+"start_ms": 2104,
+"end_ms": 2428
+},
+{
+"text": "Y",
+"start_ms": 2638,
+"end_ms": 2719
+},
+{
+"text": "no",
+"start_ms": 2719,
+"end_ms": 2800
+},
+{
+"text": "tienes",
+"start_ms": 2800,
+"end_ms": 3043
+},
+{
+"text": "alas.",
+"start_ms": 3043,
+"end_ms": 3286
+},
+{
+"text": "¿Cuánto",
+"start_ms": 3496,
+"end_ms": 3739
+},
+{
+"text": "aguantarías",
+"start_ms": 3739,
+"end_ms": 4143
+},
+{
+"text": "dentro",
+"start_ms": 4143,
+"end_ms": 4386
+},
+{
+"text": "de",
+"start_ms": 4386,
+"end_ms": 4467
+},
+{
+"text": "un",
+"start_ms": 4467,
+"end_ms": 4548
+},
+{
+"text": "tornado?",
+"start_ms": 4548,
+"end_ms": 4872
+},
+{
+"text": "Es",
+"start_ms": 5082,
+"end_ms": 5163
+},
+{
+"text": "una",
+"start_ms": 5163,
+"end_ms": 5325
+},
+{
+"text": "columna",
+"start_ms": 5325,
+"end_ms": 5649
+},
+{
+"text": "de",
+"start_ms": 5649,
+"end_ms": 5730
+},
+{
+"text": "aire",
+"start_ms": 5730,
+"end_ms": 5972
+},
+{
+"text": "girando",
+"start_ms": 5972,
+"end_ms": 6296
+},
+{
+"text": "más",
+"start_ms": 6296,
+"end_ms": 6620
+},
+{
+"text": "rápido",
+"start_ms": 6620,
+"end_ms": 6943
+},
+{
+"text": "que",
+"start_ms": 6943,
+"end_ms": 7024
+},
+{
+"text": "un",
+"start_ms": 7024,
+"end_ms": 7186
+},
+{
+"text": "coche",
+"start_ms": 7186,
+"end_ms": 7429
+},
+{
+"text": "de",
+"start_ms": 7429,
+"end_ms": 7510
+},
+{
+"text": "Fórmula",
+"start_ms": 7510,
+"end_ms": 7915
+},
+{
+"text": "1",
+"start_ms": 7915,
+"end_ms": 8157
+},
+{
+"text": "y",
+"start_ms": 8368,
+"end_ms": 8449
+},
+{
+"text": "te",
+"start_ms": 8449,
+"end_ms": 8530
+},
+{
+"text": "acaba",
+"start_ms": 8530,
+"end_ms": 8853
+},
+{
+"text": "de",
+"start_ms": 8853,
+"end_ms": 8934
+},
+{
+"text": "atrapar.",
+"start_ms": 8934,
+"end_ms": 9339
+},
+{
+"text": "Paso",
+"start_ms": 9549,
+"end_ms": 9792
+},
+{
+"text": "uno.",
+"start_ms": 9792,
+"end_ms": 10035
+},
+{
+"text": "La",
+"start_ms": 10245,
+"end_ms": 10407
+},
+{
+"text": "presión",
+"start_ms": 10407,
+"end_ms": 10731
+},
+{
+"text": "cae",
+"start_ms": 10731,
+"end_ms": 10893
+},
+{
+"text": "de",
+"start_ms": 10893,
+"end_ms": 10974
+},
+{
+"text": "golpe,",
+"start_ms": 10974,
+"end_ms": 11459
+},
+{
+"text": "como",
+"start_ms": 11540,
+"end_ms": 11702
+},
+{
+"text": "subir",
+"start_ms": 11702,
+"end_ms": 12026
+},
+{
+"text": "casi",
+"start_ms": 12026,
+"end_ms": 12268
+},
+{
+"text": "1",
+"start_ms": 12268,
+"end_ms": 12430
+},
+{
+"text": "km",
+"start_ms": 12430,
+"end_ms": 12835
+},
+{
+"text": "en",
+"start_ms": 12835,
+"end_ms": 12916
+},
+{
+"text": "un",
+"start_ms": 12916,
+"end_ms": 12997
+},
+{
+"text": "segundo.",
+"start_ms": 12997,
+"end_ms": 13401
+},
+{
+"text": "Te",
+"start_ms": 13612,
+"end_ms": 13693
+},
+{
+"text": "duelen",
+"start_ms": 13693,
+"end_ms": 13935
+},
+{
+"text": "los",
+"start_ms": 13935,
+"end_ms": 14097
+},
+{
+"text": "oídos",
+"start_ms": 14097,
+"end_ms": 14583
+},
+{
+"text": "y",
+"start_ms": 14664,
+"end_ms": 14745
+},
+{
+"text": "te",
+"start_ms": 14745,
+"end_ms": 14907
+},
+{
+"text": "falta",
+"start_ms": 14907,
+"end_ms": 15230
+},
+{
+"text": "el",
+"start_ms": 15230,
+"end_ms": 15311
+},
+{
+"text": "aire.",
+"start_ms": 15311,
+"end_ms": 15554
+},
+{
+"text": "Paso",
+"start_ms": 15764,
+"end_ms": 15926
+},
+{
+"text": "dos.",
+"start_ms": 15926,
+"end_ms": 16250
+},
+{
+"text": "El",
+"start_ms": 16460,
+"end_ms": 16541
+},
+{
+"text": "viento.",
+"start_ms": 16541,
+"end_ms": 16946
+},
+{
+"text": "En",
+"start_ms": 17156,
+"end_ms": 17237
+},
+{
+"text": "1999",
+"start_ms": 17237,
+"end_ms": 18613
+},
+{
+"text": "en",
+"start_ms": 18613,
+"end_ms": 18694
+},
+{
+"text": "Oklahoma",
+"start_ms": 18694,
+"end_ms": 19341
+},
+{
+"text": "un",
+"start_ms": 19503,
+"end_ms": 19665
+},
+{
+"text": "radar",
+"start_ms": 19665,
+"end_ms": 19908
+},
+{
+"text": "midió",
+"start_ms": 19908,
+"end_ms": 20151
+},
+{
+"text": "486",
+"start_ms": 20151,
+"end_ms": 21445
+},
+{
+"text": "km",
+"start_ms": 21445,
+"end_ms": 21931
+},
+{
+"text": "por",
+"start_ms": 21931,
+"end_ms": 22093
+},
+{
+"text": "hora.",
+"start_ms": 22093,
+"end_ms": 22255
+},
+{
+"text": "El",
+"start_ms": 22465,
+"end_ms": 22627
+},
+{
+"text": "récord",
+"start_ms": 22627,
+"end_ms": 22951
+},
+{
+"text": "de",
+"start_ms": 22951,
+"end_ms": 23032
+},
+{
+"text": "la",
+"start_ms": 23032,
+"end_ms": 23112
+},
+{
+"text": "Tierra.",
+"start_ms": 23112,
+"end_ms": 23436
+},
+{
+"text": "Paso",
+"start_ms": 23647,
+"end_ms": 23889
+},
+{
+"text": "tres.",
+"start_ms": 23889,
+"end_ms": 24213
+},
+{
+"text": "La",
+"start_ms": 24423,
+"end_ms": 24585
+},
+{
+"text": "metralla.",
+"start_ms": 24585,
+"end_ms": 24990
+},
+{
+"text": "Una",
+"start_ms": 25200,
+"end_ms": 25362
+},
+{
+"text": "simple",
+"start_ms": 25362,
+"end_ms": 25686
+},
+{
+"text": "tabla",
+"start_ms": 25686,
+"end_ms": 25929
+},
+{
+"text": "de",
+"start_ms": 25929,
+"end_ms": 26010
+},
+{
+"text": "madera",
+"start_ms": 26010,
+"end_ms": 26333
+},
+{
+"text": "a",
+"start_ms": 26333,
+"end_ms": 26414
+},
+{
+"text": "160",
+"start_ms": 26414,
+"end_ms": 27062
+},
+{
+"text": "por",
+"start_ms": 27062,
+"end_ms": 27224
+},
+{
+"text": "hora",
+"start_ms": 27224,
+"end_ms": 27466
+},
+{
+"text": "atraviesa",
+"start_ms": 27547,
+"end_ms": 28033
+},
+{
+"text": "una",
+"start_ms": 28033,
+"end_ms": 28195
+},
+{
+"text": "pared",
+"start_ms": 28195,
+"end_ms": 28518
+},
+{
+"text": "y",
+"start_ms": 28729,
+"end_ms": 28810
+},
+{
+"text": "ahí",
+"start_ms": 28810,
+"end_ms": 28972
+},
+{
+"text": "dentro",
+"start_ms": 28972,
+"end_ms": 29376
+},
+{
+"text": "vuelan",
+"start_ms": 29457,
+"end_ms": 29781
+},
+{
+"text": "miles.",
+"start_ms": 29781,
+"end_ms": 30185
+},
+{
+"text": "Paso",
+"start_ms": 30340,
+"end_ms": 30663
+},
+{
+"text": "cuatro,",
+"start_ms": 30663,
+"end_ms": 30987
+},
+{
+"text": "la",
+"start_ms": 31198,
+"end_ms": 31440
+},
+{
+"text": "caída.",
+"start_ms": 31440,
+"end_ms": 31764
+},
+{
+"text": "El",
+"start_ms": 31974,
+"end_ms": 32055
+},
+{
+"text": "tornado",
+"start_ms": 32055,
+"end_ms": 32460
+},
+{
+"text": "te",
+"start_ms": 32460,
+"end_ms": 32541
+},
+{
+"text": "suelta",
+"start_ms": 32541,
+"end_ms": 32865
+},
+{
+"text": "desde",
+"start_ms": 32865,
+"end_ms": 33188
+},
+{
+"text": "decenas",
+"start_ms": 33188,
+"end_ms": 33512
+},
+{
+"text": "de",
+"start_ms": 33512,
+"end_ms": 33593
+},
+{
+"text": "metros",
+"start_ms": 33593,
+"end_ms": 33998
+},
+{
+"text": "de",
+"start_ms": 33998,
+"end_ms": 33998
+},
+{
+"text": "altura.",
+"start_ms": 33998,
+"end_ms": 34321
+},
+{
+"text": "Pero",
+"start_ms": 34532,
+"end_ms": 34694
+},
+{
+"text": "en",
+"start_ms": 34694,
+"end_ms": 34775
+},
+{
+"text": "2006",
+"start_ms": 34775,
+"end_ms": 35503
+},
+{
+"text": "en",
+"start_ms": 35503,
+"end_ms": 35584
+},
+{
+"text": "Misuri",
+"start_ms": 35584,
+"end_ms": 36150
+},
+{
+"text": "un",
+"start_ms": 36231,
+"end_ms": 36312
+},
+{
+"text": "tornado",
+"start_ms": 36312,
+"end_ms": 36636
+},
+{
+"text": "levantó",
+"start_ms": 36636,
+"end_ms": 37040
+},
+{
+"text": "a",
+"start_ms": 37040,
+"end_ms": 37121
+},
+{
+"text": "Matt",
+"start_ms": 37121,
+"end_ms": 37364
+},
+{
+"text": "Suter",
+"start_ms": 37364,
+"end_ms": 37769
+},
+{
+"text": "de",
+"start_ms": 37769,
+"end_ms": 37850
+},
+{
+"text": "19",
+"start_ms": 37850,
+"end_ms": 38335
+},
+{
+"text": "años",
+"start_ms": 38335,
+"end_ms": 38740
+},
+{
+"text": "y",
+"start_ms": 38821,
+"end_ms": 38983
+},
+{
+"text": "lo",
+"start_ms": 38983,
+"end_ms": 39064
+},
+{
+"text": "lanzó",
+"start_ms": 39064,
+"end_ms": 39306
+},
+{
+"text": "a",
+"start_ms": 39306,
+"end_ms": 39387
+},
+{
+"text": "398",
+"start_ms": 39387,
+"end_ms": 40520
+},
+{
+"text": "metros.",
+"start_ms": 40520,
+"end_ms": 40925
+},
+{
+"text": "Sobrevivió,",
+"start_ms": 41135,
+"end_ms": 41783
+},
+{
+"text": "es",
+"start_ms": 41993,
+"end_ms": 42155
+},
+{
+"text": "el",
+"start_ms": 42155,
+"end_ms": 42317
+},
+{
+"text": "récord",
+"start_ms": 42317,
+"end_ms": 42641
+},
+{
+"text": "mundial.",
+"start_ms": 42641,
+"end_ms": 42964
+},
+{
+"text": "Y",
+"start_ms": 43175,
+"end_ms": 43256
+},
+{
+"text": "lo",
+"start_ms": 43256,
+"end_ms": 43337
+},
+{
+"text": "peor,",
+"start_ms": 43337,
+"end_ms": 43660
+},
+{
+"text": "Tim",
+"start_ms": 43871,
+"end_ms": 44113
+},
+{
+"text": "Samaras,",
+"start_ms": 44113,
+"end_ms": 44680
+},
+{
+"text": "el",
+"start_ms": 44842,
+"end_ms": 45004
+},
+{
+"text": "hombre",
+"start_ms": 45004,
+"end_ms": 45165
+},
+{
+"text": "que",
+"start_ms": 45165,
+"end_ms": 45246
+},
+{
+"text": "metió",
+"start_ms": 45246,
+"end_ms": 45489
+},
+{
+"text": "la",
+"start_ms": 45489,
+"end_ms": 45570
+},
+{
+"text": "primera",
+"start_ms": 45570,
+"end_ms": 45813
+},
+{
+"text": "sonda",
+"start_ms": 45813,
+"end_ms": 46137
+},
+{
+"text": "dentro",
+"start_ms": 46137,
+"end_ms": 46460
+},
+{
+"text": "de",
+"start_ms": 46460,
+"end_ms": 46541
+},
+{
+"text": "un",
+"start_ms": 46541,
+"end_ms": 46622
+},
+{
+"text": "tornado,",
+"start_ms": 46622,
+"end_ms": 47108
+},
+{
+"text": "murió",
+"start_ms": 47270,
+"end_ms": 47512
+},
+{
+"text": "en",
+"start_ms": 47512,
+"end_ms": 47593
+},
+{
+"text": "2013",
+"start_ms": 47593,
+"end_ms": 48241
+},
+{
+"text": "en",
+"start_ms": 48241,
+"end_ms": 48322
+},
+{
+"text": "el",
+"start_ms": 48322,
+"end_ms": 48403
+},
+{
+"text": "tornado",
+"start_ms": 48403,
+"end_ms": 48807
+},
+{
+"text": "más",
+"start_ms": 48807,
+"end_ms": 49131
+},
+{
+"text": "ancho",
+"start_ms": 49131,
+"end_ms": 49455
+},
+{
+"text": "jamás",
+"start_ms": 49455,
+"end_ms": 49778
+},
+{
+"text": "medido,",
+"start_ms": 49778,
+"end_ms": 50183
+},
+{
+"text": "más",
+"start_ms": 50393,
+"end_ms": 50555
+},
+{
+"text": "de",
+"start_ms": 50555,
+"end_ms": 50636
+},
+{
+"text": "4",
+"start_ms": 50636,
+"end_ms": 50960
+},
+{
+"text": "km.",
+"start_ms": 50960,
+"end_ms": 51445
+},
+{
+"text": "¿Tú",
+"start_ms": 51656,
+"end_ms": 51737
+},
+{
+"text": "lo",
+"start_ms": 51737,
+"end_ms": 51818
+},
+{
+"text": "perseguirías",
+"start_ms": 51818,
+"end_ms": 52384
+},
+{
+"text": "para",
+"start_ms": 52384,
+"end_ms": 52546
+},
+{
+"text": "verlo",
+"start_ms": 52546,
+"end_ms": 52789
+},
+{
+"text": "de",
+"start_ms": 52789,
+"end_ms": 52870
+},
+{
+"text": "cerca?",
+"start_ms": 52870,
+"end_ms": 53193
+},
+{
+"text": "Mañana,",
+"start_ms": 53404,
+"end_ms": 53889
+},
+{
+"text": "episodio",
+"start_ms": 53889,
+"end_ms": 54375
+},
+{
+"text": "16.",
+"start_ms": 54375,
+"end_ms": 54941
+},
+{
+"text": "¿Cuánto",
+"start_ms": 55152,
+"end_ms": 55395
+},
+{
+"text": "aguantarías",
+"start_ms": 55395,
+"end_ms": 55961
+},
+{
+"text": "si",
+"start_ms": 55961,
+"end_ms": 56042
+},
+{
+"text": "te",
+"start_ms": 56042,
+"end_ms": 56123
+},
+{
+"text": "cae",
+"start_ms": 56123,
+"end_ms": 56366
+},
+{
+"text": "un",
+"start_ms": 56366,
+"end_ms": 56447
+},
+{
+"text": "rayo?",
+"start_ms": 56447,
+"end_ms": 56689
+},
+{
+"text": "Sígueme",
+"start_ms": 56900,
+"end_ms": 57223
+},
+{
+"text": "para",
+"start_ms": 57223,
+"end_ms": 57385
+},
+{
+"text": "no",
+"start_ms": 57385,
+"end_ms": 57547
+},
+{
+"text": "perdértelo.",
+"start_ms": 57547,
+"end_ms": 58033
+}
+]

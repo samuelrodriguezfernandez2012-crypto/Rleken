@@ -452,3 +452,12 @@ Part 2 of "In This Town, Nobody Climbs The Wall".
 | Bici nueva | `out/bici/chiki_bici_short.mp4` | `In this town everybody got a new bike… except me 🚲 HUSS #shorts` | Tag the friend who still rides the old bike 🚲👇 |
 - Descripción: `HUSS HUSS HUSS 🏀 Everybody has one… except me 😭 #shorts #huss #meme #inthistown #exceptme #relatable`
 - Etiquetas: huss, huss huss, except me, everybody except me, meme, in this town, relatable, shorts
+
+### Parte 2 en español (12 dic 2026)
+- `out/murallaes2/chiki_murallaes2_short.mp4` (música alegre) · `chiki_murallaes2_SIN_MUSICA.mp4` · miniatura `out/murallaes2/miniatura.png`
+- Con «Numbers» ya mezclada (no en git): `out/muralla2/chiki_muralla2_NUMBERS.mp4` y `out/murallaes2/chiki_murallaes2_NUMBERS.mp4`
+- Título ES: `En este pueblo, nadie sube la muralla 🧱 (Parte 2) #shorts` · Comentario: `¿TÚ habrías contado la verdad? 👇`
+
+## Subidos 13 dic 2026 (vidIQ, programados)
+- HUSS "everybody has a snowman… except me" (EN) — 14:00 Madrid — https://www.youtube.com/watch?v=ZQJbUEWKPJM
+- HUSS "everybody has a dog… except me" (EN) — 19:00 — https://www.youtube.com/watch?v=EfLL5GAyTYM

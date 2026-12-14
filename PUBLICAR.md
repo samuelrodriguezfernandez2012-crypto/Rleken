@@ -463,3 +463,18 @@ Part 2 of "In This Town, Nobody Climbs The Wall".
 - HUSS "everybody has a dog… except me" (EN) — 19:00 — https://www.youtube.com/watch?v=EfLL5GAyTYM
 - ¿Cuánto aguantarías DENTRO de un tornado? #15 — 17:00 — https://www.youtube.com/watch?v=s6Bzltl5PWs
   Comentario fijado: "Matt Suter voló 398 metros dentro de un tornado y sobrevivió 😮 Mañana #16: ¿si te cae un rayo? ⚡"
+
+## #16 ¿Cuánto aguantarías si te cae un RAYO? (14 dic 2026)
+- MP4: `out/rayo/chiki_rayo_short.mp4` (62 s) · miniatura `out/rayo/miniatura.png`
+- Título: `¿Cuánto aguantarías si te cae un RAYO? ⚡ #16 #shorts`
+- Datos (NWS/NOAA): casi 30.000 °C (5× la superficie del Sol), hasta 300 millones de voltios y ~30.000 A, ~44 rayos/s en la Tierra,
+  ~90 % sobreviven, figuras de Lichtenberg, Roy Sullivan (7 rayos, 1942-1977), «rayo del cielo azul» hasta 16 km de la tormenta.
+- Comentario fijado: "Roy Sullivan recibió 7 rayos y sobrevivió a todos ⚡ Mañana #17: ¿en una avalancha? 🏔️"
+
+### HUSS gato (EN)
+- MP4: `out/gato/chiki_gato_short.mp4` · Título: `In this town everybody has a cat… except me 🐱 HUSS #shorts` · Comentario: `Tag the friend who still wants a cat 🐱👇`
+
+## Subidos 14 dic 2026 (vidIQ, programados)
+- HUSS "everybody got a new bike… except me" — 14:00 Madrid — https://www.youtube.com/watch?v=WCrAqZ8yKtE
+- ¿Cuánto aguantarías si te cae un RAYO? #16 — 17:00 — https://www.youtube.com/watch?v=IwmfcEoKEw4
+- HUSS "everybody has a cat… except me" — 19:00 — https://www.youtube.com/watch?v=I-7WMIEFM2Q

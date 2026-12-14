@@ -77,9 +77,10 @@ import {GtaTrucos6Short, GtaTrucos6Thumb, DURATION_S as GTATRUCOS6_DUR} from './
 import {RegaloShort, RegaloThumb, REGALO_DUR} from './videos/regalo/Main';
 import {ArbolShort, ArbolThumb, ARBOL_DUR} from './videos/arbol/Main';
 import {Muralla2Short, Muralla2EsShort, Muralla2EsThumb, Muralla2Thumb, MURALLA2_DUR} from './videos/muralla2/Main';
-import {NieveShort, PerroShort, BiciShort, NieveThumb, PerroThumb, BiciThumb, hussDur} from './videos/huss/Main';
+import {NieveShort, PerroShort, BiciShort, NieveThumb, PerroThumb, BiciThumb, GatoShort, GatoThumb, hussDur} from './videos/huss/Main';
 import {AmigoShort, AmigoThumb, AMIGO_DUR} from './videos/amigo/Main';
 import {TornadoShort, TornadoThumb, DURATION_S as TORNADO_DUR} from './videos/tornado/Main';
+import {RayoShort, RayoThumb, DURATION_S as RAYO_DUR} from './videos/rayo/Main';
 import {NeutronesShort, NeutronesThumb, DURATION_S as NEUTRONES_DUR} from './videos/neutrones/Main';
 import {DentroSolShort, DentroSolThumb, DURATION_S as DENTROSOL_DUR} from './videos/dentrosol/Main';
 import {MurallaShort, MurallaThumb, MurallaEsShort, MurallaEsThumb, MURALLA_DUR} from './videos/muralla/Main';
@@ -248,10 +249,14 @@ export const RemotionRoot: React.FC = () => (
     <Still id="PerroThumb" component={PerroThumb} width={W} height={H} />
     <Composition id="BiciShort" component={BiciShort} durationInFrames={Math.round(hussDur('bici') * FPS)} fps={FPS} width={W} height={H} />
     <Still id="BiciThumb" component={BiciThumb} width={W} height={H} />
+    <Composition id="GatoShort" component={GatoShort} durationInFrames={Math.round(hussDur('gato') * FPS)} fps={FPS} width={W} height={H} />
+    <Still id="GatoThumb" component={GatoThumb} width={W} height={H} />
     <Composition id="AmigoShort" component={AmigoShort} durationInFrames={Math.round(AMIGO_DUR * FPS)} fps={FPS} width={W} height={H} />
     <Still id="AmigoThumb" component={AmigoThumb} width={W} height={H} />
     <Composition id="TornadoShort" component={TornadoShort} durationInFrames={Math.round(TORNADO_DUR * FPS)} fps={FPS} width={W} height={H} />
     <Still id="TornadoThumb" component={TornadoThumb} width={W} height={H} />
+    <Composition id="RayoShort" component={RayoShort} durationInFrames={Math.round(RAYO_DUR * FPS)} fps={FPS} width={W} height={H} />
+    <Still id="RayoThumb" component={RayoThumb} width={W} height={H} />
     <Composition id="NeutronesShort" component={NeutronesShort} durationInFrames={Math.round(NEUTRONES_DUR * FPS)} fps={FPS} width={W} height={H} />
     <Still id="NeutronesThumb" component={NeutronesThumb} width={W} height={H} />
     <Composition id="DentroSolShort" component={DentroSolShort} durationInFrames={Math.round(DENTROSOL_DUR * FPS)} fps={FPS} width={W} height={H} />

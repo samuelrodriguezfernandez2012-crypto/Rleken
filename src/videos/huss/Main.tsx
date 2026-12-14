@@ -9,6 +9,7 @@ import {Town, Court} from '../pueblo/town';
 import nieveT from './nieve.json';
 import perroT from './perro.json';
 import biciT from './bici.json';
+import gatoT from './gato.json';
 
 /** Memes HUSS: «In this town, everybody has X… except me. HUSS!» (muñeco de nieve, perro, bici) */
 type V3 = [number, number, number];
@@ -96,6 +97,18 @@ const Bike: React.FC<{p: V3; c: string; ry?: number}> = ({p, c, ry = 0}) => (
     <mesh position={[0, 0.98, 0.04]}><boxGeometry args={[0.02, 0.02, 0.02]} /><meshBasicMaterial color={c} /></mesh>
   </group>
 );
+const Cat: React.FC<{p: V3; ph: number; t: number; c: string}> = ({p, ph, t, c}) => (
+  <group position={p}>
+    <mesh position={[0, 0.42, 0]} castShadow><boxGeometry args={[0.34, 0.34, 0.6]} /><meshStandardMaterial color={c} roughness={0.6} /></mesh>
+    <mesh position={[0, 0.72, 0.32]} castShadow><boxGeometry args={[0.36, 0.32, 0.3]} /><meshStandardMaterial color={c} roughness={0.6} /></mesh>
+    {[-1, 1].map((sg) => <mesh key={sg} position={[sg * 0.11, 0.94, 0.32]} rotation={[0, 0, sg * -0.25]}><coneGeometry args={[0.08, 0.16, 4]} /><meshStandardMaterial color={c} /></mesh>)}
+    {[-0.08, 0.08].map((x) => <mesh key={x} position={[x, 0.76, 0.475]}><boxGeometry args={[0.06, 0.08, 0.02]} /><meshBasicMaterial color="#16a34a" /></mesh>)}
+    <mesh position={[0, 0.68, 0.48]}><boxGeometry args={[0.05, 0.04, 0.02]} /><meshBasicMaterial color="#f472b6" /></mesh>
+    <mesh position={[0, 0.7, -0.38]} rotation={[0.9 + Math.sin(t * 3 + ph) * 0.3, Math.sin(t * 4 + ph) * 0.5, 0]}><boxGeometry args={[0.06, 0.06, 0.5]} /><meshStandardMaterial color={c} /></mesh>
+    {[[-0.11, -0.2], [0.11, -0.2], [-0.11, 0.2], [0.11, 0.2]].map(([x, z], i) => <mesh key={i} position={[x, 0.13, z]} castShadow><boxGeometry args={[0.09, 0.26, 0.09]} /><meshStandardMaterial color={c} /></mesh>)}
+  </group>
+);
+const CATC = ['#f59e0b', '#3f3f46', '#f5f5f4', '#9ca3af', '#c2410c', '#e7d3b0'];
 const Snow: React.FC = () => <>{[[-6, 2], [5, 3], [0, -4], [-9, -3], [9, -2], [-3, 6], [3, 7]].map(([x, z], i) => <mesh key={i} position={[x, 0.02, z]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow><circleGeometry args={[2.2 + (i % 3) * 0.6, 24]} /><meshStandardMaterial color="#ffffff" roughness={1} /></mesh>)}</>;
 const DOGC = ['#c08a4a', '#f5f5f4', '#3f3f46', '#d6a85c', '#7c2d12', '#e7d3b0'];
 const BIKEC = ['#ef4444', '#22c55e', '#3b82f6', '#f59e0b', '#a855f7', '#06b6d4'];
@@ -105,18 +118,20 @@ const Lamps: React.FC = () => <>{[-8.5, 8.5, -21, 21].map((x) => <group key={x} 
   <pointLight position={[0, 4.6, 0]} intensity={18} distance={14} color="#ffd98a" />
 </group>)}</>;
 
-type Kind = 'nieve' | 'perro' | 'bici';
+type Kind = 'nieve' | 'perro' | 'bici' | 'gato';
 const CFG: Record<Kind, {night: boolean; emoji: string; thumb: React.ReactNode; audio: string}> = {
   nieve: {night: true, emoji: '⛄', audio: 'nieve/mezcla.wav', thumb: <>EVERYONE HAS A<br />SNOWMAN ⛄<br /></>},
   perro: {night: false, emoji: '🐶', audio: 'perro/mezcla.wav', thumb: <>EVERYONE HAS<br />A DOG 🐶<br /></>},
   bici: {night: false, emoji: '🚲', audio: 'bici/mezcla.wav', thumb: <>EVERYONE GOT<br />A NEW BIKE 🚲<br /></>},
+  gato: {night: false, emoji: '🐱', audio: 'gato/mezcla.wav', thumb: <>EVERYONE HAS<br />A CAT 🐱<br /></>},
 };
-const DATA: Record<Kind, TM> = {nieve: nieveT as TM, perro: perroT as TM, bici: biciT as TM};
+const DATA: Record<Kind, TM> = {nieve: nieveT as TM, perro: perroT as TM, bici: biciT as TM, gato: gatoT as TM};
 type TM = {words: [string, number][]; times: number[]; bounces: number[]; dur: number; me: number};
 export const hussDur = (k: Kind) => DATA[k].dur;
 
 const Props: React.FC<{k: Kind; t: number}> = ({k, t}) => <>{PAIRS.map((pr, i) => {
   if (k === 'nieve') return <group key={i} position={[pr.p[0], 0, pr.p[2] + 1.15]} scale={0.8}><Snowman p={[0, 0, 0]} ph={i} t={t} /></group>;
+  if (k === 'gato') return <Cat key={i} p={[pr.p[0], 0, pr.p[2] + 0.75]} ph={i} t={t} c={CATC[i]} />;
   if (k === 'perro') return <Dog key={i} p={[pr.p[0], 0, pr.p[2] + 0.75]} ph={i} t={t} c={DOGC[i]} />;
   return <group key={i} position={[pr.p[0], 0, pr.p[2] + 1.1]} scale={1.25}><Bike p={[0, 0, 0]} c={BIKEC[i]} ry={Math.PI / 2} /></group>;
 })}</>;
@@ -195,3 +210,5 @@ export const BiciShort: React.FC = () => <HussShort k="bici" />;
 export const NieveThumb: React.FC = () => <HussThumb k="nieve" />;
 export const PerroThumb: React.FC = () => <HussThumb k="perro" />;
 export const BiciThumb: React.FC = () => <HussThumb k="bici" />;
+export const GatoShort: React.FC = () => <HussShort k="gato" />;
+export const GatoThumb: React.FC = () => <HussThumb k="gato" />;

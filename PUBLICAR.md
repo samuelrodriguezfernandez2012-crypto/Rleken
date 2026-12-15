@@ -478,3 +478,20 @@ Part 2 of "In This Town, Nobody Climbs The Wall".
 - HUSS "everybody got a new bike… except me" — 14:00 Madrid — https://www.youtube.com/watch?v=WCrAqZ8yKtE
 - ¿Cuánto aguantarías si te cae un RAYO? #16 — 17:00 — https://www.youtube.com/watch?v=IwmfcEoKEw4
 - HUSS "everybody has a cat… except me" — 19:00 — https://www.youtube.com/watch?v=I-7WMIEFM2Q
+
+## #17 ¿Cuánto aguantarías en una AVALANCHA? (15 dic 2026)
+- MP4: `out/avalancha/chiki_avalancha_short.mp4` (61,5 s) · miniatura `out/avalancha/miniatura.png`
+- Título: `¿Cuánto aguantarías en una AVALANCHA? 🏔️ #17 #shorts`
+- Datos: placa de nieve de 0 a ~130 km/h en ~5 s; aludes de polvo >300 km/h; la nieve se endurece como hormigón;
+  supervivencia ~9/10 si te sacan antes de 15-18 min y ~3/10 a los 35 min (Brugger et al.); Huascarán–Yungay (Perú, 31 may 1970, >280 km/h,
+  se salvaron los que subieron al cerro del cementerio); ~9 de cada 10 accidentes los desencadena la víctima o su grupo.
+- Comentario fijado: "Si te pilla una avalancha, ¿qué harías primero? 🏔️ Mañana #18: ¿en arenas movedizas? 🏜️"
+
+### HUSS skate y pizza (EN)
+- `out/skate/chiki_skate_short.mp4` · `In this town everybody has a skateboard… except me 🛹 HUSS #shorts` · Comentario: `Tag the friend who still can't ollie 🛹👇`
+- `out/pizza/chiki_pizza_short.mp4` · `In this town everybody got a pizza… except me 🍕 HUSS #shorts` · Comentario: `Tag the friend who never shares pizza 🍕👇`
+
+## Subidos 15 dic 2026 (vidIQ, programados)
+- HUSS "everybody has a skateboard… except me" — 14:00 Madrid — https://www.youtube.com/watch?v=u40UXp-eGS4
+- ¿Cuánto aguantarías en una AVALANCHA? #17 — 17:00 — https://www.youtube.com/watch?v=IXv5HCNbcXA
+- HUSS "everybody got a pizza… except me" — 19:00 — https://www.youtube.com/watch?v=FEIR6VqT1NY

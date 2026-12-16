@@ -77,11 +77,12 @@ import {GtaTrucos6Short, GtaTrucos6Thumb, DURATION_S as GTATRUCOS6_DUR} from './
 import {RegaloShort, RegaloThumb, REGALO_DUR} from './videos/regalo/Main';
 import {ArbolShort, ArbolThumb, ARBOL_DUR} from './videos/arbol/Main';
 import {Muralla2Short, Muralla2EsShort, Muralla2EsThumb, Muralla2Thumb, MURALLA2_DUR} from './videos/muralla2/Main';
-import {NieveShort, PerroShort, BiciShort, NieveThumb, PerroThumb, BiciThumb, GatoShort, GatoThumb, SkateShort, SkateThumb, PizzaShort, PizzaThumb, hussDur} from './videos/huss/Main';
+import {NieveShort, PerroShort, BiciShort, NieveThumb, PerroThumb, BiciThumb, GatoShort, GatoThumb, SkateShort, SkateThumb, PizzaShort, PizzaThumb, SnowShort, SnowThumb, PezShort, PezThumb, hussDur} from './videos/huss/Main';
 import {AmigoShort, AmigoThumb, AMIGO_DUR} from './videos/amigo/Main';
 import {TornadoShort, TornadoThumb, DURATION_S as TORNADO_DUR} from './videos/tornado/Main';
 import {RayoShort, RayoThumb, DURATION_S as RAYO_DUR} from './videos/rayo/Main';
 import {AvalanchaShort, AvalanchaThumb, DURATION_S as AVA_DUR} from './videos/avalancha/Main';
+import {ArenasShort, ArenasThumb, DURATION_S as ARE_DUR} from './videos/arenas/Main';
 import {NeutronesShort, NeutronesThumb, DURATION_S as NEUTRONES_DUR} from './videos/neutrones/Main';
 import {DentroSolShort, DentroSolThumb, DURATION_S as DENTROSOL_DUR} from './videos/dentrosol/Main';
 import {MurallaShort, MurallaThumb, MurallaEsShort, MurallaEsThumb, MURALLA_DUR} from './videos/muralla/Main';
@@ -256,6 +257,10 @@ export const RemotionRoot: React.FC = () => (
     <Still id="SkateThumb" component={SkateThumb} width={W} height={H} />
     <Composition id="PizzaShort" component={PizzaShort} durationInFrames={Math.round(hussDur('pizza') * FPS)} fps={FPS} width={W} height={H} />
     <Still id="PizzaThumb" component={PizzaThumb} width={W} height={H} />
+    <Composition id="SnowShort" component={SnowShort} durationInFrames={Math.round(hussDur('snow') * FPS)} fps={FPS} width={W} height={H} />
+    <Still id="SnowThumb" component={SnowThumb} width={W} height={H} />
+    <Composition id="PezShort" component={PezShort} durationInFrames={Math.round(hussDur('pez') * FPS)} fps={FPS} width={W} height={H} />
+    <Still id="PezThumb" component={PezThumb} width={W} height={H} />
     <Composition id="AmigoShort" component={AmigoShort} durationInFrames={Math.round(AMIGO_DUR * FPS)} fps={FPS} width={W} height={H} />
     <Still id="AmigoThumb" component={AmigoThumb} width={W} height={H} />
     <Composition id="TornadoShort" component={TornadoShort} durationInFrames={Math.round(TORNADO_DUR * FPS)} fps={FPS} width={W} height={H} />
@@ -264,6 +269,8 @@ export const RemotionRoot: React.FC = () => (
     <Still id="RayoThumb" component={RayoThumb} width={W} height={H} />
     <Composition id="AvalanchaShort" component={AvalanchaShort} durationInFrames={Math.round(AVA_DUR * FPS)} fps={FPS} width={W} height={H} />
     <Still id="AvalanchaThumb" component={AvalanchaThumb} width={W} height={H} />
+    <Composition id="ArenasShort" component={ArenasShort} durationInFrames={Math.round(ARE_DUR * FPS)} fps={FPS} width={W} height={H} />
+    <Still id="ArenasThumb" component={ArenasThumb} width={W} height={H} />
     <Composition id="NeutronesShort" component={NeutronesShort} durationInFrames={Math.round(NEUTRONES_DUR * FPS)} fps={FPS} width={W} height={H} />
     <Still id="NeutronesThumb" component={NeutronesThumb} width={W} height={H} />
     <Composition id="DentroSolShort" component={DentroSolShort} durationInFrames={Math.round(DENTROSOL_DUR * FPS)} fps={FPS} width={W} height={H} />

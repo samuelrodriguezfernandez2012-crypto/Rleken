@@ -495,3 +495,21 @@ Part 2 of "In This Town, Nobody Climbs The Wall".
 - HUSS "everybody has a skateboard… except me" — 14:00 Madrid — https://www.youtube.com/watch?v=u40UXp-eGS4
 - ¿Cuánto aguantarías en una AVALANCHA? #17 — 17:00 — https://www.youtube.com/watch?v=IXv5HCNbcXA
 - HUSS "everybody got a pizza… except me" — 19:00 — https://www.youtube.com/watch?v=FEIR6VqT1NY
+
+## #18 ¿Cuánto aguantarías en ARENAS MOVEDIZAS? (16 dic 2026)
+- MP4: `out/arenas/chiki_arenas_short.mp4` (61,5 s) · miniatura `out/arenas/miniatura.png`
+- Título: `¿Cuánto aguantarías en ARENAS MOVEDIZAS? 😨 #18 #shorts`
+- Datos: Bonn et al., Nature 2005 — la arena movediza (~2 g/cm³) es el doble de densa que el cuerpo → flotas por la cintura;
+  la vibración la licúa y luego se compacta como un molde; sacar un pie a 1 cm/s pide ~10⁶ N (como levantar un coche);
+  salida: mover las piernas despacio para que entre agua y flotar de espaldas. Bahía de Morecambe (Inglaterra, 5 feb 2004): 23 mariscadores
+  murieron rodeados por la marea.
+- Comentario fijado: "¿Saldrías corriendo o te tumbarías? 🏜️ Mañana #19: ¿en un tsunami? 🌊"
+
+### HUSS snowboard y pez (EN)
+- `out/snow/chiki_snow_short.mp4` · `Everybody has a snowboard… except me 🏂 #shorts` · Comentario: `Tag the friend who always falls on the slopes 🏂👇`
+- `out/pez/chiki_pez_short.mp4` · `Everybody has a pet fish… except me 🐠 #shorts` · Comentario: `Tag the friend whose fish never survives 🐠👇`
+
+## Subidos 16 dic 2026 (vidIQ, programados)
+- HUSS "everybody has a snowboard… except me" — 14:00 Madrid — https://www.youtube.com/watch?v=c5X64rHuXZs
+- ¿Cuánto aguantarías en ARENAS MOVEDIZAS? #18 — 17:00 — https://www.youtube.com/watch?v=v9PRfYj9GLI
+- HUSS "everybody has a pet fish… except me" — 19:00 — https://www.youtube.com/watch?v=4W7aFKZi7B8

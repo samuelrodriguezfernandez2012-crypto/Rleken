@@ -77,13 +77,14 @@ import {GtaTrucos6Short, GtaTrucos6Thumb, DURATION_S as GTATRUCOS6_DUR} from './
 import {RegaloShort, RegaloThumb, REGALO_DUR} from './videos/regalo/Main';
 import {ArbolShort, ArbolThumb, ARBOL_DUR} from './videos/arbol/Main';
 import {Muralla2Short, Muralla2EsShort, Muralla2EsThumb, Muralla2Thumb, MURALLA2_DUR} from './videos/muralla2/Main';
-import {NieveShort, PerroShort, BiciShort, NieveThumb, PerroThumb, BiciThumb, GatoShort, GatoThumb, SkateShort, SkateThumb, PizzaShort, PizzaThumb, SnowShort, SnowThumb, PezShort, PezThumb, DronShort, DronThumb, HoverShort, HoverThumb, hussDur} from './videos/huss/Main';
+import {NieveShort, PerroShort, BiciShort, NieveThumb, PerroThumb, BiciThumb, GatoShort, GatoThumb, SkateShort, SkateThumb, PizzaShort, PizzaThumb, SnowShort, SnowThumb, PezShort, PezThumb, DronShort, DronThumb, HoverShort, HoverThumb, DerechosShort, DerechosThumb, hussDur} from './videos/huss/Main';
 import {AmigoShort, AmigoThumb, AMIGO_DUR} from './videos/amigo/Main';
 import {TornadoShort, TornadoThumb, DURATION_S as TORNADO_DUR} from './videos/tornado/Main';
 import {RayoShort, RayoThumb, DURATION_S as RAYO_DUR} from './videos/rayo/Main';
 import {AvalanchaShort, AvalanchaThumb, DURATION_S as AVA_DUR} from './videos/avalancha/Main';
 import {ArenasShort, ArenasThumb, DURATION_S as ARE_DUR} from './videos/arenas/Main';
 import {TsunamiShort, TsunamiThumb, DURATION_S as TSU_DUR} from './videos/tsunami/Main';
+import {IncendioShort, IncendioThumb, DURATION_S as INC_DUR} from './videos/incendio/Main';
 import {NeutronesShort, NeutronesThumb, DURATION_S as NEUTRONES_DUR} from './videos/neutrones/Main';
 import {DentroSolShort, DentroSolThumb, DURATION_S as DENTROSOL_DUR} from './videos/dentrosol/Main';
 import {MurallaShort, MurallaThumb, MurallaEsShort, MurallaEsThumb, MURALLA_DUR} from './videos/muralla/Main';
@@ -266,6 +267,8 @@ export const RemotionRoot: React.FC = () => (
     <Still id="DronThumb" component={DronThumb} width={W} height={H} />
     <Composition id="HoverShort" component={HoverShort} durationInFrames={Math.round(hussDur('hover') * FPS)} fps={FPS} width={W} height={H} />
     <Still id="HoverThumb" component={HoverThumb} width={W} height={H} />
+    <Composition id="DerechosShort" component={DerechosShort} durationInFrames={Math.round(hussDur('derechos') * FPS)} fps={FPS} width={W} height={H} />
+    <Still id="DerechosThumb" component={DerechosThumb} width={W} height={H} />
     <Composition id="AmigoShort" component={AmigoShort} durationInFrames={Math.round(AMIGO_DUR * FPS)} fps={FPS} width={W} height={H} />
     <Still id="AmigoThumb" component={AmigoThumb} width={W} height={H} />
     <Composition id="TornadoShort" component={TornadoShort} durationInFrames={Math.round(TORNADO_DUR * FPS)} fps={FPS} width={W} height={H} />
@@ -278,6 +281,8 @@ export const RemotionRoot: React.FC = () => (
     <Still id="ArenasThumb" component={ArenasThumb} width={W} height={H} />
     <Composition id="TsunamiShort" component={TsunamiShort} durationInFrames={Math.round(TSU_DUR * FPS)} fps={FPS} width={W} height={H} />
     <Still id="TsunamiThumb" component={TsunamiThumb} width={W} height={H} />
+    <Composition id="IncendioShort" component={IncendioShort} durationInFrames={Math.round(INC_DUR * FPS)} fps={FPS} width={W} height={H} />
+    <Still id="IncendioThumb" component={IncendioThumb} width={W} height={H} />
     <Composition id="NeutronesShort" component={NeutronesShort} durationInFrames={Math.round(NEUTRONES_DUR * FPS)} fps={FPS} width={W} height={H} />
     <Still id="NeutronesThumb" component={NeutronesThumb} width={W} height={H} />
     <Composition id="DentroSolShort" component={DentroSolShort} durationInFrames={Math.round(DENTROSOL_DUR * FPS)} fps={FPS} width={W} height={H} />

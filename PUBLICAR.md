@@ -530,3 +530,15 @@ Part 2 of "In This Town, Nobody Climbs The Wall".
 - HUSS "everybody has a drone… except me" — 14:00 Madrid — https://www.youtube.com/watch?v=qzpEnVb-xWo
 - ¿Cuánto aguantarías en un TSUNAMI? #19 — 17:00 — https://www.youtube.com/watch?v=sQH0QlXkMLc
 - HUSS "everybody has a hoverboard… except me" — 19:00 — https://www.youtube.com/watch?v=h4TImgtd1Ic
+
+## #20 ¿Cuánto aguantarías en un INCENDIO FORESTAL? (listo 17 dic, subir 18 dic 17:00)
+- MP4: `out/incendio/chiki_incendio_short.mp4` · miniatura `out/incendio/miniatura.png`
+- Título: ¿Cuánto aguantarías en un INCENDIO FORESTAL? 🔥 #20 #shorts
+- Descripción: El fuego corre cuesta arriba más rápido que tú. 20 km/h, pavesas a más de 1 km y un calor que quema a 100 m. ¿Sabrías escapar? Episodio 20 de «¿Cuánto aguantarías?». Mañana: terremoto.
+- Etiquetas: incendio forestal, fuego, cuanto aguantarias, que pasaria si, supervivencia, ciencia, paradise, pedrogao grande, shorts, animacion
+- Comentario fijado: Ayer: si viene el agua, SUBE. Hoy: si viene el fuego, BAJA. ¿Cuál de los dos te daría más miedo? 🔥🌊
+
+## HUSS «Everybody has rights… except me» (listo 17 dic) — idea del usuario, protagonista negro
+- MP4: `out/derechos/chiki_derechos_short.mp4` · miniatura `out/derechos/miniatura.png`
+- Título: In this town, everybody has rights… except me 💀 HUSS #shorts
+- Etiquetas: huss, huss huss, in this town, except me, meme, funny, shorts

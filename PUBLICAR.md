@@ -513,3 +513,20 @@ Part 2 of "In This Town, Nobody Climbs The Wall".
 - HUSS "everybody has a snowboard… except me" — 14:00 Madrid — https://www.youtube.com/watch?v=c5X64rHuXZs
 - ¿Cuánto aguantarías en ARENAS MOVEDIZAS? #18 — 17:00 — https://www.youtube.com/watch?v=v9PRfYj9GLI
 - HUSS "everybody has a pet fish… except me" — 19:00 — https://www.youtube.com/watch?v=4W7aFKZi7B8
+
+## #19 ¿Cuánto aguantarías en un TSUNAMI? (17 dic 2026)
+- MP4: `out/tsunami/chiki_tsunami_short.mp4` (61,5 s) · miniatura `out/tsunami/miniatura.png`
+- Título: `¿Cuánto aguantarías en un TSUNAMI? 🌊 #19 #shorts`
+- Datos: en mar abierto ~800 km/h y <1 m de altura (un barco ni lo nota); al llegar a la costa frena y crece (hasta ~30 m en Aceh, 2004);
+  el mar suele retirarse antes (aviso natural); ~30 cm de corriente tumban a un adulto; evacuación vertical (colina o 4.ª planta);
+  Índico 26-12-2004: ~230.000 muertos; Tilly Smith (10 años) reconoció el aviso por una clase de geografía y salvó a ~100 personas en Mai Khao (Phuket).
+- Comentario fijado: "Si el mar se va de golpe… ¿qué harías tú? 🌊 Mañana #20: ¿en un incendio forestal? 🔥"
+
+### HUSS dron y hoverboard (EN)
+- `out/dron/chiki_dron_short.mp4` · `Everybody has a drone… except me 🚁 #shorts` · Comentario: `Tag the friend who crashed their drone on day 1 🚁👇`
+- `out/hover/chiki_hover_short.mp4` · `Everybody has a hoverboard… except me ✨ #shorts` · Comentario: `Tag the friend who fell off a hoverboard 🛹👇`
+
+## Subidos 17 dic 2026 (vidIQ, programados)
+- HUSS "everybody has a drone… except me" — 14:00 Madrid — https://www.youtube.com/watch?v=qzpEnVb-xWo
+- ¿Cuánto aguantarías en un TSUNAMI? #19 — 17:00 — https://www.youtube.com/watch?v=sQH0QlXkMLc
+- HUSS "everybody has a hoverboard… except me" — 19:00 — https://www.youtube.com/watch?v=h4TImgtd1Ic

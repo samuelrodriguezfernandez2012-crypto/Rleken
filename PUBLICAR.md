@@ -542,3 +542,7 @@ Part 2 of "In This Town, Nobody Climbs The Wall".
 - MP4: `out/derechos/chiki_derechos_short.mp4` · miniatura `out/derechos/miniatura.png`
 - Título: In this town, everybody has rights… except me 💀 HUSS #shorts
 - Etiquetas: huss, huss huss, in this town, except me, meme, funny, shorts
+
+## Subidos (retraso por reinicios del servidor del 18 al 21 dic)
+- #20 Incendio forestal — publicado 21 dic: https://www.youtube.com/watch?v=DcsLFOX0KwY
+- HUSS derechos — programado en YouTube para el 22 dic 20:00 Madrid (19:00Z)

@@ -85,6 +85,7 @@ import {AvalanchaShort, AvalanchaThumb, DURATION_S as AVA_DUR} from './videos/av
 import {ArenasShort, ArenasThumb, DURATION_S as ARE_DUR} from './videos/arenas/Main';
 import {TsunamiShort, TsunamiThumb, DURATION_S as TSU_DUR} from './videos/tsunami/Main';
 import {IncendioShort, IncendioThumb, DURATION_S as INC_DUR} from './videos/incendio/Main';
+import {TerremotoShort, TerremotoThumb, DURATION_S as TER_DUR} from './videos/terremoto/Main';
 import {NeutronesShort, NeutronesThumb, DURATION_S as NEUTRONES_DUR} from './videos/neutrones/Main';
 import {DentroSolShort, DentroSolThumb, DURATION_S as DENTROSOL_DUR} from './videos/dentrosol/Main';
 import {MurallaShort, MurallaThumb, MurallaEsShort, MurallaEsThumb, MURALLA_DUR} from './videos/muralla/Main';
@@ -283,6 +284,8 @@ export const RemotionRoot: React.FC = () => (
     <Still id="TsunamiThumb" component={TsunamiThumb} width={W} height={H} />
     <Composition id="IncendioShort" component={IncendioShort} durationInFrames={Math.round(INC_DUR * FPS)} fps={FPS} width={W} height={H} />
     <Still id="IncendioThumb" component={IncendioThumb} width={W} height={H} />
+    <Composition id="TerremotoShort" component={TerremotoShort} durationInFrames={Math.round(TER_DUR * FPS)} fps={FPS} width={W} height={H} />
+    <Still id="TerremotoThumb" component={TerremotoThumb} width={W} height={H} />
     <Composition id="NeutronesShort" component={NeutronesShort} durationInFrames={Math.round(NEUTRONES_DUR * FPS)} fps={FPS} width={W} height={H} />
     <Still id="NeutronesThumb" component={NeutronesThumb} width={W} height={H} />
     <Composition id="DentroSolShort" component={DentroSolShort} durationInFrames={Math.round(DENTROSOL_DUR * FPS)} fps={FPS} width={W} height={H} />

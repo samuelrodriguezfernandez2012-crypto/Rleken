@@ -546,3 +546,8 @@ Part 2 of "In This Town, Nobody Climbs The Wall".
 ## Subidos (retraso por reinicios del servidor del 18 al 21 dic)
 - #20 Incendio forestal — publicado 21 dic: https://www.youtube.com/watch?v=DcsLFOX0KwY
 - HUSS derechos — programado en YouTube para el 22 dic 20:00 Madrid (19:00Z)
+
+## #21 ¿Cuánto aguantarías en un TERREMOTO? — publicado 24 dic (retraso por reinicios)
+- https://www.youtube.com/watch?v=KBLXxL4tNWk · MP4 `out/terremoto/chiki_terremoto_short.mp4`
+- Comentario fijado: ¿Tú te meterías debajo de la mesa o saldrías corriendo? 🌋
+- HUSS derechos: https://www.youtube.com/watch?v=_ORU9BwcIXQ

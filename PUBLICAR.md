@@ -551,3 +551,9 @@ Part 2 of "In This Town, Nobody Climbs The Wall".
 - https://www.youtube.com/watch?v=KBLXxL4tNWk · MP4 `out/terremoto/chiki_terremoto_short.mp4`
 - Comentario fijado: ¿Tú te meterías debajo de la mesa o saldrías corriendo? 🌋
 - HUSS derechos: https://www.youtube.com/watch?v=_ORU9BwcIXQ
+
+## #22 ¿Cuánto aguantarías si cae un METEORITO? — 25 dic, 17:00 Madrid
+- MP4 `out/meteorito/chiki_meteorito_short.mp4` · miniatura `out/meteorito/miniatura.png`
+- Título: ¿Cuánto aguantarías si cae un METEORITO? ☄️ #22 #shorts
+- Comentario para fijar: Sé sincero: ¿tú te habrías asomado a mirar? ☄️👀
+- Enlace: PENDIENTE

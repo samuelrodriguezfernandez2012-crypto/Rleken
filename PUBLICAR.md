@@ -556,4 +556,4 @@ Part 2 of "In This Town, Nobody Climbs The Wall".
 - MP4 `out/meteorito/chiki_meteorito_short.mp4` · miniatura `out/meteorito/miniatura.png`
 - Título: ¿Cuánto aguantarías si cae un METEORITO? ☄️ #22 #shorts
 - Comentario para fijar: Sé sincero: ¿tú te habrías asomado a mirar? ☄️👀
-- Enlace: PENDIENTE
+- Enlace: https://www.youtube.com/watch?v=Wkac2tcEy9c (programado, público a las 17:00)

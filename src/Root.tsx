@@ -87,6 +87,7 @@ import {TsunamiShort, TsunamiThumb, DURATION_S as TSU_DUR} from './videos/tsunam
 import {IncendioShort, IncendioThumb, DURATION_S as INC_DUR} from './videos/incendio/Main';
 import {TerremotoShort, TerremotoThumb, DURATION_S as TER_DUR} from './videos/terremoto/Main';
 import {MeteoritoShort, MeteoritoThumb, DURATION_S as MET_DUR} from './videos/meteorito/Main';
+import {LagoShort, LagoThumb, DURATION_S as LAGO_DUR} from './videos/lago/Main';
 import {NeutronesShort, NeutronesThumb, DURATION_S as NEUTRONES_DUR} from './videos/neutrones/Main';
 import {DentroSolShort, DentroSolThumb, DURATION_S as DENTROSOL_DUR} from './videos/dentrosol/Main';
 import {MurallaShort, MurallaThumb, MurallaEsShort, MurallaEsThumb, MURALLA_DUR} from './videos/muralla/Main';
@@ -289,6 +290,8 @@ export const RemotionRoot: React.FC = () => (
     <Still id="TerremotoThumb" component={TerremotoThumb} width={W} height={H} />
     <Composition id="MeteoritoShort" component={MeteoritoShort} durationInFrames={Math.round(MET_DUR * FPS)} fps={FPS} width={W} height={H} />
     <Still id="MeteoritoThumb" component={MeteoritoThumb} width={W} height={H} />
+    <Composition id="LagoShort" component={LagoShort} durationInFrames={Math.round(LAGO_DUR * FPS)} fps={FPS} width={W} height={H} />
+    <Still id="LagoThumb" component={LagoThumb} width={W} height={H} />
     <Composition id="NeutronesShort" component={NeutronesShort} durationInFrames={Math.round(NEUTRONES_DUR * FPS)} fps={FPS} width={W} height={H} />
     <Still id="NeutronesThumb" component={NeutronesThumb} width={W} height={H} />
     <Composition id="DentroSolShort" component={DentroSolShort} durationInFrames={Math.round(DENTROSOL_DUR * FPS)} fps={FPS} width={W} height={H} />

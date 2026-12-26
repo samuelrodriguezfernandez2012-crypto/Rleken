@@ -557,3 +557,9 @@ Part 2 of "In This Town, Nobody Climbs The Wall".
 - Título: ¿Cuánto aguantarías si cae un METEORITO? ☄️ #22 #shorts
 - Comentario para fijar: Sé sincero: ¿tú te habrías asomado a mirar? ☄️👀
 - Enlace: https://www.youtube.com/watch?v=Wkac2tcEy9c (programado, público a las 17:00)
+
+## #23 ¿Cuánto aguantarías en un LAGO HELADO? — 26 dic, 17:00 Madrid
+- MP4 `out/lago/chiki_lago_short.mp4` · miniatura `out/lago/miniatura.png`
+- Título: ¿Cuánto aguantarías en un LAGO HELADO? 🧊 #23 #shorts
+- Comentario para fijar: ¿Sabías la regla 1-10-1? 🧊 ¿Tú habrías intentado nadar?
+- Enlace: PENDIENTE

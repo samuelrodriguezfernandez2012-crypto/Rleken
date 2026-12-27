@@ -569,4 +569,4 @@ Part 2 of "In This Town, Nobody Climbs The Wall".
 - Título: ¿Cuánto aguantarías en la OSCURIDAD TOTAL? 👁️🌑 #24
 - Comentario para fijar: Sin mirar el móvil: ¿qué día es hoy? 🌑 Sé sincero 👇
 - Fuentes: Merabet et al. 2004 (PubMed 15179062) · entrevista a Michel Siffre, Cabinet Magazine n.º 30
-- Enlace: pendiente (vidIQ postId a806a6ec-c2f4-4684-8dab-15250c19f1f9)
+- Enlace: https://www.youtube.com/watch?v=QN0MLDjf_gc (programado, público a las 17:00)

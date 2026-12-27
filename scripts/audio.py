@@ -1800,6 +1800,23 @@ def cfg_gtatrucos5(m):
     return 80.0, ev
 
 
+def cfg_oscuridad(m):
+    m.tense(0.0, 6.3)
+    m.calm(6.3, 8.2)
+    m.tense(8.2, 26.9, roots=(44, 44, 45, 43))
+    m.epic(26.9, 53.1)
+    m.calm(53.1, 55.8)
+    m.outro(55.8, 61.5)
+    ev = [('zap', 0.0, 1.0), ('boom', 0.0, 0.8), ('crack', 0.5, 1.0), ('impact', 0.5, 0.9), ('whoosh', 1.1, 0.6), ('pop', 2.4, 0.5), ('heartbeat', 2.9, 0.7), ('rise', 4.0, 0.7),
+          ('boom', 5.2, 0.8), ('glitch', 5.6, 0.6), ('rise', 6.3, 0.6), ('pop', 8.2, 0.5), ('whoosh', 10.6, 0.6), ('impact', 12.3, 0.7), ('heartbeat', 13.6, 0.7), ('pop', 14.9, 0.5),
+          ('glitch', 15.8, 0.5), ('pop', 17.6, 0.4), ('impact', 18.5, 0.6), ('impact', 20.7, 0.8), ('sparkle', 21.9, 0.7), ('boom', 22.7, 0.9), ('chime', 23.5, 0.6), ('heartbeat', 24.9, 0.6),
+          ('sparkle', 26.4, 0.7), ('pop', 26.9, 0.5), ('tick', 27.4, 0.6), ('tick', 27.9, 0.6), ('boom', 28.8, 0.7), ('wind', 31.3, 0.6), ('impact', 32.8, 0.6), ('impact', 33.6, 0.6),
+          ('zap', 34.8, 0.6), ('tick', 35.6, 0.6), ('tick', 36.1, 0.6), ('tick', 36.6, 0.6), ('tick', 37.1, 0.6), ('impact', 37.6, 0.9), ('pop', 38.2, 0.5), ('rise', 41.2, 0.6),
+          ('impact', 42.3, 0.7), ('chime', 44.6, 0.7), ('chime', 45.2, 0.7), ('whoosh', 46.0, 0.6), ('pop', 47.6, 0.6), ('boom', 49.2, 1.0), ('glitch', 51.4, 0.6), ('impact', 52.0, 0.7),
+          ('heartbeat', 53.3, 0.8), ('heartbeat', 54.5, 0.7), ('chime', 55.8, 0.5), ('pop', 57.4, 0.5)]
+    return 61.5, ev
+
+
 def cfg_lago(m):
     m.tense(0.0, 5.4)
     m.calm(5.4, 11.2)
@@ -2014,7 +2031,7 @@ def cfg_muralla2(m):
     return dur, ev
 
 
-CFG = {'lago': cfg_lago, 'meteorito': cfg_meteorito, 'terremoto': cfg_terremoto, 'incendio': cfg_incendio, 'tsunami': cfg_tsunami, 'arenas': cfg_arenas, 'avalancha': cfg_avalancha, 'rayo': cfg_rayo, 'tornado': cfg_tornado, 'murallaes2': cfg_muralla2, 'muralla2': cfg_muralla2, 'neutrones': cfg_neutrones, 'gtatrucos6': cfg_gtatrucos6, 'dentrosol': cfg_dentrosol, 'negro': cfg_negro, 'gtatrucos5': cfg_gtatrucos5, 'murallaes': cfg_muralla, 'muralla': cfg_muralla, 'saltar': cfg_saltar, 'pueblo': cfg_pueblo, 'puebloen': cfg_puebloen, 'gatita1': cfg_gatita1, 'gatita': cfg_gatita, 'nevera': cfg_nevera, 'obbyen': cfg_obbyen, 'gtasecretos2': cfg_gtasecretos2, 'mini': cfg_mini, 'cumple': cfg_cumple, 'sahara': cfg_sahara, 'obby': cfg_obby, 'gtatrucos4': cfg_gtatrucos4, 'everest': cfg_everest, 'huracan': cfg_huracan, 'gtatrucos3': cfg_gtatrucos3, 'gtasecretos': cfg_gtasecretos, 'gtasecretosen': cfg_gtasecretosen, 'gtarico': cfg_gtarico, 'antartida': cfg_antartida, 'jupiter': cfg_jupiter, 'gtatrucos2': cfg_gtatrucos2, 'venus': cfg_venus, 'gtareal': cfg_gtareal, 'gtatrucos': cfg_gtatrucos, 'gtatipsen': cfg_gtatipsen, 'gtaleaken': cfg_gtaleaken, 'gtahoyen': cfg_gtahoyen, 'gtaflorida': cfg_gtaflorida, 'gtaeggs': cfg_gtaeggs, 'gtaleak': cfg_gtaleak, 'gtahoy': cfg_gtahoy, 'congela': cfg_congela, 'avion': cfg_avion, 'rueda': cfg_rueda, 'inventa': cfg_inventa, 'gta19': cfg_gta19, 'anios': cfg_anios, 'volcan': cfg_volcan, 'marte': cfg_marte, 'salto': cfg_salto, 'mar': cfg_mar, 'rapido': cfg_rapido, 'limites': cfg_limites, 'agua': cfg_agua, 'espacio': cfg_espacio, 'tiempo': cfg_tiempo, 'insomnio': cfg_insomnio, 'presente': cfg_presente, 'oceanos': cfg_oceanos, 'nombre': cfg_nombre, 'nivel0largo': cfg_nivel0largo, 'doble': cfg_doble, 'luna': cfg_luna, 'fuerte': cfg_fuerte, 'nivel0': cfg_nivel0, 'futuro': cfg_futuro, 'gta6': cfg_gta6, 'agujero': cfg_agujero, 'parpadeo': cfg_parpadeo, 'sol': cfg_sol, 'duplicar': cfg_duplicar, 'largo1': cfg_largo1, 'mentiras': cfg_mentiras, 'reflejo': cfg_reflejo, 'mentes': cfg_mentes, 'tierra': cfg_tierra}
+CFG = {'oscuridad': cfg_oscuridad, 'lago': cfg_lago, 'meteorito': cfg_meteorito, 'terremoto': cfg_terremoto, 'incendio': cfg_incendio, 'tsunami': cfg_tsunami, 'arenas': cfg_arenas, 'avalancha': cfg_avalancha, 'rayo': cfg_rayo, 'tornado': cfg_tornado, 'murallaes2': cfg_muralla2, 'muralla2': cfg_muralla2, 'neutrones': cfg_neutrones, 'gtatrucos6': cfg_gtatrucos6, 'dentrosol': cfg_dentrosol, 'negro': cfg_negro, 'gtatrucos5': cfg_gtatrucos5, 'murallaes': cfg_muralla, 'muralla': cfg_muralla, 'saltar': cfg_saltar, 'pueblo': cfg_pueblo, 'puebloen': cfg_puebloen, 'gatita1': cfg_gatita1, 'gatita': cfg_gatita, 'nevera': cfg_nevera, 'obbyen': cfg_obbyen, 'gtasecretos2': cfg_gtasecretos2, 'mini': cfg_mini, 'cumple': cfg_cumple, 'sahara': cfg_sahara, 'obby': cfg_obby, 'gtatrucos4': cfg_gtatrucos4, 'everest': cfg_everest, 'huracan': cfg_huracan, 'gtatrucos3': cfg_gtatrucos3, 'gtasecretos': cfg_gtasecretos, 'gtasecretosen': cfg_gtasecretosen, 'gtarico': cfg_gtarico, 'antartida': cfg_antartida, 'jupiter': cfg_jupiter, 'gtatrucos2': cfg_gtatrucos2, 'venus': cfg_venus, 'gtareal': cfg_gtareal, 'gtatrucos': cfg_gtatrucos, 'gtatipsen': cfg_gtatipsen, 'gtaleaken': cfg_gtaleaken, 'gtahoyen': cfg_gtahoyen, 'gtaflorida': cfg_gtaflorida, 'gtaeggs': cfg_gtaeggs, 'gtaleak': cfg_gtaleak, 'gtahoy': cfg_gtahoy, 'congela': cfg_congela, 'avion': cfg_avion, 'rueda': cfg_rueda, 'inventa': cfg_inventa, 'gta19': cfg_gta19, 'anios': cfg_anios, 'volcan': cfg_volcan, 'marte': cfg_marte, 'salto': cfg_salto, 'mar': cfg_mar, 'rapido': cfg_rapido, 'limites': cfg_limites, 'agua': cfg_agua, 'espacio': cfg_espacio, 'tiempo': cfg_tiempo, 'insomnio': cfg_insomnio, 'presente': cfg_presente, 'oceanos': cfg_oceanos, 'nombre': cfg_nombre, 'nivel0largo': cfg_nivel0largo, 'doble': cfg_doble, 'luna': cfg_luna, 'fuerte': cfg_fuerte, 'nivel0': cfg_nivel0, 'futuro': cfg_futuro, 'gta6': cfg_gta6, 'agujero': cfg_agujero, 'parpadeo': cfg_parpadeo, 'sol': cfg_sol, 'duplicar': cfg_duplicar, 'largo1': cfg_largo1, 'mentiras': cfg_mentiras, 'reflejo': cfg_reflejo, 'mentes': cfg_mentes, 'tierra': cfg_tierra}
 
 
 def read_wav(p):

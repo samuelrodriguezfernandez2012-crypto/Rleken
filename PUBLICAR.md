@@ -576,4 +576,4 @@ Part 2 of "In This Town, Nobody Climbs The Wall".
 - Título: ¿Cuánto aguantarías PERDIDO EN LA SELVA? 🌴👀 #25
 - Comentario para fijar: Solo puedes llevarte UNA cosa a la selva: ¿cuál eliges? 🌴👇
 - Fuentes: Juliane Koepcke (BBC News, 2012) · Souman et al. 2009 (Current Biology) · Britannica (1 % de luz)
-- Enlace: pendiente (vidIQ postId 584c1911-fc87-4080-89c9-ced045597c0a)
+- Enlace: https://www.youtube.com/watch?v=1cmBQb4hSbk (programado, público a las 17:00)

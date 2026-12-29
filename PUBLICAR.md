@@ -577,3 +577,10 @@ Part 2 of "In This Town, Nobody Climbs The Wall".
 - Comentario para fijar: Solo puedes llevarte UNA cosa a la selva: ¿cuál eliges? 🌴👇
 - Fuentes: Juliane Koepcke (BBC News, 2012) · Souman et al. 2009 (Current Biology) · Britannica (1 % de luz)
 - Enlace: https://www.youtube.com/watch?v=1cmBQb4hSbk (programado, público a las 17:00)
+
+## #26 ¿Cuánto aguantarías A LA DERIVA EN EL OCÉANO? — 29 dic, 17:00 Madrid
+- MP4 `out/deriva/chiki_deriva_short.mp4` · miniatura `out/deriva/miniatura.png`
+- Título: ¿Cuánto aguantarías A LA DERIVA EN EL OCÉANO? 🌊🚣 #26
+- Comentario para fijar: 438 días solo en el mar 🌊 ¿Qué imaginarías tú para no rendirte? 👇
+- Fuentes: The Guardian, 7 nov 2015 (extracto de «438 Days») · NOAA (agua de mar)
+- Enlace: pendiente (vidIQ postId c42a4465-7d9d-4887-b475-0367c000f31e)

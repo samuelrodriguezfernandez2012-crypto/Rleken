@@ -65,8 +65,8 @@ export const Scatter: React.FC = () => {
     nearT.forEach((l, i) => out.push(build(conifer(i + 1, 30, 13), treeMat(), l, true)));
     // bosque: detalle medio en la loma cercana y simple a lo lejos
     const mid: It[][] = [[], [], []];
-    const tr: It[] = [];
-    for (let i = 0; i < 60000 && tr.length < 9000; i++) { const d = 230 + h2(i, 31) ** 1.7 * 1500, a = Math.PI * (0.12 + h2(i, 32) * 0.95), x = -Math.sin(a) * d, s = Math.cos(a) * d; if (fbm(x / 170 + 3, s / 170, 3) < (d < 760 ? 0.4 : 0.45) + 0.12 * h2(i, 38)) continue; const y = farH(x, s); if (y > (d < 760 ? 40 : -190) - h2(i, 33) * 70) continue; const sl = Math.hypot(farH(x + 9, s) - y, farH(x, s + 9) - y) / 9; if (sl > (d < 760 ? (PBR.on ? 1.15 : 1.5) : 0.95)) continue; const hh = 12 + h2(i, 34) * 16; (d < 560 ? mid[i % 3] : tr).push({p: [x, y - 0.8, -s], r: [0, h2(i, 35) * 6, (h2(i, 36) - 0.5) * 0.08], s: [hh * 1.05, hh, hh * 1.05], c: new THREE.Color().setScalar(0.75 + h2(i, 37) * 0.5)}); }
+    const tr: It[] = []; let cut = 0;
+    for (let i = 0; i < 60000 && tr.length + cut < 9000; i++) { const d = 230 + h2(i, 31) ** 1.7 * 1500, a = Math.PI * (0.12 + h2(i, 32) * 0.95), x = -Math.sin(a) * d, s = Math.cos(a) * d; if (fbm(x / 170 + 3, s / 170, 3) < (d < 760 ? 0.4 : 0.45) + 0.12 * h2(i, 38)) continue; const y = farH(x, s); if (y > (d < 760 ? 40 : -190) - h2(i, 33) * 70) continue; const sl = Math.hypot(farH(x + 9, s) - y, farH(x, s + 9) - y) / 9; if (sl > (d < 760 ? (PBR.on ? 1.15 : 1.5) : 0.95)) continue; const hh = 12 + h2(i, 34) * 16; if (PBR.on && a > 2.12) { if (d >= 560) cut++; continue; } (d < 560 ? mid[i % 3] : tr).push({p: [x, y - 0.8, -s], r: [0, h2(i, 35) * 6, (h2(i, 36) - 0.5) * 0.08], s: [hh * 1.05, hh, hh * 1.05], c: new THREE.Color().setScalar(0.75 + h2(i, 37) * 0.5)}); }
 mid.forEach((l, i) => out.push(build(conifer(i + 5, 15, 8), treeMat(0.22), l))); out.push(build(conifer(9, 8, 6), treeMat(0.22), tr));
     return out;
   }, []);
@@ -114,7 +114,7 @@ void main(){
   vec3 LB=normalize(vec3(-.05,.50,.86)*vec3(1.,1.,-1.)); float bm=vbeam(vP); float dif=max(dot(nn,LB),0.)*a.z; float ao=m.r*mix(1.,mix(o1.x*o2.x,1.,.25),rk*.8);
   vec3 alR=mix(tri(tA,pr/130.,w)*2.,vec3(1.),.15)*mix(vec3(1.),tri(tA,pr/34.+.4,w)*2.,.75*k1)*vec3(.185,.176,.170), alS=vec3(.86,.89,.93)*mix(vec3(1.),tri(sA,vP/19.,w)*2.,.7);
   float wet=smoothstep(.45,1.,m.b); alR*=mix(1.,.6,wet); vec3 al=mix(alS,alR,rk);
-  vec3 sun=vec3(1.22,1.12,.98)*dif*mix(.42,1.25,bm), sky=vec3(.335,.385,.465)*(.55+.45*nn.y)*ao*1.05, reb=vec3(.10,.105,.115)*max(0.,.6-nn.y)*ao; vec3 c=al*(sun+sky+reb);
+  vec3 sun=vec3(1.22,1.12,.98)*dif*mix(.42,1.25,bm), sky=vec3(.335,.385,.465)*(.55+.45*nn.y)*ao*1.05, reb=vec3(.10,.105,.115)*max(0.,.6-nn.y)*ao; vec3 c=al*(sun+sky+reb); vec3 vw=normalize(cameraPosition-vP), hv=normalize(LB+vw); c+=vec3(1.,.95,.86)*pow(max(dot(nn,hv),0.),mix(26.,12.,rk))*a.z*mix(.30,.10,rk)*mix(.3,1.,bm);
   float f=1.-exp(-pow(vD*.00024,1.7)); f=max(f,smoothstep(-330.,-520.,vP.y)*.25*smoothstep(500.,1200.,vD)); c=mix(c,vec3(.30,.345,.41),f*.9); float cl=smoothstep(260.,560.,vP.y+(ns(vP/170.)-.5)*260.); c=mix(c,vec3(.31,.35,.41),cl*.55*smoothstep(700.,1500.,vD));
   c+=volu(cameraPosition,vP,ign(gl_FragCoord.xy))*.8; gl_FragColor=vec4(shoul(c),1.);
 #include <colorspace_fragment>
@@ -154,6 +154,6 @@ export const farPbr = (t = 0) => { VOL.vT.value = t; VOL.vPow.value = PBR.on ? 1
 /** reflejos del cielo nublado y rebote de la nieve en todos los materiales PBR (IBL) */
 export const EnvLight: React.FC = () => {
   const {gl, scene} = useThree();
-  useMemo(() => { const s = new THREE.Scene(), sky = skyMat.clone(); s.add(new THREE.Mesh(new THREE.SphereGeometry(50, 32, 24), sky)); const fl = new THREE.Mesh(new THREE.CircleGeometry(60, 48), new THREE.MeshBasicMaterial({color: new THREE.Color(0.5, 0.54, 0.6), side: THREE.DoubleSide})); fl.rotation.x = -Math.PI / 2; fl.position.y = -2; s.add(fl); const pm = new THREE.PMREMGenerator(gl); scene.environment = pm.fromScene(s, 0.03).texture; scene.environmentIntensity = 0.78; }, [gl, scene]);
+  useMemo(() => { const s = new THREE.Scene(), sky = skyMat.clone(); s.add(new THREE.Mesh(new THREE.SphereGeometry(50, 32, 24), sky)); const fl = new THREE.Mesh(new THREE.CircleGeometry(60, 48), new THREE.MeshBasicMaterial({color: new THREE.Color(0.5, 0.54, 0.6), side: THREE.DoubleSide})); fl.rotation.x = -Math.PI / 2; fl.position.y = -2; s.add(fl); const su = new THREE.Mesh(new THREE.SphereGeometry(4.2, 24, 16), new THREE.MeshBasicMaterial({color: new THREE.Color(26, 22.5, 17.5), toneMapped: false})); su.position.copy(SUN).multiplyScalar(38); s.add(su); const ha = new THREE.Mesh(new THREE.SphereGeometry(10, 24, 16), new THREE.MeshBasicMaterial({color: new THREE.Color(2.4, 2.2, 1.9), toneMapped: false})); ha.position.copy(SUN).multiplyScalar(46); s.add(ha); const pm = new THREE.PMREMGenerator(gl); scene.environment = pm.fromScene(s, 0.012).texture; scene.environmentIntensity = 0.78; }, [gl, scene]);
   return null;
 };

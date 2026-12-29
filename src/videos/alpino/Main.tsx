@@ -44,10 +44,10 @@ export const farH = (x: number, s: number) => {
 
 const snowTex = (() => { let t: THREE.CanvasTexture | null = null; return () => { if (t) return t; const c = document.createElement('canvas'); c.width = c.height = 512; const g = c.getContext('2d')!; const im = g.createImageData(512, 512); for (let i = 0; i < 512 * 512; i++) { const x = i % 512, y = (i / 512) | 0; const v = 120 + h2(x, y) * 80 + (h2((x >> 2), (y >> 2)) - 0.5) * 60; im.data[i * 4] = im.data[i * 4 + 1] = im.data[i * 4 + 2] = v; im.data[i * 4 + 3] = 255; } g.putImageData(im, 0, 0); t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; return t; }; })();
 
-const grid = (xs: number[], ss: number[], f: (x: number, s: number) => number, col: (n: THREE.Vector3, x: number, y: number, s: number) => THREE.Color, uv = 1) => {
+const grid = (xs: number[], ss: number[], f: (x: number, s: number) => number, col: (n: THREE.Vector3, x: number, y: number, s: number) => THREE.Color, uv = 1, see?: (x: number, s: number) => boolean) => {
   const g = new THREE.BufferGeometry(), W = xs.length, H = ss.length; const p = new Float32Array(W * H * 3), u = new Float32Array(W * H * 2), c = new Float32Array(W * H * 3);
   for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) { const k = j * W + i; p[k * 3] = xs[i]; p[k * 3 + 1] = f(xs[i], ss[j]); p[k * 3 + 2] = -ss[j]; u[k * 2] = xs[i] * uv; u[k * 2 + 1] = ss[j] * uv; }
-  const id: number[] = []; for (let j = 0; j < H - 1; j++) for (let i = 0; i < W - 1; i++) { const a = j * W + i; id.push(a, a + 1, a + W, a + 1, a + W + 1, a + W); }
+  const id: number[] = []; for (let j = 0; j < H - 1; j++) for (let i = 0; i < W - 1; i++) { const a = j * W + i; if (see && !see(xs[i], ss[j])) continue; id.push(a, a + 1, a + W, a + 1, a + W + 1, a + W); }
   g.setAttribute('position', new THREE.BufferAttribute(p, 3)); g.setAttribute('uv', new THREE.BufferAttribute(u, 2)); g.setIndex(id); g.computeVertexNormals();
   const n = g.getAttribute('normal'), v = new THREE.Vector3();
   for (let k = 0; k < W * H; k++) { v.fromBufferAttribute(n, k); const q = col(v, p[k * 3], p[k * 3 + 1], -p[k * 3 + 2]); c[k * 3] = q.r; c[k * 3 + 1] = q.g; c[k * 3 + 2] = q.b; }
@@ -61,7 +61,7 @@ const Terrain: React.FC<{inst: boolean}> = ({inst}) => {
   const {near, far} = useMemo(() => ({
     near: grid(lin(-46, 46, PBR.on ? 440 : 300, 2.3), Array.from({length: PBR.on ? 900 : 520}, (_, i, m = PBR.on ? 899 : 519) => -4 + (i / m) ** 1.9 * 130), PBR.on ? (x, s) => ground(x, s) + (Math.abs(x) < 9 && s < 26 ? 0.075 * (fbm(x * 1.7 + 1.5 * vn(x, s), s * 3.6, 3) - 0.5) + 0.006 * (fbm(x * 14, s * 14, 2) - 0.4) : 0) : ground, (n, x, y, s) => { const r = n.y < 0.62 && vn(x * 1.3, s * 1.3) > 0.45 ? 1 : 0; return SNOW.clone().lerp(ROCK, r * 0.8); }, 0.9),
     far: grid(lin(MX0, MX1, PBR.on ? MW : 600), lin(MS0, MS1, PBR.on ? MH : 520), farH, (n, x, y, s) => { if (PBR.on) return SNOW; const st = (vn(x / 17 + s / 60, s / 17) - 0.5) * 0.26 + (vn(x / 70, s / 70) - 0.5) * 0.2; const k = sm(0.66, 0.52, n.y + st); const L = n.x * 0.34 + n.y * 0.4 + n.z * 0.85 + (fbm(x / 26, s / 26, 3) - 0.5) * 0.22; const lit = sm(0.12, 0.72, L);
-      const snow = SHADE.clone().lerp(LIT, lit), rock = RSH.clone().lerp(RLI, lit * (0.6 + 0.6 * vn(x / 40, s / 40))); return snow.lerp(rock, k * 0.92).lerp(SHADE, 0.35 * sm(-150, -480, y)); }, 0.02),
+      const snow = SHADE.clone().lerp(LIT, lit), rock = RSH.clone().lerp(RLI, lit * (0.6 + 0.6 * vn(x / 40, s / 40))); return snow.lerp(rock, k * 0.92).lerp(SHADE, 0.35 * sm(-150, -480, y)); }, 0.02, PBR.on ? (x, s) => { const a = Math.atan2(-x, s); return Math.hypot(x, s) < 90 || (a > -0.75 && a < 2.2); } : undefined),
   }), []);
   return <>
     <mesh geometry={near} receiveShadow castShadow>{PBR.on ? <primitive object={pbrMat('nieve', {scale: 0.62, normal: 0.34, vertex: true, plano: true, double: true})} attach="material" /> : <meshStandardMaterial vertexColors roughness={0.72} bumpMap={snowTex()} bumpScale={1.6} side={THREE.DoubleSide} />}</mesh>
@@ -93,9 +93,9 @@ const Pole: React.FC<{tip: THREE.Vector3; hand: THREE.Vector3; elbow: THREE.Vect
   return <group>
     <Rod a={P(0)} b={P(0.07)} r={0.003} r2={0.007} c="#d7dce4" m={0.9} ro={0.25} />
     <mesh position={P(0.09)} quaternion={q}><cylinderGeometry args={[0.012, PBR.on ? 0.034 : 0.045, 0.014, 28]} /><meshStandardMaterial color="#17181c" roughness={0.6} /></mesh>
-    <Rod a={P(0.07)} b={P(0.55)} r={0.0075} c="#c9ced8" m={0.85} ro={0.28} />
-    <Rod a={P(0.55)} b={P(0.61)} r={0.013} c="#f97316" /><Rod a={P(0.6)} b={P(LEN - 0.18)} r={0.0095} c="#1b1d22" m={0.4} ro={0.35} />
-    <Rod a={P(0.8)} b={P(0.9)} r={0.0098} c="#f97316" /><Rod a={P(LEN - 0.3)} b={P(LEN - 0.015)} r={PBR.on ? 0.0142 : 0.016} r2={PBR.on ? 0.0152 : 0.017} c={PBR.on ? '#a37a50' : '#25272d'} ro={0.95} />
+    <Rod a={P(0.07)} b={P(0.55)} r={0.0075} c="#d5dae3" m={1} ro={PBR.on ? 0.13 : 0.28} />
+    <Rod a={P(0.55)} b={P(0.61)} r={0.013} c="#f97316" ro={PBR.on ? 0.22 : 0.6} /><Rod a={P(0.6)} b={P(LEN - 0.18)} r={0.0095} c="#1b1d22" m={0.4} ro={PBR.on ? 0.16 : 0.35} />
+    <Rod a={P(0.8)} b={P(0.9)} r={0.0098} c="#f97316" ro={PBR.on ? 0.22 : 0.6} /><Rod a={P(LEN - 0.3)} b={P(LEN - 0.015)} r={PBR.on ? 0.0142 : 0.016} r2={PBR.on ? 0.0152 : 0.017} c={PBR.on ? '#a37a50' : '#25272d'} ro={0.95} />
     <mesh position={P(PBR.on ? LEN - 0.012 : LEN)} quaternion={q} scale={PBR.on ? [0.61, 0.4, 0.61] : [1, 0.7, 1]} castShadow><sphereGeometry args={[0.026, 18, 14]} /><Mat c={PBR.on ? '#a37a50' : '#25272d'} ro={0.8} k="corcho" sc={9} n={0.9} /></mesh>
     {PBR.on ? <Hand grip={grip} dir={dir} shoulder={shoulder!} side={side} tight={0.96 + 0.04 * sm(0.8, 0.98, dir.y)} /> : <>
     {/* guante */}
@@ -113,12 +113,12 @@ const Pole: React.FC<{tip: THREE.Vector3; hand: THREE.Vector3; elbow: THREE.Vect
   </group>;
 };
 /** BRAZO entero y firme: tubo continuo muñeca-codo-hombro con antebrazo musculado; los pliegues solo aparecen donde dobla el codo */
-const FORE = 0.265, UPPER = 0.30, AN = 72, AH = 170, CUFF = 0.045;
+const FORE = 0.265, UPPER = 0.30, AN = 96, AH = 230, CUFF = 0.045;
 const armRadius = (s: number) => s < FORE ? 0.0412 + 0.0158 * sm(0.02, 0.17, s) - 0.0035 * sm(0.19, FORE, s) : 0.0525 + 0.0165 * sm(FORE, FORE + 0.2, s);
 const makeArm = () => {
   const n = (AH + 1) * (AN + 1), rest = new Float32Array(n * 3), restN = new Float32Array(n * 3), col = new Float32Array(n * 3), id: number[] = []; const red = new THREE.Color('#a81d29'), dk = new THREE.Color('#2b2f37'), or = new THREE.Color('#e2621b');
   for (let j = 0; j <= AH; j++) for (let i = 0; i <= AN; i++) { const k = j * (AN + 1) + i, s = (j / AH) * (FORE + UPPER), a = (i / AN) * Math.PI * 2; rest.set([Math.cos(a) * 0.055, s, Math.sin(a) * 0.055], k * 3); restN.set([Math.cos(a), 0, Math.sin(a)], k * 3);
-    const outer = -Math.cos(a), patch = Math.abs(s - FORE) < 0.075 && outer > 0.35 - 0.1 * Math.abs(s - FORE) / 0.075; let q = s < CUFF ? dk : patch ? dk : red; if (s > CUFF && s < CUFF + 0.006) q = or; if (!patch && s > CUFF + 0.006 && Math.abs(Math.sin(a)) > 0.995) q = red.clone().multiplyScalar(0.55); col.set([q.r, q.g, q.b], k * 3); }
+    const strap = Math.abs(s - 0.024) < 0.0095 && Math.sin(a) > -0.2, refl = Math.abs(s - 0.125) < 0.007; const outer = -Math.cos(a), patch = Math.abs(s - FORE) < 0.075 && outer > 0.35 - 0.1 * Math.abs(s - FORE) / 0.075; let q = s < CUFF ? dk : patch ? dk : red; if (s > CUFF && s < CUFF + 0.006) q = or; if (!patch && s > CUFF + 0.006 && Math.abs(Math.sin(a)) > 0.995) q = red.clone().multiplyScalar(0.55); if (strap) q = new THREE.Color('#14161a'); if (refl) q = new THREE.Color('#c9d0d8'); col.set([q.r, q.g, q.b], k * 3); }
   for (let j = 0; j < AH; j++) for (let i = 0; i < AN; i++) { const q = j * (AN + 1) + i; id.push(q, q + AN + 1, q + 1, q + 1, q + AN + 1, q + AN + 2); }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(n * 3), 3)); g.setAttribute('aRest', new THREE.BufferAttribute(rest, 3)); g.setAttribute('aRestN', new THREE.BufferAttribute(restN, 3)); g.setAttribute('color', new THREE.BufferAttribute(col, 3)); g.setIndex(id); return g;
 };
@@ -128,19 +128,21 @@ const shapeArm = (g: THREE.BufferGeometry, w: THREE.Vector3, e: THREE.Vector3, s
     if (d < -R) { P.copy(w).addScaledVector(f, (s / (FORE - R)) * (lf - R)); T.copy(f); } else if (d > R) { P.copy(e).addScaledVector(u, R + ((d - R) / (UPPER - R)) * (lu - R)); T.copy(u); } else { const q = (d + R) / (2 * R); P.copy(e).addScaledVector(f, -R * (1 - q) * (1 - q)).addScaledVector(u, R * q * q); T.copy(f).multiplyScalar(1 - q).addScaledVector(u, q).normalize(); }
     N.crossVectors(nn, T).normalize(); const r0 = armRadius(s), near = Math.exp(-((d / 0.062) ** 2)), cuffIn = sm(CUFF + 0.004, CUFF + 0.03, s) * (1 - sm(CUFF + 0.03, CUFF + 0.09, s));
     for (let i = 0; i <= AN; i++) { const a = (i / AN) * Math.PI * 2, ca = Math.cos(a), sa = Math.sin(a); const inner = Math.max(0, ca); const fold = Math.sin(d * 330 + 1.2 * Math.sin(a * 2)) * near * inner ** 0.7 * Math.min(1, bend) * 0.0048; const soft = 0.0022 * (vn(ca * 1.6 + 4, s * 24 + sa * 1.6) - 0.5) * 2 + 0.0016 * Math.sin(s * 190 + sa * 2.5 + 3 * vn(ca + 2, s * 14)) * cuffIn;
-      let r = r0 + fold + (s < CUFF ? 0.0018 * (1 - 0.0) : soft) + 0.005 * near * Math.max(0, -ca) * Math.min(1, bend); if (j === 0) r -= 0.007; if (j === 1) r -= 0.001; const el = s < 0.12 ? 1 - 0.1 * (1 - s / 0.12) : 1;
+      let r = r0 + fold + (s < CUFF ? 0.0018 * (1 - 0.0) : soft) + 0.005 * near * Math.max(0, -ca) * Math.min(1, bend); if (j === 0) r -= 0.007; if (j === 1) r -= 0.001; if (s > CUFF + 0.004) { const w1 = vn(ca * 1.3 + 7, sa * 1.3 + s * 9), rg = (z: number) => 1 - Math.abs(vn(z, ca * 0.9 + sa * 0.7 + 3) * 2 - 1), tw = s * 30 + sa * 1.5 + w1 * 2.6; const hold = sm(CUFF + 0.004, CUFF + 0.03, s); r += hold * (0.0085 * (rg(tw) ** 2 - 0.35) * (0.55 + 0.75 * near + 0.5 * cuffIn) + 0.0038 * (rg(tw * 2.3 + 11 - sa * 2.2) ** 2 - 0.3)); }
+      if (s < CUFF) r += 0.0016 * Math.sin((s / CUFF) * Math.PI) + (Math.abs(s - 0.024) < 0.0095 && sa > -0.2 ? 0.0024 : 0);
+      const el = s < 0.12 ? 1 - 0.1 * (1 - s / 0.12) : 1;
       pos.setXYZ(j * (AN + 1) + i, P.x + (N.x * ca * el + nn.x * sa) * r, P.y + (N.y * ca * el + nn.y * sa) * r, P.z + (N.z * ca * el + nn.z * sa) * r); } }
   pos.needsUpdate = true; g.computeVertexNormals(); const nr = g.getAttribute('normal') as THREE.BufferAttribute; for (let j = 0; j <= AH; j++) { const x = j * (AN + 1), y = x + AN; const v = new THREE.Vector3(nr.getX(x) + nr.getX(y), nr.getY(x) + nr.getY(y), nr.getZ(x) + nr.getZ(y)).normalize(); nr.setXYZ(x, v.x, v.y, v.z); nr.setXYZ(y, v.x, v.y, v.z); } nr.needsUpdate = true;
 };
 /** codo por cinematica inversa: longitudes de hueso fijas, codo hacia fuera y abajo */
-const solveElbow = (w: THREE.Vector3, sh: THREE.Vector3, side: number) => { const d = w.clone().sub(sh), L = Math.min(d.length(), (FORE + UPPER) * 0.985); const dir = d.normalize(); const x = (UPPER * UPPER - FORE * FORE + L * L) / (2 * L), h = Math.sqrt(Math.max(0.0009, UPPER * UPPER - x * x)); const pole = new THREE.Vector3(side * 0.7, -0.6, 0.1); pole.addScaledVector(dir, -pole.dot(dir)).normalize(); return sh.clone().addScaledVector(dir, x).addScaledVector(pole, h); };
+const solveElbow = (w: THREE.Vector3, sh: THREE.Vector3, side: number) => { const d = w.clone().sub(sh), L = Math.min(d.length(), (FORE + UPPER) * 0.985); const dir = d.normalize(); const x = (UPPER * UPPER - FORE * FORE + L * L) / (2 * L), h = Math.sqrt(Math.max(0.0009, UPPER * UPPER - x * x)); const pole = new THREE.Vector3(side * 0.28, -0.85, 0.25); pole.addScaledVector(dir, -pole.dot(dir)).normalize(); return sh.clone().addScaledVector(dir, x).addScaledVector(pole, h); };
 type Rig = {names: string[]; rest: number[][]; parent: number[]; pole: number[]; tilt: number[]; fingers: Record<string, {j: number[]; axis: number[]; th: number[]}>; thumb: {j: number[]; euler: number[]; axis: number[]; th: number[]}};
 const RIG = rigJson as unknown as Rig;
 const v3 = (a: number[]) => new THREE.Vector3(a[0], a[1], a[2]);
 const makeHand = () => {
   const bones = RIG.names.map((n) => { const b = new THREE.Bone(); b.name = n; return b; }), root = new THREE.Group();
   bones.forEach((b, i) => { const p = RIG.parent[i]; b.position.copy(v3(RIG.rest[i])); if (p >= 0) { b.position.sub(v3(RIG.rest[p])); bones[p].add(b); } else root.add(b); });
-  root.updateMatrixWorld(true); const m = new THREE.SkinnedMesh(hand.geo!, pbrMat('cuero', {scale: 15, normal: 0.55, vertex: true, double: true})); m.frustumCulled = false; m.castShadow = m.receiveShadow = true; root.add(m); m.bind(new THREE.Skeleton(bones), new THREE.Matrix4()); root.matrixAutoUpdate = false; return {root, bones};
+  root.updateMatrixWorld(true); const m = new THREE.SkinnedMesh(hand.geo!, pbrMat('guante', {scale: 15, normal: 0.95, vertex: true, double: true})); m.frustumCulled = false; m.castShadow = m.receiveShadow = true; root.add(m); m.bind(new THREE.Skeleton(bones), new THREE.Matrix4()); root.matrixAutoUpdate = false; return {root, bones};
 };
 /** dobla cada falange: grip 1 = puño cerrado sobre el baston, <1 = dedos algo mas sueltos (de meñique a indice) */
 const poseHand = (bones: THREE.Bone[], grip: number) => {
@@ -157,7 +159,7 @@ const Hand: React.FC<{grip: THREE.Vector3; dir: THREE.Vector3; shoulder: THREE.V
   const m = new THREE.Matrix4().makeBasis(xW, dir, zW).multiply(new THREE.Matrix4().makeBasis(xL, yL, zL).transpose()); m.setPosition(0, 0, 0); m.setPosition(grip.clone().sub(c.applyMatrix4(m)));
   h.root.matrix.copy(m); h.root.matrixWorldNeedsUpdate = true; h.root.updateMatrixWorld(true);
   const w = new THREE.Vector3(RIG.rest[RIG.names.indexOf('wrist')][0] - 0.006, 0.094, RIG.rest[RIG.names.indexOf('wrist')][2]).applyMatrix4(m); shapeArm(arm, w, solveElbow(w, shoulder, side), shoulder);
-  return <><primitive object={h.root} /><mesh geometry={arm} frustumCulled={false} castShadow receiveShadow><primitive object={pbrMat('tela', {scale: 10, normal: 0.7, vertex: true, double: true, rest: true})} attach="material" /></mesh></>;
+  return <><primitive object={h.root} /><mesh geometry={arm} frustumCulled={false} castShadow receiveShadow><primitive object={pbrMat('tela', {scale: 7, normal: 0.95, vertex: true, double: true, rest: true})} attach="material" /></mesh></>;
 };
 /** monticulo de nieve que levanta la roseta del baston al hundirse */
 const rimGeo = (() => { let g: THREE.BufferGeometry | null = null; return () => { if (g) return g; g = new THREE.PlaneGeometry(0.34, 0.34, 56, 56); g.rotateX(-Math.PI / 2); const p = g.getAttribute('position'); for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i), a = Math.atan2(z, x), d = Math.hypot(x, z), n = 0.6 + 0.8 * vn(Math.cos(a) * 2.2 + 5, Math.sin(a) * 2.2 + 5); p.setY(i, 0.013 * n * n * Math.exp(-(((d - 0.05 - 0.016 * n) / 0.026) ** 2)) + 0.02 * (fbm(x * 60 + 9, z * 60 + 9, 3) - 0.45) * Math.exp(-((d / 0.09) ** 4)) - 0.035 * sm(0.085, 0.16, d) - 0.02 * Math.exp(-((d / 0.03) ** 2))); } g.computeVertexNormals(); return g; }; })();
@@ -182,7 +184,7 @@ const tipAt = (t: number, side: number) => {
 };
 const Scene: React.FC<{t: number; inst: boolean; cloudy: boolean}> = ({t, inst, cloudy}) => {
   farMat.uniforms.uC.value = cloudy ? 1 : 0; farPbr(t); const e = new THREE.Vector3(...eye(t)); const s = prog(t);
-  const arm = (side: number) => { const tip = tipAt(t, side); const want = new THREE.Vector3(e.x + side * (PBR.on ? 0.128 : 0.185), e.y - (PBR.on ? 0.455 : 0.5), e.z - (PBR.on ? 0.575 : 0.52)); const d = want.clone().sub(tip).normalize(); const hand = tip.clone().addScaledVector(d, LEN); const elbow = new THREE.Vector3(e.x + side * 0.4, e.y - 0.72, e.z - 0.08); return <Pole key={side} tip={tip} hand={hand} elbow={elbow} side={side} yaw={side * 0.25} shoulder={new THREE.Vector3(e.x + side * 0.2, e.y - 0.37, e.z - 0.0)} />; };
+  const arm = (side: number) => { const tip = tipAt(t, side); const want = new THREE.Vector3(e.x + side * (PBR.on ? 0.112 : 0.185), e.y - (PBR.on ? 0.44 : 0.5), e.z - (PBR.on ? 0.485 : 0.52)); const d = want.clone().sub(tip).normalize(); const hand = tip.clone().addScaledVector(d, LEN); const elbow = new THREE.Vector3(e.x + side * 0.4, e.y - 0.72, e.z - 0.08); return <Pole key={side} tip={tip} hand={hand} elbow={elbow} side={side} yaw={side * 0.25} shoulder={new THREE.Vector3(e.x + side * 0.175, e.y - 0.4, e.z + 0.03)} />; };
   const boot = (side: number) => { const n = (t / PER + (side > 0 ? 0 : 1)) / 2, i = Math.floor(n), k = n - i; const at = (q: number) => prog(Math.max(0, Math.min(STOP + 0.3, (q * 2 - (side > 0 ? 0 : 1) + 1) * PER))) + 0.12; const f = sm(0.5, 1, k); const z = at(i - 0.5) * (1 - f) + at(i + 0.5) * f, x = side * 0.12; return <Boot key={side} p={[x, ground(x, z) - 0.03 + Math.sin(f * Math.PI) * 0.14, -z]} pitch={0.33 - Math.sin(f * Math.PI) * 0.2} />; };
   return <>
     {cloudy ? <><CloudySky t={t} e={e} /><SoftSun e={e} />{PBR.on && <EnvLight />}<hemisphereLight args={['#c9d2de', '#dbe1e9', PBR.on ? 0.3 : 1.75]} /></> : <><hemisphereLight args={['#a9ccff', '#dfe9fb', 1.25]} />

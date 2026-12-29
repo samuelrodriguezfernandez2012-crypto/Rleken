@@ -50,7 +50,7 @@ export const Scatter: React.FC = () => {
     const big: It[][] = [[], [], [], [], []], small: It[][] = [[], [], []];
     for (let i = 0; i < 26000; i++) {
       const s = 1.2 + h2(i, 1) ** 1.6 * 95, x = -7 + h2(i, 2) * 26; if (x > -1.35 && x < 1.55) continue;
-      const cl = fbm(x * 0.33 + 11, s * 0.33, 3), edge = x < 0 ? 0.03 : 0; if (cl < 0.63 - edge || h2(i, 12) < 0.72 || (x < 0 && s < 10 && h2(i, 10) < 0.93)) continue;
+      const cl = fbm(x * 0.33 + 11, s * 0.33, 3), edge = x < 0 ? 0.03 : 0; if (cl < 0.63 - edge || h2(i, 12) < 0.72 || (x < 0 && s < (PBR.on ? 16 : 10) && (PBR.on || h2(i, 10) < 0.93))) continue;
       const sz = 0.03 + h2(i, 3) ** 5 * (x > 0 ? 0.55 : s < 11 ? 0.1 : 0.4) * (1 + s / 60); const it: It = {p: [x, ground(x, s) + sz * 0.08, -s], r: [(h2(i, 4) - 0.5) * 0.5, h2(i, 5) * 6.3, (h2(i, 6) - 0.5) * 0.5], s: [sz * (0.8 + h2(i, 7) * 0.7), sz * (0.7 + h2(i, 8) * 0.7), sz], c: new THREE.Color().setScalar(0.8 + h2(i, 9) * 0.35)};
       if (sz > 0.13 && s < 40) big[i % 5].push(it); else small[i % 3].push(it);
     }
@@ -75,14 +75,16 @@ mid.forEach((l, i) => out.push(build(conifer(i + 5, 15, 8), treeMat(0.22), l)));
 
 /** ventisca: 5000 copos instanciados que se mueven cada fotograma y se estiran con el viento */
 const N = 5000;
+const flakeTex = (() => { let x: THREE.DataTexture | null = null; return () => { if (x) return x; const n = 48, d = new Uint8Array(n * n * 4); for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const a = Math.atan2(j - 23.5, i - 23.5), r = Math.hypot(i - 23.5, j - 23.5) / 24 * (1 + 0.16 * Math.sin(a * 3 + 1) + 0.08 * Math.sin(a * 5)); d.set([255, 255, 255, 255 * sm(1, 0.1, r) ** 1.3], (j * n + i) * 4); } x = new THREE.DataTexture(d, n, n); x.minFilter = x.magFilter = THREE.LinearFilter; x.needsUpdate = true; return x; }; })();
 export const Blizzard: React.FC<{t: number; e: THREE.Vector3; power: number}> = ({t, e, power}) => {
-  const m = useMemo(() => { const k = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 1), new THREE.MeshBasicMaterial({color: '#ffffff', transparent: true, opacity: 0.85, depthWrite: false}), N); k.frustumCulled = false; return k; }, []);
+  const m = useMemo(() => { const k = new THREE.InstancedMesh(new THREE.PlaneGeometry(2, 2), new THREE.MeshBasicMaterial({color: '#ffffff', map: flakeTex(), transparent: true, opacity: PBR.on ? 0.8 : 0.9, depthWrite: false, fog: false}), N); k.frustumCulled = false; return k; }, []);
+  const {camera} = useThree(); const cq = camera.quaternion.clone().multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(0, 0, -0.32)));
   const trav = 1.6 * t + 0.35 * Math.sin(t * 1.1);
   for (let i = 0; i < N; i++) {
     const v = 0.7 + h2(i, 2) * 0.7, on = h2(i, 8) < power; const X = 13, Y = 6.5, Z = 13;
     const x = (fr(h2(i, 1) + (trav * v) / X - e.x / X) - 0.5) * X, y = (fr(h2(i, 3) - (t * 0.45 * v) / Y + 0.02 * Math.sin(t * 2 + i) - e.y / Y) - 0.5) * Y, z = (fr(h2(i, 4) - (t * 0.5 * v) / Z - e.z / Z) - 0.5) * Z;
-    const near = Math.hypot(x, y, z), sz = on && near > 0.55 ? 0.0035 + h2(i, 6) * 0.0065 : 0;
-    M.compose(P.set(e.x + x, e.y + y, e.z + z), Q.setFromEuler(E.set(0, 0, -0.28)), S.set(sz * 3.2, sz, sz)); m.setMatrixAt(i, M);
+    const near = Math.hypot(x, y, z), sz = on && near > 1.1 ? (0.0042 + h2(i, 6) ** 2 * 0.0075) * sm(1.1, 2.4, near) : 0;
+    M.compose(P.set(e.x + x, e.y + y, e.z + z), cq, S.set(sz * 1.55, sz, sz)); m.setMatrixAt(i, M);
   }
   m.instanceMatrix.needsUpdate = true; return <primitive object={m} />;
 };
@@ -100,7 +102,7 @@ uniform float uC, uP; uniform sampler2D tA, tO;
 vec3 tri(sampler2D t, vec3 p, vec3 w){ return texture2D(t,p.zy).rgb*w.x+texture2D(t,p.xz).rgb*w.y+texture2D(t,p.xy).rgb*w.z; }
 float hh(vec3 p){ p=fract(p*.3183099+.1); p*=17.; return fract(p.x*p.y*p.z*(p.x+p.y+p.z)); }
 float ns(vec3 x){ vec3 i=floor(x),f=fract(x); f=f*f*(3.-2.*f); return mix(mix(mix(hh(i),hh(i+vec3(1,0,0)),f.x),mix(hh(i+vec3(0,1,0)),hh(i+vec3(1,1,0)),f.x),f.y),mix(mix(hh(i+vec3(0,0,1)),hh(i+vec3(1,0,1)),f.x),mix(hh(i+vec3(0,1,1)),hh(i+vec3(1,1,1)),f.x),f.y),f.z); }
-float H(vec3 p){ float fa=smoothstep(3200.,300.,vD); float r1=1.-abs(ns(p/62.)*2.-1.), r2=1.-abs(ns(p/25.+7.)*2.-1.); return r1*15.+r2*7.+ns(p/10.)*3.2*(.35+.65*fa)+ns(p/3.6)*1.3*fa; }
+float H(vec3 p){ float fa=smoothstep(3200.,300.,vD); float r1=1.-abs(ns(p/62.)*2.-1.), r2=1.-abs(ns(p/25.+7.)*2.-1.); float nr=mix(1.,smoothstep(500.,1500.,vD),vPow); return r1*15.*mix(.55,1.,nr)+r2*7.*mix(.3,1.,nr)+ns(p/10.)*3.2*(.35+.65*fa)*nr+ns(p/3.6)*1.3*fa*nr; }
 void main(){
 #include <logdepthbuf_fragment>
  float e=2.2+vD*.0016; float h0=H(vP); vec3 g=vec3(H(vP+vec3(e,0,0))-h0,H(vP+vec3(0,e,0))-h0,H(vP+vec3(0,0,e))-h0)/e; vec3 n0=normalize(vN); if(n0.y<0.) n0=-n0;
@@ -110,8 +112,8 @@ void main(){
  vec3 snow2=mix(vec3(.27,.32,.40),vec3(.74,.77,.80),lit), rc2=mix(vec3(.045,.05,.062),mix(vec3(.12,.115,.115),vec3(.20,.19,.185),st),lit); snow=mix(snow,snow2,uC); rc=mix(rc,rc2,uC);
  if(uP>.5){ vec3 w=pow(abs(n0),vec3(4.)); w/=w.x+w.y+w.z; vec3 a1=tri(tA,vP/95.,w)*tri(tA,vP/31.+.4,w)*4., o1=tri(tO,vP/95.,w); rc*=mix(vec3(1.),a1,.85)*mix(.65,1.15,o1.x); rock=clamp(rock+(o1.z-.55)*.8*rock*(1.-rock)*4.,0.,1.); }
  float bm=vbeam(vP)*vPow; snow*=mix(vec3(1.),mix(vec3(.52,.56,.63),vec3(1.22,1.15,1.02),bm),vPow); rc*=mix(1.,mix(.6,1.5,bm),vPow);
- vec3 c=mix(snow,rc,rock*.95); c*=mix(.80,1.,smoothstep(-450.,-150.,vP.y)); float f=1.-exp(-pow(vD*.00031,1.6)); c=mix(c,mix(vec3(.47,.66,.90),vec3(.50,.555,.62),uC),f*mix(.88,.93,uC));
- float cl=smoothstep(170.,430.,vP.y+(ns(vP/170.)-.5)*260.)*uC; c=mix(c,vec3(.56,.61,.67),cl*.9*smoothstep(700.,1500.,vD)); c+=volu(cameraPosition,vP,ign(gl_FragCoord.xy)); if(vPow>.5) c=shoul(c); gl_FragColor=vec4(c,1.);
+ vec3 c=mix(snow,rc,rock*.95); c*=mix(.80,1.,smoothstep(-450.,-150.,vP.y)); float f=1.-exp(-pow(vD*.00031,1.6)); c=mix(c,mix(vec3(.47,.66,.90),mix(vec3(.50,.555,.62),vec3(.25,.295,.36),vPow),uC),f*mix(.88,.93,uC));
+ float cl=smoothstep(170.,430.,vP.y+(ns(vP/170.)-.5)*260.)*uC; c=mix(c,mix(vec3(.56,.61,.67),vec3(.31,.35,.41),vPow),cl*.8*smoothstep(700.,1500.,vD)); c+=volu(cameraPosition,vP,ign(gl_FragCoord.xy)); if(vPow>.5) c=shoul(c); gl_FragColor=vec4(c,1.);
 #include <colorspace_fragment>
 }`});
 

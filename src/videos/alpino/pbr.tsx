@@ -28,7 +28,7 @@ float vno(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(v
 vec2 vuv(vec3 p){ vec3 a=normalize(cross(vSun,vec3(0.,1.,0.))), b=cross(a,vSun); return vec2(dot(p,a),dot(p,b)); }
 float vbeam(vec3 p){ vec2 u=vuv(p); return smoothstep(.52,.64,vno(u/vec2(95.,150.)+vec2(vT*.035,3.))*.68+vno(u/vec2(30.,60.)+vec2(vT*.05,9.))*.32); }
 vec3 volu(vec3 ro, vec3 p, float jit){ vec3 d=p-ro; float L=length(d); d/=L; float c=max(dot(d,vSun),0.); float ph=.17+.42*c*c*c+.35*pow(c,14.);
- float Lf=min(L,2400.); if(d.y>.01) Lf=min(Lf,(560.-ro.y)/d.y); float acc=0.; if(L>60.){ for(int i=0;i<20;i++){ float t=(float(i)+jit)/20.; t*=Lf; vec3 q=ro+d*t; acc+=vbeam(q)*exp(-t*.0009)*mix(.35,1.,smoothstep(420.,-250.,q.y)); } acc*=Lf/20.*.0013; }
+ float Lf=min(L,2400.); if(d.y>.01) Lf=min(Lf,(560.-ro.y)/d.y); float acc=0.; if(L>60.){ for(int i=0;i<20;i++){ float t=(float(i)+jit)/20.; t*=Lf; vec3 q=ro+d*t; acc+=vbeam(q)*exp(-t*.0009)*mix(.35,1.,smoothstep(420.,-250.,q.y)); } acc*=Lf/20.*.0013*mix(.28,1.,smoothstep(250.,1500.,L)); }
  float Ln=min(L,16.), ac=0.; for(int i=0;i<8;i++){ vec3 q=ro+d*Ln*(float(i)+jit)/8.; vec2 u=vuv(q); ac+=smoothstep(.55,.80,vno(u*vec2(1.5,.55)+vec2(vT*.05,1.)))*smoothstep(1.,5.,Ln*(float(i)+.5)/8.); } ac*=Ln/8.*.026;
  return vec3(1.,.94,.83)*ph*(acc+ac)*vPow; }
 vec3 shoul(vec3 c){ return mix(c, .5+.42*(1.-exp(-(c-.5)/.42)), step(.5,c)); }
@@ -64,9 +64,9 @@ export const pbrMat = (kind: Kind, o: {color?: string; scale: number; normal?: n
  vec3 pA = texture2D(tA, qx).rgb * w.x + texture2D(tA, qy).rgb * w.y + texture2D(tA, qz).rgb * w.z, pO = texture2D(tO, qx).rgb * w.x + texture2D(tO, qy).rgb * w.y + texture2D(tO, qz).rgb * w.z;
  vec2 gx = texture2D(tN, qx).xy * 2. - 1., gy = texture2D(tN, qy).xy * 2. - 1., gz = texture2D(tN, qz).xy * 2. - 1.; vec3 dN = vec3(0., gx.y, gx.x) * w.x + vec3(gy.x, 0., gy.y) * w.y + vec3(gz.x, gz.y, 0.) * w.z;`;
     const mixc = kind === 'roca' ? `float lu = dot(diffuseColor.rgb, vec3(.33)); float sn = smoothstep(.34, .58, lu + (.55 - pO.z) * .42); vec3 rk = pA * vec3(.42, .40, .38) * mix(.55, 1.15, pO.z); diffuseColor.rgb = mix(rk, vec3(.88, .91, .96), sn); dN *= 1. - sn * .75; pO = mix(pO, vec3(1., .7, .5), sn * .8);`
-      : `diffuseColor.rgb *= pA * 2.;`;
+      : kind === 'nieve' ? `diffuseColor.rgb *= mix(vec3(1.), pA * 2., .8); float vdS = length(vWp - cameraPosition); vec2 cg = floor(vTp.xz * 260.); float gl = step(.9965, vh(cg)) * step(.55, vh(cg + floor(cameraPosition.xz * 9.))) * smoothstep(7., 1.5, vdS); dN *= mix(.45, 1., smoothstep(9., 1., vdS));` : `diffuseColor.rgb *= pA * 2.;`;
     s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform sampler2D tA, tN, tO; uniform float uSc, uNs; varying vec3 vTp; varying vec3 vTn; varying mat3 vTm; varying vec3 vWp;\n' + VOLGLSL)
-      .replace('#include <opaque_fragment>', kind === 'tela' || kind === 'cuero' ? '#include <opaque_fragment>' : 'outgoingLight += volu(cameraPosition, vWp, ign(gl_FragCoord.xy));\n#include <opaque_fragment>')
+      .replace('#include <opaque_fragment>', kind === 'tela' || kind === 'cuero' ? '#include <opaque_fragment>' : '' + (kind === 'nieve' ? 'outgoingLight += vec3(.55) * gl;' : '') + 'outgoingLight += volu(cameraPosition, vWp, ign(gl_FragCoord.xy));\n#include <opaque_fragment>')
       .replace('#include <color_fragment>', `#include <color_fragment>\n ${samp}\n ${mixc}`)
       .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = roughness * pO.y;')
       .replace('#include <normal_fragment_maps>', 'normal = normalize(normal + vTm * dN * uNs);')

@@ -140,3 +140,5 @@ El espectador tiene que quedar enganchado desde el primer fotograma:
 - Feedback (29 dic 2026): quiere REALISMO: pocas piedras, coníferas nevadas (`conifer()` en `inst.tsx`) y bosque al fondo; nada de llenar la escena de rocas.
 - Versión 3 (`Alpino3Short`): NUBLADO con luz direccional suave (`CloudySky`, `SoftSun`, `farMat.uniforms.uC`). Es la más realista; usarla de base para lo siguiente.
 - Versión 4 (`Alpino4Short`): + texturas PBR propias (`scripts/pbr_alpino.py` hornea albedo/normal/ORM de nieve, roca, agujas y tela; `src/videos/alpino/pbr.tsx` las aplica en triplanar con `pbrMat`). Base para lo siguiente.
+- Manos (29 dic 2026): NADA de dedos tipo «morcilla» hechos con cápsulas. Usar el guante anatómico `public/alpino/guante.bin` (`scripts/guante_alpino.py`, campos de distancia + marching cubes) con el componente `Hand`, manga con pliegues, cuero PBR y reflejos `EnvLight`.
+- Renders 3D pesados: `scripts/render_paralelo.sh <Comp> <fotogramas> <audio> <salida>` (4 procesos; ~4 veces más rápido).

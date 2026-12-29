@@ -47,5 +47,8 @@ save('agujas', np.stack([0.18 + 0.55 * h ** 2, 0.22 + 0.62 * h ** 2, 0.2 + 0.5 *
 T = 128; wa = np.abs(np.sin(np.pi * X * T)); wb = np.abs(np.sin(np.pi * Y * T)); ch = ((np.floor(X * T) + np.floor(Y * T)) % 2)
 rs = np.maximum(np.clip(1 - np.abs(((X * 16) % 1) - 0.5) * 18, 0, 1), np.clip(1 - np.abs(((Y * 16) % 1) - 0.5) * 18, 0, 1)); h = np.where(ch > 0, wa, wb) * 0.3 + rs * 0.35 + u(fbm(2.4, 2, 30)) * 0.8
 c = save('tela', 0.45 + 0.12 * np.where(ch > 0, wa, wb) + 0.06 * u(fbm(2, 2, 60)) + 0.04 * rs, h, 0.72 + 0.12 * (1 - np.where(ch > 0, wa, wb)), 5, 0.5)
+# CUERO: poro fino con pliegues
+q = fbm(0.6, 40, 170); cr = np.abs(warp(fbm(1.8, 5, 60), (fbm(2.4, 2, 30), fbm(2.4, 2, 30)), 10)); po = np.clip(1 - np.abs(q) * 2.2, 0, 1); lin = np.clip(1 - cr / 0.07, 0, 1); us = u(fbm(2.2, 1, 40))
+h = 0.5 - po * 0.10 - lin * 0.22 + us * 0.5; save('cuero', (0.5 + 0.16 * us - 0.10 * po - 0.16 * lin + 0.02 * fine), h, 0.5 + 0.16 * us + 0.18 * po + 0.1 * lin, 13, 1.0)
 row = lambda n: np.concatenate([np.array(Image.open(f'{OUT}/{n}_{k}.png').resize((300, 300))) for k in ('albedo', 'normal', 'orm')], 1)
 Image.fromarray(np.concatenate([np.concatenate([row('nieve'), row('roca')], 1), np.concatenate([row('agujas'), row('tela')], 1)], 0)).save('/tmp/claude-0/s/681642888876/scratchpad/pbr.png')

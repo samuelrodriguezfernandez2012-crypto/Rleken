@@ -1,4 +1,5 @@
 import React, {useMemo} from 'react';
+import {useThree} from '@react-three/fiber';
 import * as THREE from 'three';
 import {mergeVertices} from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import {PBR, pbrMat, sets} from './pbr';
@@ -44,7 +45,7 @@ const treeMat = (sc = 1.6) => PBR.on ? pbrMat('agujas', {scale: sc, normal: 0.7,
 
 export const Scatter: React.FC = () => {
   const meshes = useMemo(() => {
-    const out: THREE.InstancedMesh[] = []; const std = () => PBR.on ? pbrMat('roca', {scale: 0.85, normal: 1.1, vertex: true}) : new THREE.MeshStandardMaterial({vertexColors: true, roughness: 0.95});
+    const out: THREE.InstancedMesh[] = []; const std = () => PBR.on ? pbrMat('roca', {scale: 1.15, normal: 1.7, vertex: true}) : new THREE.MeshStandardMaterial({vertexColors: true, roughness: 0.95});
     // 1) rocas y piedras de la ladera: se agrupan donde el ruido manda y dejan libre el camino
     const big: It[][] = [[], [], [], [], []], small: It[][] = [[], [], []];
     for (let i = 0; i < 26000; i++) {
@@ -127,7 +128,14 @@ void main(){ vec3 d=normalize(vD); float y=max(d.y,0.); vec2 p=d.xz/(y+.16)*1.15
 }`});
 export const CloudySky: React.FC<{t: number; e: THREE.Vector3}> = ({t, e}) => { skyMat.uniforms.uT.value = t; return <mesh position={e} material={skyMat} renderOrder={-10} frustumCulled={false}><sphereGeometry args={[50, 48, 32]} /></mesh>; };
 /** luz direccional suave (sol detras de las nubes) */
-export const SoftSun: React.FC<{e: THREE.Vector3}> = ({e}) => { const L = useMemo(() => { const l = new THREE.DirectionalLight('#f7f4ee', 1.75); l.castShadow = true; l.shadow.mapSize.set(1024, 1024); const c = l.shadow.camera; c.left = c.bottom = -9; c.right = c.top = 9; c.near = 0.5; c.far = 60; l.shadow.bias = -0.0008; l.shadow.normalBias = 0.04; l.shadow.intensity = 0.62; l.shadow.radius = 5; return l; }, []);
+export const SoftSun: React.FC<{e: THREE.Vector3}> = ({e}) => { const L = useMemo(() => { const l = new THREE.DirectionalLight('#f7f4ee', PBR.on ? 2.3 : 1.75); l.castShadow = true; l.shadow.mapSize.set(1024, 1024); const c = l.shadow.camera; c.left = c.bottom = -9; c.right = c.top = 9; c.near = 0.5; c.far = 60; l.shadow.bias = -0.0008; l.shadow.normalBias = 0.04; l.shadow.intensity = 0.62; l.shadow.radius = 5; return l; }, []);
   L.target.position.set(e.x, e.y - 1.5, e.z - 3); L.position.copy(L.target.position).addScaledVector(SUN, 20); return <><primitive object={L} /><primitive object={L.target} /></>; };
 
 export const farPbr = () => { farMat.uniforms.uP.value = PBR.on ? 1 : 0; if (PBR.on) { farMat.uniforms.tA.value = sets.roca!.a; farMat.uniforms.tO.value = sets.roca!.o; } };
+
+/** reflejos del cielo nublado y rebote de la nieve en todos los materiales PBR (IBL) */
+export const EnvLight: React.FC = () => {
+  const {gl, scene} = useThree();
+  useMemo(() => { const s = new THREE.Scene(), sky = skyMat.clone(); s.add(new THREE.Mesh(new THREE.SphereGeometry(50, 32, 24), sky)); const fl = new THREE.Mesh(new THREE.CircleGeometry(60, 48), new THREE.MeshBasicMaterial({color: new THREE.Color(0.5, 0.54, 0.6), side: THREE.DoubleSide})); fl.rotation.x = -Math.PI / 2; fl.position.y = -2; s.add(fl); const pm = new THREE.PMREMGenerator(gl); scene.environment = pm.fromScene(s, 0.03).texture; scene.environmentIntensity = 0.78; }, [gl, scene]);
+  return null;
+};

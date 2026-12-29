@@ -3,8 +3,8 @@ import {AbsoluteFill, Audio, continueRender, delayRender, staticFile, useCurrent
 import {ThreeCanvas} from '@remotion/three';
 import {useThree} from '@react-three/fiber';
 import * as THREE from 'three';
-import {Blizzard, CloudySky, farMat, farPbr, Scatter, SoftSun} from './inst';
-import {Kind, loadPbr, PBR, pbrMat} from './pbr';
+import {Blizzard, CloudySky, EnvLight, farMat, farPbr, Scatter, SoftSun} from './inst';
+import {glove, Kind, loadPbr, PBR, pbrMat} from './pbr';
 /** material: PBR si esta activado; si no, el de siempre */
 const Mat: React.FC<{c: string; ro: number; k?: Kind; sc?: number; n?: number; bump?: boolean}> = ({c, ro, k = 'tela', sc = 7, n = 0.9, bump}) => PBR.on ? <primitive object={pbrMat(k, {color: c, scale: sc, normal: n})} attach="material" /> : <meshStandardMaterial color={c} roughness={ro} {...(bump ? {bumpMap: snowTex(), bumpScale: 0.5} : {})} />;
 
@@ -26,7 +26,7 @@ export const ground = (x: number, s: number) => {
   if (x < -1.5) y -= Math.pow(-x - 1.5, 1.45) * 0.62;
   if (x > 1.7) y += Math.pow(x - 1.7, 1.2) * 0.42 * (0.6 + 0.8 * vn(x * 0.3, s * 0.2));
   // huellas de otros
-  for (let i = 0; i < 16; i++) { const d = i % 2 ? 0.26 : -0.02, fs = 2.0 + i * 0.66; const dx = (x - d - 0.32) / 0.1, ds = (s - fs) / 0.19; const q = dx * dx + ds * ds; if (q < 4) y -= 0.09 * Math.exp(-q * q * 0.6) - 0.02 * Math.exp(-((q - 2) ** 2) * 3); }
+  for (let i = 0; i < 16; i++) { const d = i % 2 ? 0.26 : -0.02, fs = 2.0 + i * 0.66; const dx = (x - d - 0.32) / 0.1, ds = (s - fs) / 0.19; const q = dx * dx + ds * ds; if (q < 4) y -= 0.075 * Math.exp(-q * 1.05) - 0.016 * Math.exp(-((q - 2) ** 2) * 3); }
   return y;
 };
 export const farH = (x: number, s: number) => {
@@ -57,12 +57,12 @@ const SNOW = new THREE.Color('#f7faff'), ROCK = new THREE.Color('#4b4a50'), ROCK
 const SHADE = new THREE.Color('#7fa0d6'), LIT = new THREE.Color('#fff8ee'), RSH = new THREE.Color('#39425c'), RLI = new THREE.Color('#8f8379');
 const Terrain: React.FC<{inst: boolean}> = ({inst}) => {
   const {near, far} = useMemo(() => ({
-    near: grid(lin(-46, 46, 300, 2.3), Array.from({length: 520}, (_, i) => -4 + (i / 519) ** 1.7 * 130), ground, (n, x, y, s) => { const r = n.y < 0.62 && vn(x * 1.3, s * 1.3) > 0.45 ? 1 : 0; return SNOW.clone().lerp(ROCK, r * 0.8); }, 0.9),
+    near: grid(lin(-46, 46, PBR.on ? 440 : 300, 2.3), Array.from({length: PBR.on ? 900 : 520}, (_, i, m = PBR.on ? 899 : 519) => -4 + (i / m) ** 1.9 * 130), PBR.on ? (x, s) => ground(x, s) + (Math.abs(x) < 9 && s < 26 ? 0.022 * (fbm(x * 5.2 + 1.5 * vn(x, s), s * 11, 3) - 0.5) + 0.012 * (fbm(x * 19, s * 19, 2) - 0.4) : 0) : ground, (n, x, y, s) => { const r = n.y < 0.62 && vn(x * 1.3, s * 1.3) > 0.45 ? 1 : 0; return SNOW.clone().lerp(ROCK, r * 0.8); }, 0.9),
     far: grid(lin(-4200, 1500, 600), lin(-2000, 2800, 520), farH, (n, x, y, s) => { const st = (vn(x / 17 + s / 60, s / 17) - 0.5) * 0.26 + (vn(x / 70, s / 70) - 0.5) * 0.2; const k = sm(0.66, 0.52, n.y + st); const L = n.x * 0.34 + n.y * 0.4 + n.z * 0.85 + (fbm(x / 26, s / 26, 3) - 0.5) * 0.22; const lit = sm(0.12, 0.72, L);
       const snow = SHADE.clone().lerp(LIT, lit), rock = RSH.clone().lerp(RLI, lit * (0.6 + 0.6 * vn(x / 40, s / 40))); return snow.lerp(rock, k * 0.92).lerp(SHADE, 0.35 * sm(-150, -480, y)); }, 0.02),
   }), []);
   return <>
-    <mesh geometry={near} receiveShadow castShadow>{PBR.on ? <primitive object={pbrMat('nieve', {scale: 0.62, normal: 0.36, vertex: true, plano: true, double: true})} attach="material" /> : <meshStandardMaterial vertexColors roughness={0.72} bumpMap={snowTex()} bumpScale={1.6} side={THREE.DoubleSide} />}</mesh>
+    <mesh geometry={near} receiveShadow castShadow>{PBR.on ? <primitive object={pbrMat('nieve', {scale: 0.62, normal: 0.5, vertex: true, plano: true, double: true})} attach="material" /> : <meshStandardMaterial vertexColors roughness={0.72} bumpMap={snowTex()} bumpScale={1.6} side={THREE.DoubleSide} />}</mesh>
     {inst ? <mesh geometry={far} material={farMat} /> : <mesh geometry={far}><meshBasicMaterial vertexColors toneMapped={false} side={THREE.DoubleSide} /></mesh>}
   </>;
 };
@@ -81,7 +81,7 @@ const Clouds: React.FC<{t: number; cloudy?: boolean}> = ({t, cloudy}) => <>{Arra
 
 // ---------- cuerpo ----------
 const between = (a: THREE.Vector3, b: THREE.Vector3) => { const d = b.clone().sub(a); return {pos: a.clone().add(b).multiplyScalar(0.5), q: new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.clone().normalize()), len: d.length()}; };
-const Rod: React.FC<{a: THREE.Vector3; b: THREE.Vector3; r: number; r2?: number; c: string; m?: number; ro?: number}> = ({a, b, r, r2 = r, c, m = 0, ro = 0.6}) => { const k = between(a, b); return <mesh position={k.pos} quaternion={k.q} castShadow><cylinderGeometry args={[r2, r, k.len, 20]} />{ro >= 0.75 && ro < 0.93 ? <Mat c={c} ro={ro} sc={4} /> : <meshStandardMaterial color={c} metalness={m} roughness={ro} />}</mesh>; };
+const Rod: React.FC<{a: THREE.Vector3; b: THREE.Vector3; r: number; r2?: number; c: string; m?: number; ro?: number}> = ({a, b, r, r2 = r, c, m = 0, ro = 0.6}) => { const k = between(a, b); return <mesh position={k.pos} quaternion={k.q} castShadow><cylinderGeometry args={[r2, r, k.len, 20]} />{PBR.on && ro === 0.95 ? <Mat c={c} ro={ro} k="cuero" sc={16} /> : ro >= 0.75 && ro < 0.93 ? <Mat c={c} ro={ro} sc={4} /> : <meshStandardMaterial color={c} metalness={m} roughness={ro} />}</mesh>; };
 const LEN = 1.2;
 const Pole: React.FC<{tip: THREE.Vector3; hand: THREE.Vector3; elbow: THREE.Vector3; side: number; yaw: number}> = ({tip, hand, elbow, side, yaw}) => {
   const dir = hand.clone().sub(tip).normalize(); const P = (d: number) => tip.clone().addScaledVector(dir, d);
@@ -95,6 +95,7 @@ const Pole: React.FC<{tip: THREE.Vector3; hand: THREE.Vector3; elbow: THREE.Vect
     <Rod a={P(0.55)} b={P(0.61)} r={0.013} c="#f97316" /><Rod a={P(0.6)} b={P(LEN - 0.18)} r={0.0095} c="#1b1d22" m={0.4} ro={0.35} />
     <Rod a={P(0.8)} b={P(0.9)} r={0.0098} c="#f97316" /><Rod a={P(LEN - 0.3)} b={P(LEN - 0.015)} r={0.016} r2={0.017} c="#25272d" ro={0.95} />
     <mesh position={P(LEN)} quaternion={q} scale={[1, 0.7, 1]} castShadow><sphereGeometry args={[0.026, 18, 14]} /><meshStandardMaterial color="#25272d" roughness={0.8} /></mesh>
+    {PBR.on ? <Hand grip={grip} dir={dir} elbow={elbow} side={side} /> : <>
     {/* guante */}
     <group position={grip} quaternion={q}>
       <mesh position={[side * 0.03, 0, 0.04]} castShadow receiveShadow scale={[0.72, 1, 0.95]}><sphereGeometry args={[0.062, 24, 18]} /><Mat c="#3b3f48" ro={0.85} bump /></mesh>
@@ -106,7 +107,21 @@ const Pole: React.FC<{tip: THREE.Vector3; hand: THREE.Vector3; elbow: THREE.Vect
     <Rod a={wrist} b={wrist.clone().lerp(elbow, 0.2)} r={0.044} r2={0.05} c="#3d424c" ro={0.9} />
     <Rod a={wrist.clone().lerp(elbow, 0.17)} b={elbow} r={0.05} r2={0.072} c="#b3202c" ro={0.75} />
     {[0.3, 0.45, 0.62, 0.8].map((k) => <mesh key={k} position={wrist.clone().lerp(elbow, k)} quaternion={between(wrist, elbow).q}><torusGeometry args={[0.05 + k * 0.02, 0.006, 8, 28]} /><meshStandardMaterial color="#94161f" roughness={0.8} /></mesh>)}
+    </>}
   </group>;
+};
+/** manga de chaqueta con pliegues (unidad: 0.34 m de largo, +y hacia el codo) */
+const sleeveGeo = (() => { let g: THREE.BufferGeometry | null = null; return () => { if (g) return g; const A = 120, H = 170, p: number[] = [], c: number[] = [], id: number[] = []; const red = new THREE.Color('#a81d29'), dk = new THREE.Color('#33373f');
+  for (let j = 0; j <= H; j++) for (let i = 0; i <= A; i++) { const h = j / H, a = (i / A) * Math.PI * 2, ca = Math.cos(a), sa = Math.sin(a); const cw = (vn(ca * 1.4 + 5, sa * 1.4 + 5) - 0.5) * 1.6; const f = Math.sin(h * 34 + cw * 5 + 2.2 * fbm(ca * 1.2 + 4, h * 5 + sa, 3)) * (0.35 + 0.65 * vn(ca * 2 + 9, h * 7 + sa * 2)); const hem = j < 9 ? 1 : 0;
+    const r = 0.0445 + 0.024 * h ** 0.8 + (hem ? 0.0022 : 0.0038 * f * sm(0.05, 0.2, h) + 0.005 * (fbm(ca * 1.7 + 3, h * 6 + sa * 1.7, 3) - 0.5)) - (j === 0 ? 0.004 : 0) - (j === 9 || j === 10 ? 0.0012 : 0); p.push(ca * r, h * 0.34, sa * r); const q = hem ? dk : red.clone().multiplyScalar(0.72 + 0.28 * sm(-1, 0.6, f)); c.push(q.r, q.g, q.b); }
+  for (let j = 0; j < H; j++) for (let i = 0; i < A; i++) { const a = j * (A + 1) + i; id.push(a, a + A + 1, a + 1, a + 1, a + A + 1, a + A + 2); }
+  g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(c, 3)); g.setIndex(id); g.computeVertexNormals(); return g; }; })();
+/** mano realista: el guante gira alrededor del baston para que la muñeca apunte al codo */
+const Hand: React.FC<{grip: THREE.Vector3; dir: THREE.Vector3; elbow: THREE.Vector3; side: number}> = ({grip, dir, elbow, side}) => {
+  const zAx = elbow.clone().sub(grip); zAx.addScaledVector(dir, -zAx.dot(dir)).normalize(); const xAx = new THREE.Vector3().crossVectors(dir, zAx); const q = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(xAx, dir, zAx));
+  const w = new THREE.Vector3(side * 0.021, -0.006, 0.116).applyQuaternion(q).add(grip); const k = between(w, elbow);
+  return <><mesh geometry={glove.geo!} position={grip} quaternion={q} scale={[side, 1, 1]} castShadow receiveShadow><primitive object={pbrMat('cuero', {scale: 11, normal: 0.75, vertex: true, double: true})} attach="material" /></mesh>
+    <mesh geometry={sleeveGeo()} position={w} quaternion={k.q} scale={[1, k.len / 0.34, 1]} castShadow receiveShadow><primitive object={pbrMat('tela', {scale: 10, normal: 0.7, vertex: true, double: true})} attach="material" /></mesh></>;
 };
 const Boot: React.FC<{p: V3; pitch: number}> = ({p, pitch}) => <group position={p} rotation={[pitch, 0, 0]}>
   <mesh position={[0, 0.055, -0.06]} castShadow scale={[0.055, 0.05, 0.15]}><sphereGeometry args={[1, 24, 18]} /><meshStandardMaterial color="#f59e0b" roughness={0.6} /></mesh><mesh position={[0, 0.02, -0.03]} castShadow><boxGeometry args={[0.1, 0.035, 0.29]} /><meshStandardMaterial color="#17181c" /></mesh>
@@ -132,7 +147,7 @@ const Scene: React.FC<{t: number; inst: boolean; cloudy: boolean}> = ({t, inst, 
   const arm = (side: number) => { const tip = tipAt(t, side); const want = new THREE.Vector3(e.x + side * 0.185, e.y - 0.5, e.z - 0.52); const d = want.clone().sub(tip).normalize(); const hand = tip.clone().addScaledVector(d, LEN); const elbow = new THREE.Vector3(e.x + side * 0.4, e.y - 0.72, e.z - 0.08); return <Pole key={side} tip={tip} hand={hand} elbow={elbow} side={side} yaw={side * 0.25} />; };
   const boot = (side: number) => { const n = (t / PER + (side > 0 ? 0 : 1)) / 2, i = Math.floor(n), k = n - i; const at = (q: number) => prog(Math.max(0, Math.min(STOP + 0.3, (q * 2 - (side > 0 ? 0 : 1) + 1) * PER))) + 0.12; const f = sm(0.5, 1, k); const z = at(i - 0.5) * (1 - f) + at(i + 0.5) * f, x = side * 0.12; return <Boot key={side} p={[x, ground(x, z) - 0.03 + Math.sin(f * Math.PI) * 0.14, -z]} pitch={0.33 - Math.sin(f * Math.PI) * 0.2} />; };
   return <>
-    {cloudy ? <><CloudySky t={t} e={e} /><SoftSun e={e} /><hemisphereLight args={['#c9d2de', '#dbe1e9', 1.75]} /></> : <><hemisphereLight args={['#a9ccff', '#dfe9fb', 1.25]} />
+    {cloudy ? <><CloudySky t={t} e={e} /><SoftSun e={e} />{PBR.on && <EnvLight />}<hemisphereLight args={['#c9d2de', '#dbe1e9', PBR.on ? 0.3 : 1.75]} /></> : <><hemisphereLight args={['#a9ccff', '#dfe9fb', 1.25]} />
     <directionalLight position={[e.x + 14, e.y + 9.5, e.z + 5]} target-position={[e.x, e.y - 1.5, e.z - 3]} intensity={3.4} color="#ffedd2" castShadow shadow-mapSize-width={4096} shadow-mapSize-height={4096} shadow-camera-left={-9} shadow-camera-right={9} shadow-camera-top={9} shadow-camera-bottom={-9} shadow-camera-near={0.5} shadow-camera-far={60} shadow-bias={-0.0006} shadow-normalBias={0.02} /></>}
     <Terrain inst={inst} />{inst ? <><Scatter /><Blizzard t={t} e={e} power={0.35 + 0.65 * sm(1.5, 5, t) - 0.6 * sm(6.2, 8, t)} /></> : <Rocks />}<Clouds t={t} cloudy={cloudy} />
     {arm(-1)}{arm(1)}{boot(-1)}{boot(1)}

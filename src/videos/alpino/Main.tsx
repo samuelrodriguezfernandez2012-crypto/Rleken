@@ -5,7 +5,7 @@ import {useThree} from '@react-three/fiber';
 import * as THREE from 'three';
 import rigJson from './mano.json';
 import {Blizzard, CloudySky, EnvLight, farMat, farPbr, Scatter, SoftSun} from './inst';
-import {hand, Kind, loadPbr, PBR, pbrMat} from './pbr';
+import {hand, Kind, loadPbr, MH, montH, MS0, MS1, MW, MX0, MX1, PBR, pbrMat} from './pbr';
 /** material: PBR si esta activado; si no, el de siempre */
 const Mat: React.FC<{c: string; ro: number; k?: Kind; sc?: number; n?: number; bump?: boolean}> = ({c, ro, k = 'tela', sc = 7, n = 0.9, bump}) => PBR.on ? <primitive object={pbrMat(k, {color: c, scale: sc, normal: n})} attach="material" /> : <meshStandardMaterial color={c} roughness={ro} {...(bump ? {bumpMap: snowTex(), bumpScale: 0.5} : {})} />;
 
@@ -31,6 +31,7 @@ export const ground = (x: number, s: number) => {
   return y;
 };
 export const farH = (x: number, s: number) => {
+  if (PBR.on) return montH(x, s);
   const d = Math.hypot(x, s);
   const wx = x + (fbm(x / 260, s / 260, 3) - 0.5) * 150, ws = s + (fbm(x / 260 + 9, s / 260 + 4, 3) - 0.5) * 150;
   const n = ridged(wx / 1250 + 4.3, ws / 1250 + 1.7, 8), b = fbm(x / 1700 + 8, s / 1700 + 2, 3);
@@ -58,12 +59,12 @@ const SNOW = new THREE.Color('#f7faff'), ROCK = new THREE.Color('#4b4a50'), ROCK
 const SHADE = new THREE.Color('#7fa0d6'), LIT = new THREE.Color('#fff8ee'), RSH = new THREE.Color('#39425c'), RLI = new THREE.Color('#8f8379');
 const Terrain: React.FC<{inst: boolean}> = ({inst}) => {
   const {near, far} = useMemo(() => ({
-    near: grid(lin(-46, 46, PBR.on ? 440 : 300, 2.3), Array.from({length: PBR.on ? 900 : 520}, (_, i, m = PBR.on ? 899 : 519) => -4 + (i / m) ** 1.9 * 130), PBR.on ? (x, s) => ground(x, s) + (Math.abs(x) < 9 && s < 26 ? 0.05 * (fbm(x * 1.7 + 1.5 * vn(x, s), s * 3.6, 3) - 0.5) + 0.006 * (fbm(x * 14, s * 14, 2) - 0.4) : 0) : ground, (n, x, y, s) => { const r = n.y < 0.62 && vn(x * 1.3, s * 1.3) > 0.45 ? 1 : 0; return SNOW.clone().lerp(ROCK, r * 0.8); }, 0.9),
-    far: grid(lin(-4200, 1500, 600), lin(-2000, 2800, 520), farH, (n, x, y, s) => { const st = (vn(x / 17 + s / 60, s / 17) - 0.5) * 0.26 + (vn(x / 70, s / 70) - 0.5) * 0.2; const k = sm(0.66, 0.52, n.y + st); const L = n.x * 0.34 + n.y * 0.4 + n.z * 0.85 + (fbm(x / 26, s / 26, 3) - 0.5) * 0.22; const lit = sm(0.12, 0.72, L);
+    near: grid(lin(-46, 46, PBR.on ? 440 : 300, 2.3), Array.from({length: PBR.on ? 900 : 520}, (_, i, m = PBR.on ? 899 : 519) => -4 + (i / m) ** 1.9 * 130), PBR.on ? (x, s) => ground(x, s) + (Math.abs(x) < 9 && s < 26 ? 0.075 * (fbm(x * 1.7 + 1.5 * vn(x, s), s * 3.6, 3) - 0.5) + 0.006 * (fbm(x * 14, s * 14, 2) - 0.4) : 0) : ground, (n, x, y, s) => { const r = n.y < 0.62 && vn(x * 1.3, s * 1.3) > 0.45 ? 1 : 0; return SNOW.clone().lerp(ROCK, r * 0.8); }, 0.9),
+    far: grid(lin(MX0, MX1, PBR.on ? MW : 600), lin(MS0, MS1, PBR.on ? MH : 520), farH, (n, x, y, s) => { if (PBR.on) return SNOW; const st = (vn(x / 17 + s / 60, s / 17) - 0.5) * 0.26 + (vn(x / 70, s / 70) - 0.5) * 0.2; const k = sm(0.66, 0.52, n.y + st); const L = n.x * 0.34 + n.y * 0.4 + n.z * 0.85 + (fbm(x / 26, s / 26, 3) - 0.5) * 0.22; const lit = sm(0.12, 0.72, L);
       const snow = SHADE.clone().lerp(LIT, lit), rock = RSH.clone().lerp(RLI, lit * (0.6 + 0.6 * vn(x / 40, s / 40))); return snow.lerp(rock, k * 0.92).lerp(SHADE, 0.35 * sm(-150, -480, y)); }, 0.02),
   }), []);
   return <>
-    <mesh geometry={near} receiveShadow castShadow>{PBR.on ? <primitive object={pbrMat('nieve', {scale: 0.95, normal: 0.17, vertex: true, plano: true, double: true})} attach="material" /> : <meshStandardMaterial vertexColors roughness={0.72} bumpMap={snowTex()} bumpScale={1.6} side={THREE.DoubleSide} />}</mesh>
+    <mesh geometry={near} receiveShadow castShadow>{PBR.on ? <primitive object={pbrMat('nieve', {scale: 0.62, normal: 0.34, vertex: true, plano: true, double: true})} attach="material" /> : <meshStandardMaterial vertexColors roughness={0.72} bumpMap={snowTex()} bumpScale={1.6} side={THREE.DoubleSide} />}</mesh>
     {inst ? <mesh geometry={far} material={farMat} /> : <mesh geometry={far}><meshBasicMaterial vertexColors toneMapped={false} side={THREE.DoubleSide} /></mesh>}
   </>;
 };
@@ -82,7 +83,7 @@ const Clouds: React.FC<{t: number; cloudy?: boolean}> = ({t, cloudy}) => <>{Arra
 
 // ---------- cuerpo ----------
 const between = (a: THREE.Vector3, b: THREE.Vector3) => { const d = b.clone().sub(a); return {pos: a.clone().add(b).multiplyScalar(0.5), q: new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.clone().normalize()), len: d.length()}; };
-const Rod: React.FC<{a: THREE.Vector3; b: THREE.Vector3; r: number; r2?: number; c: string; m?: number; ro?: number}> = ({a, b, r, r2 = r, c, m = 0, ro = 0.6}) => { const k = between(a, b); return <mesh position={k.pos} quaternion={k.q} castShadow><cylinderGeometry args={[r2, r, k.len, 20]} />{PBR.on && ro === 0.95 ? <Mat c={c} ro={ro} k="cuero" sc={16} /> : ro >= 0.75 && ro < 0.93 ? <Mat c={c} ro={ro} sc={4} /> : <meshStandardMaterial color={c} metalness={m} roughness={ro} />}</mesh>; };
+const Rod: React.FC<{a: THREE.Vector3; b: THREE.Vector3; r: number; r2?: number; c: string; m?: number; ro?: number}> = ({a, b, r, r2 = r, c, m = 0, ro = 0.6}) => { const k = between(a, b); return <mesh position={k.pos} quaternion={k.q} castShadow><cylinderGeometry args={[r2, r, k.len, 20]} />{PBR.on && ro === 0.95 ? <Mat c={c} ro={ro} k="corcho" sc={9} n={0.9} /> : ro >= 0.75 && ro < 0.93 ? <Mat c={c} ro={ro} sc={4} /> : <meshStandardMaterial color={c} metalness={m} roughness={ro} />}</mesh>; };
 const LEN = 1.2;
 const Pole: React.FC<{tip: THREE.Vector3; hand: THREE.Vector3; elbow: THREE.Vector3; side: number; yaw: number; shoulder?: THREE.Vector3}> = ({tip, hand, elbow, side, yaw, shoulder}) => {
   const dir = hand.clone().sub(tip).normalize(); const P = (d: number) => tip.clone().addScaledVector(dir, d);
@@ -95,7 +96,7 @@ const Pole: React.FC<{tip: THREE.Vector3; hand: THREE.Vector3; elbow: THREE.Vect
     <Rod a={P(0.07)} b={P(0.55)} r={0.0075} c="#c9ced8" m={0.85} ro={0.28} />
     <Rod a={P(0.55)} b={P(0.61)} r={0.013} c="#f97316" /><Rod a={P(0.6)} b={P(LEN - 0.18)} r={0.0095} c="#1b1d22" m={0.4} ro={0.35} />
     <Rod a={P(0.8)} b={P(0.9)} r={0.0098} c="#f97316" /><Rod a={P(LEN - 0.3)} b={P(LEN - 0.015)} r={PBR.on ? 0.0142 : 0.016} r2={PBR.on ? 0.0152 : 0.017} c={PBR.on ? '#a37a50' : '#25272d'} ro={0.95} />
-    <mesh position={P(PBR.on ? LEN - 0.012 : LEN)} quaternion={q} scale={PBR.on ? [0.61, 0.4, 0.61] : [1, 0.7, 1]} castShadow><sphereGeometry args={[0.026, 18, 14]} /><Mat c={PBR.on ? '#a37a50' : '#25272d'} ro={0.8} k="cuero" sc={16} /></mesh>
+    <mesh position={P(PBR.on ? LEN - 0.012 : LEN)} quaternion={q} scale={PBR.on ? [0.61, 0.4, 0.61] : [1, 0.7, 1]} castShadow><sphereGeometry args={[0.026, 18, 14]} /><Mat c={PBR.on ? '#a37a50' : '#25272d'} ro={0.8} k="corcho" sc={9} n={0.9} /></mesh>
     {PBR.on ? <Hand grip={grip} dir={dir} shoulder={shoulder!} side={side} tight={0.96 + 0.04 * sm(0.8, 0.98, dir.y)} /> : <>
     {/* guante */}
     <group position={grip} quaternion={q}>
@@ -159,7 +160,7 @@ const Hand: React.FC<{grip: THREE.Vector3; dir: THREE.Vector3; shoulder: THREE.V
   return <><primitive object={h.root} /><mesh geometry={arm} frustumCulled={false} castShadow receiveShadow><primitive object={pbrMat('tela', {scale: 10, normal: 0.7, vertex: true, double: true, rest: true})} attach="material" /></mesh></>;
 };
 /** monticulo de nieve que levanta la roseta del baston al hundirse */
-const rimGeo = (() => { let g: THREE.BufferGeometry | null = null; return () => { if (g) return g; g = new THREE.PlaneGeometry(0.34, 0.34, 56, 56); g.rotateX(-Math.PI / 2); const p = g.getAttribute('position'); for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i), a = Math.atan2(z, x), d = Math.hypot(x, z), n = 0.6 + 0.8 * vn(Math.cos(a) * 2.2 + 5, Math.sin(a) * 2.2 + 5); p.setY(i, 0.026 * n * Math.exp(-(((d - 0.062) / 0.02) ** 2)) + 0.012 * (fbm(x * 60 + 9, z * 60 + 9, 3) - 0.45) * Math.exp(-((d / 0.09) ** 4)) - 0.035 * sm(0.085, 0.16, d) - 0.02 * Math.exp(-((d / 0.03) ** 2))); } g.computeVertexNormals(); return g; }; })();
+const rimGeo = (() => { let g: THREE.BufferGeometry | null = null; return () => { if (g) return g; g = new THREE.PlaneGeometry(0.34, 0.34, 56, 56); g.rotateX(-Math.PI / 2); const p = g.getAttribute('position'); for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i), a = Math.atan2(z, x), d = Math.hypot(x, z), n = 0.6 + 0.8 * vn(Math.cos(a) * 2.2 + 5, Math.sin(a) * 2.2 + 5); p.setY(i, 0.013 * n * n * Math.exp(-(((d - 0.05 - 0.016 * n) / 0.026) ** 2)) + 0.02 * (fbm(x * 60 + 9, z * 60 + 9, 3) - 0.45) * Math.exp(-((d / 0.09) ** 4)) - 0.035 * sm(0.085, 0.16, d) - 0.02 * Math.exp(-((d / 0.03) ** 2))); } g.computeVertexNormals(); return g; }; })();
 const Boot: React.FC<{p: V3; pitch: number}> = ({p, pitch}) => <group position={p} rotation={[pitch, 0, 0]}>
   <mesh position={[0, 0.055, -0.06]} castShadow scale={[0.055, 0.05, 0.15]}><sphereGeometry args={[1, 24, 18]} /><meshStandardMaterial color="#f59e0b" roughness={0.6} /></mesh><mesh position={[0, 0.02, -0.03]} castShadow><boxGeometry args={[0.1, 0.035, 0.29]} /><meshStandardMaterial color="#17181c" /></mesh>
   <mesh position={[0, 0.16, 0.05]} castShadow><cylinderGeometry args={[0.062, 0.06, 0.24, 20]} /><meshStandardMaterial color="#26282e" roughness={0.85} /></mesh><mesh position={[0, 0.42, 0.07]} castShadow><cylinderGeometry args={[0.085, 0.066, 0.4, 20]} /><meshStandardMaterial color="#1e2a44" roughness={0.9} /></mesh></group>;

@@ -2,7 +2,7 @@ import React, {useMemo} from 'react';
 import {useThree} from '@react-three/fiber';
 import * as THREE from 'three';
 import {mergeVertices} from 'three/examples/jsm/utils/BufferGeometryUtils.js';
-import {PBR, pbrMat, sets, SUN, VOL, VOLGLSL} from './pbr';
+import {mont, PBR, pbrMat, sets, SUN, VOL, VOLGLSL} from './pbr';
 import {fbm, farH, fr, ground, h2, sm} from './Main';
 
 /** Instanciado procedural: miles de copias (rocas, pinos, crestas, grumos y copos) colocadas por reglas de ruido, altura y pendiente */
@@ -23,7 +23,7 @@ const rockGeo = (i: number, det: number) => {
 /** conifera realista: tronco + verticilos de ramas caidas, verde oscuro debajo y nieve posada encima */
 const conifer = (seed: number, whorls: number, per: number) => {
   const pos: number[] = [], nor: number[] = [], col: number[] = []; let q = seed * 97; const rnd = () => h2(q++, seed + 0.5);
-  const G1 = new THREE.Color('#0f2a20'), G2 = new THREE.Color('#2c5240'), SN = new THREE.Color('#f3f7ff'), BR = new THREE.Color('#3a2a20');
+  const G1 = new THREE.Color(PBR.on ? '#10201a' : '#0f2a20'), G2 = new THREE.Color(PBR.on ? '#283c30' : '#2c5240'), SN = new THREE.Color('#f3f7ff'), BR = new THREE.Color('#3a2a20');
   const tri = (v: THREE.Vector3[], n: THREE.Vector3, c: THREE.Color[]) => v.forEach((x, i) => { pos.push(x.x, x.y, x.z); nor.push(n.x, n.y, n.z); col.push(c[i].r, c[i].g, c[i].b); });
   const V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
   for (let i = 0; i < 6; i++) { const a = (i / 6) * 6.283, b = ((i + 1) / 6) * 6.283, R = 0.018; tri([V(Math.cos(a) * R, -0.03, Math.sin(a) * R), V(Math.cos(b) * R, -0.03, Math.sin(b) * R), V(0, 0.97, 0)], V(Math.cos(a), 0.2, Math.sin(a)).normalize(), [BR, BR, G1]); }
@@ -66,7 +66,7 @@ export const Scatter: React.FC = () => {
     // bosque: detalle medio en la loma cercana y simple a lo lejos
     const mid: It[][] = [[], [], []];
     const tr: It[] = [];
-    for (let i = 0; i < 60000 && tr.length < 9000; i++) { const d = 230 + h2(i, 31) ** 1.7 * 1500, a = Math.PI * (0.12 + h2(i, 32) * 0.95), x = -Math.sin(a) * d, s = Math.cos(a) * d; if (fbm(x / 170 + 3, s / 170, 3) < (d < 760 ? 0.4 : 0.45) + 0.12 * h2(i, 38)) continue; const y = farH(x, s); if (y > (d < 760 ? 40 : -190) - h2(i, 33) * 70) continue; const sl = Math.hypot(farH(x + 9, s) - y, farH(x, s + 9) - y) / 9; if (sl > (d < 760 ? 1.5 : 0.95)) continue; const hh = 12 + h2(i, 34) * 16; (d < 560 ? mid[i % 3] : tr).push({p: [x, y - 0.8, -s], r: [0, h2(i, 35) * 6, (h2(i, 36) - 0.5) * 0.08], s: [hh * 1.05, hh, hh * 1.05], c: new THREE.Color().setScalar(0.75 + h2(i, 37) * 0.5)}); }
+    for (let i = 0; i < 60000 && tr.length < 9000; i++) { const d = 230 + h2(i, 31) ** 1.7 * 1500, a = Math.PI * (0.12 + h2(i, 32) * 0.95), x = -Math.sin(a) * d, s = Math.cos(a) * d; if (fbm(x / 170 + 3, s / 170, 3) < (d < 760 ? 0.4 : 0.45) + 0.12 * h2(i, 38)) continue; const y = farH(x, s); if (y > (d < 760 ? 40 : -190) - h2(i, 33) * 70) continue; const sl = Math.hypot(farH(x + 9, s) - y, farH(x, s + 9) - y) / 9; if (sl > (d < 760 ? (PBR.on ? 1.15 : 1.5) : 0.95)) continue; const hh = 12 + h2(i, 34) * 16; (d < 560 ? mid[i % 3] : tr).push({p: [x, y - 0.8, -s], r: [0, h2(i, 35) * 6, (h2(i, 36) - 0.5) * 0.08], s: [hh * 1.05, hh, hh * 1.05], c: new THREE.Color().setScalar(0.75 + h2(i, 37) * 0.5)}); }
 mid.forEach((l, i) => out.push(build(conifer(i + 5, 15, 8), treeMat(0.22), l))); out.push(build(conifer(9, 8, 6), treeMat(0.22), tr));
     return out;
   }, []);
@@ -90,7 +90,7 @@ export const Blizzard: React.FC<{t: number; e: THREE.Vector3; power: number}> = 
 };
 
 /** montañas del fondo con detalle procedural por pixel (roca, vetas y nieve) */
-export const farMat = new THREE.ShaderMaterial({uniforms: {...VOL, uC: {value: 0}, uP: {value: 0}, tA: {value: null as THREE.Texture | null}, tO: {value: null as THREE.Texture | null}}, side: THREE.DoubleSide, vertexShader: `#include <common>
+export const farMat = new THREE.ShaderMaterial({uniforms: {...VOL, uC: {value: 0}, uP: {value: 0}, tA: {value: null as THREE.Texture | null}, tO: {value: null as THREE.Texture | null}, tN: {value: null as THREE.Texture | null}, sA: {value: null as THREE.Texture | null}, sN: {value: null as THREE.Texture | null}, mN: {value: null as THREE.Texture | null}, mM: {value: null as THREE.Texture | null}}, side: THREE.DoubleSide, vertexShader: `#include <common>
 #include <logdepthbuf_pars_vertex>
 varying vec3 vN; varying vec3 vP; varying float vD;
 void main(){ vN=normal; vP=position; vec4 mv=modelViewMatrix*vec4(position,1.0); vD=length(mv.xyz); gl_Position=projectionMatrix*mv;
@@ -98,13 +98,27 @@ void main(){ vN=normal; vP=position; vec4 mv=modelViewMatrix*vec4(position,1.0);
 }`, fragmentShader: `#include <common>
 #include <logdepthbuf_pars_fragment>
 varying vec3 vN; varying vec3 vP; varying float vD; ${VOLGLSL}
-uniform float uC, uP; uniform sampler2D tA, tO;
+uniform float uC, uP; uniform sampler2D tA, tO, tN, sA, sN, mN, mM;
+vec3 trn(sampler2D t, vec3 p, vec3 w){ vec2 a=texture2D(t,p.zy).xy*2.-1., b=texture2D(t,p.xz).xy*2.-1., c=texture2D(t,p.xy).xy*2.-1.; return vec3(0.,a.y,a.x)*w.x+vec3(b.x,0.,-b.y)*w.y+vec3(c.x,c.y,0.)*w.z; }
 vec3 tri(sampler2D t, vec3 p, vec3 w){ return texture2D(t,p.zy).rgb*w.x+texture2D(t,p.xz).rgb*w.y+texture2D(t,p.xy).rgb*w.z; }
 float hh(vec3 p){ p=fract(p*.3183099+.1); p*=17.; return fract(p.x*p.y*p.z*(p.x+p.y+p.z)); }
 float ns(vec3 x){ vec3 i=floor(x),f=fract(x); f=f*f*(3.-2.*f); return mix(mix(mix(hh(i),hh(i+vec3(1,0,0)),f.x),mix(hh(i+vec3(0,1,0)),hh(i+vec3(1,1,0)),f.x),f.y),mix(mix(hh(i+vec3(0,0,1)),hh(i+vec3(1,0,1)),f.x),mix(hh(i+vec3(0,1,1)),hh(i+vec3(1,1,1)),f.x),f.y),f.z); }
 float H(vec3 p){ float fa=smoothstep(3200.,300.,vD); float r1=1.-abs(ns(p/62.)*2.-1.), r2=1.-abs(ns(p/25.+7.)*2.-1.); float nr=mix(1.,smoothstep(500.,1500.,vD),vPow); return r1*15.*mix(.55,1.,nr)+r2*7.*mix(.3,1.,nr)+ns(p/10.)*3.2*(.35+.65*fa)*nr+ns(p/3.6)*1.3*fa*nr; }
 void main(){
 #include <logdepthbuf_fragment>
+ if(uP>.5){ // terreno erosionado: relieve horneado + textura PBR de cerca y de lejos + sombra proyectada
+  vec2 uv=vec2((vP.x+4200.)/5700.,(-vP.z+2000.)/4800.); vec3 a=texture2D(mN,uv).rgb, m=texture2D(mM,uv).rgb; vec3 n=vec3(a.x*2.-1.,0.,a.y*2.-1.); n.y=sqrt(max(.02,1.-n.x*n.x-n.z*n.z));
+  vec3 w=pow(abs(n),vec3(5.)); w/=w.x+w.y+w.z; float k1=smoothstep(2600.,500.,vD), k2=smoothstep(1100.,250.,vD); vec3 pr=vec3(vP.x,vP.y*.8,vP.z);
+  vec3 o1=tri(tO,pr/130.,w), o2=tri(tO,pr/34.+.4,w); float rk=smoothstep(.30,.62,m.g+(o1.z-.5)*.42*(.4+.6*k1)+(o2.z-.5)*.34*k1);
+  vec3 dr=trn(tN,pr/130.,w)*1.25+trn(tN,pr/34.+.4,w)*1.1*k1+trn(tN,pr/9.,w)*.8*k2, ds=trn(sN,vP/70.,w)*.55*k1+trn(sN,vP/19.+.3,w)*.45*k2; float dust=smoothstep(.36,.82,normalize(n+dr*1.0).y+(ns(vP/21.)-.5)*.30+(ns(vP/70.)-.5)*.22); rk*=1.-.92*dust; vec3 nn=normalize(n+mix(ds,dr,rk));
+  vec3 LB=normalize(vec3(-.05,.50,.86)*vec3(1.,1.,-1.)); float bm=vbeam(vP); float dif=max(dot(nn,LB),0.)*a.z; float ao=m.r*mix(1.,mix(o1.x*o2.x,1.,.25),rk*.8);
+  vec3 alR=mix(tri(tA,pr/130.,w)*2.,vec3(1.),.15)*mix(vec3(1.),tri(tA,pr/34.+.4,w)*2.,.75*k1)*vec3(.185,.176,.170), alS=vec3(.86,.89,.93)*mix(vec3(1.),tri(sA,vP/19.,w)*2.,.7);
+  float wet=smoothstep(.45,1.,m.b); alR*=mix(1.,.6,wet); vec3 al=mix(alS,alR,rk);
+  vec3 sun=vec3(1.22,1.12,.98)*dif*mix(.42,1.25,bm), sky=vec3(.335,.385,.465)*(.55+.45*nn.y)*ao*1.05, reb=vec3(.10,.105,.115)*max(0.,.6-nn.y)*ao; vec3 c=al*(sun+sky+reb);
+  float f=1.-exp(-pow(vD*.00024,1.7)); f=max(f,smoothstep(-330.,-520.,vP.y)*.25*smoothstep(500.,1200.,vD)); c=mix(c,vec3(.30,.345,.41),f*.9); float cl=smoothstep(260.,560.,vP.y+(ns(vP/170.)-.5)*260.); c=mix(c,vec3(.31,.35,.41),cl*.55*smoothstep(700.,1500.,vD));
+  c+=volu(cameraPosition,vP,ign(gl_FragCoord.xy))*.8; gl_FragColor=vec4(shoul(c),1.);
+#include <colorspace_fragment>
+  return; }
  float e=2.2+vD*.0016; float h0=H(vP); vec3 g=vec3(H(vP+vec3(e,0,0))-h0,H(vP+vec3(0,e,0))-h0,H(vP+vec3(0,0,e))-h0)/e; vec3 n0=normalize(vN); if(n0.y<0.) n0=-n0;
  vec3 n=normalize(n0-.85*(g-dot(g,n0)*n0)); float st=ns(vec3(vP.x/90.,vP.y/7.,vP.z/90.)+ns(vP/40.)*2.);
  float rock=smoothstep(.64,.52,n.y+(ns(vP/30.)-.5)*.22+(ns(vP/7.)-.5)*.12-.05*st); rock*=smoothstep(650.,1150.,vD)*.9+.1; float L=dot(n,normalize(vec3(.42,.46,.78))); float lit=smoothstep(.12,.78,L);
@@ -135,7 +149,7 @@ export const CloudySky: React.FC<{t: number; e: THREE.Vector3}> = ({t, e}) => { 
 export const SoftSun: React.FC<{e: THREE.Vector3}> = ({e}) => { const L = useMemo(() => { const l = new THREE.DirectionalLight('#f7f4ee', PBR.on ? 2.3 : 1.75); l.castShadow = true; l.shadow.mapSize.set(1024, 1024); const c = l.shadow.camera; c.left = c.bottom = -9; c.right = c.top = 9; c.near = 0.5; c.far = 60; l.shadow.bias = -0.0008; l.shadow.normalBias = 0.04; l.shadow.intensity = 0.62; l.shadow.radius = 5; return l; }, []);
   L.target.position.set(e.x, e.y - 1.5, e.z - 3); L.position.copy(L.target.position).addScaledVector(SUN, 20); return <><primitive object={L} /><primitive object={L.target} /></>; };
 
-export const farPbr = (t = 0) => { VOL.vT.value = t; VOL.vPow.value = PBR.on ? 1 : 0; farMat.uniforms.uP.value = PBR.on ? 1 : 0; if (PBR.on) { farMat.uniforms.tA.value = sets.roca!.a; farMat.uniforms.tO.value = sets.roca!.o; } };
+export const farPbr = (t = 0) => { VOL.vT.value = t; VOL.vPow.value = PBR.on ? 1 : 0; farMat.uniforms.uP.value = PBR.on ? 1 : 0; if (PBR.on) { farMat.uniforms.tA.value = sets.roca!.a; const f = farMat.uniforms; f.tO.value = sets.roca!.o; f.tN.value = sets.roca!.n; f.sA.value = sets.nieve!.a; f.sN.value = sets.nieve!.n; f.mN.value = mont.n; f.mM.value = mont.m; } };
 
 /** reflejos del cielo nublado y rebote de la nieve en todos los materiales PBR (IBL) */
 export const EnvLight: React.FC = () => {

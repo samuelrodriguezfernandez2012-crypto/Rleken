@@ -28,18 +28,35 @@ def save(name, alb, h, rough, st, ao_s=0.5):
     f = lambda a: Image.fromarray((np.clip(a, 0, 1) * 255).astype(np.uint8))
     f(alb).save(f'{OUT}/{name}_albedo.png'); f(n * 0.5 + 0.5).save(f'{OUT}/{name}_normal.png'); f(np.stack([np.clip(ao, 0.15, 1), np.clip(rough, 0.04, 1), u(h)], -1)).save(f'{OUT}/{name}_orm.png')
     return alb, n, ao
-# NIEVE: ondas del viento, costra y grano de cristales
-soft = u(fbm(2.4, 1, 60)); rip = u(warp(fbm(2.2, 6, 60, 1, 3.2), (fbm(3, 1, 8), fbm(3, 1, 8)), 22)); grain = fbm(0.2, 60, 380); crust = u(fbm(1.4, 5, 200))
-h = soft * 0.45 + rip ** 1.5 * 0.3 + crust * 0.16 + grain * 0.022
+# NIEVE: costra partida por el viento, grumos sueltos, hoyuelos y grano de cristales (isotropa: nada de 'moqueta')
+def grumos(n, r0, r1):
+    o = np.zeros((N, N)); P = R.random((n, 2)) * N; rr = r0 + (r1 - r0) * R.random(n) ** 3
+    for (cx, cy), r in zip(P, rr):
+        k = int(r * 1.6) + 2; j = np.arange(int(cy) - k, int(cy) + k + 1); i = np.arange(int(cx) - k, int(cx) + k + 1); a, b, t = R.random() * .8 + .7, R.random() * .8 + .7, R.random() * 3.14
+        dx, dy = i[None] - cx, j[:, None] - cy; q = np.hypot((dx * np.cos(t) + dy * np.sin(t)) * a, (dy * np.cos(t) - dx * np.sin(t)) * b) / r; v = np.sqrt(np.clip(1 - q * q, 0, 1)) * r / r1
+        o[np.ix_(j % N, i % N)] = np.maximum(o[np.ix_(j % N, i % N)], v)
+    return o
+soft = u(fbm(2.6, 1, 60)); lump = u(fbm(1.7, 9, 120)); grain = fbm(0.1, 110, 500); d = (fbm(2.4, 2, 50), fbm(2.4, 2, 50)); f1, f2, c = worley(60); pl = warp(c, d, 26); ed = warp(f2 - f1, d, 26)
+crust = np.clip((soft - .52) * 5, 0, 1) * (0.55 + 0.45 * pl) * np.clip(ed / .012, .35, 1); cr = grumos(2600, 2, 15) * np.clip(1.5 - crust * 1.6, .15, 1); pit = np.clip(-fbm(1.6, 14, 90) - 1.1, 0, 1)
+h = soft * .42 + blur(crust, 1.2) * .16 + lump * .13 + blur(cr, .7) * .13 - pit * .05 + grain * .009
 spark = R.random((N, N)) > 0.9965
-a = save('nieve', np.stack([0.93 + 0.05 * u(h) + grain * 0.012, 0.95 + 0.04 * u(h) + grain * 0.012, 0.985 + 0.015 * u(h) + grain * 0.01], -1), h, np.where(spark, 0.12, 0.62 + 0.16 * crust + 0.03 * grain), 14, 0.9)
-# ROCA: placas, grietas, estratos, liquen y polvo de nieve en huecos
-d = (fbm(2.6, 2, 60), fbm(2.6, 2, 60)); f1, f2, c = worley(26); e1 = warp(f2 - f1, d, 16); c1 = warp(c, d, 16); g1, g2, cc = worley(170); e2 = warp(g2 - g1, d, 9); c2 = warp(cc, d, 9)
-st = u(warp(fbm(2, 4, 90, 0.35, 3), d, 10)); fine = fbm(1.5, 8, 420)
-h = c1 * 0.34 + c2 * 0.13 + st * 0.26 + fine * 0.035 + 0.3 * np.clip(e1 / 0.03, 0, 1) + 0.1 * np.clip(e2 / 0.012, 0, 1)
-lich = np.clip((fbm(1.9, 3, 200) - 1.0) * 2, 0, 1)[..., None]; tone = (0.33 + 0.16 * st + 0.10 * c2 + 0.035 * fine + 0.12 * (u(h) - 0.5))[..., None] * np.array([1.04, 1.0, 0.95])
-tone = tone * (1 - 0.55 * np.exp(-e1 / 0.008))[..., None]; tone = tone * (1 - lich * 0.55) + lich * 0.55 * np.array([0.50, 0.52, 0.40])
-b = save('roca', tone, h, 0.78 + 0.1 * st - 0.12 * c2 + 0.03 * fine, 22, 0.9)
+a = save('nieve', np.stack([0.90 + 0.07 * u(h) + grain * 0.014, 0.93 + 0.05 * u(h) + grain * 0.013, 0.975 + 0.02 * u(h) + grain * 0.01], -1), h, np.where(spark, 0.12, 0.58 + 0.2 * (1 - crust) + 0.04 * grain), 17, 1.0)
+# ROCA: granito fracturado en facetas inclinadas, diaclasas en dos direcciones, grano de cristales y chorreones
+def facetas(n, tilt, sx=1., sy=1.):
+    p = R.random((n, 2)); g = R.standard_normal((n, 2)) * tilt; o0 = R.random(n); best = np.full((N, N), 9.); sec = best.copy(); h = np.zeros((N, N))
+    for (a, b), t, o in zip(p, g, o0):
+        dx = (X - a + .5) % 1 - .5; dy = (Y - b + .5) % 1 - .5; q = np.hypot(dx * sx, dy * sy); m = q < best; sec = np.where(m, best, np.minimum(sec, q)); best = np.where(m, q, best); h = np.where(m, o + dx * t[0] + dy * t[1], h)
+    return h, sec - best
+d = (fbm(2.2, 2, 120), fbm(2.2, 2, 120)); F1, E1 = facetas(34, 3.2, 1, 2.1); F2, E2 = facetas(210, 7, 1.8, 1); F3, E3 = facetas(700, 12); F1, E1 = warp(F1, d, 20), warp(E1, d, 20); F2, E2 = warp(F2, d, 11), warp(E2, d, 11); F3 = warp(F3, d, 6)
+rug = fbm(1.9, 4, 420); fine = fbm(.7, 60, 480); grano = warp(worley(3500)[2], (fine, np.roll(fine, 9, 1)), 1.5); veta = np.exp(-(np.abs(warp(fbm(2.8, 1, 24), d, 14)) / .035) ** 2)
+h = F1 * .34 + F2 * .15 + F3 * .055 + rug * .05 + fine * .010 - .05 * np.exp(-E1 / .004) - .02 * np.exp(-E2 / .003); h = blur(h, .8)
+lich = np.clip((fbm(1.6, 5, 300) - 1.35) * 2.2, 0, 1)[..., None]; cho = u(warp(fbm(2., 2, 200, 1, .14), d, 6))
+tone = .30 + .085 * F2 + .06 * F1 + .045 * rug + .10 * (u(h) - .5) + .12 * (grano > .80) - .15 * (grano < .14) + .02 * fine - .10 * np.clip(cho - .55, 0, 1) * 2; tone = np.clip(tone + .13 * veta * (E1 > .01), .06, 1)
+tone = tone[..., None] * (np.array([1.03, 1.0, .965]) + (u(fbm(2.4, 1, 30)) - .5)[..., None] * np.array([.16, .02, -.14])); tone = tone * (1 - .5 * np.exp(-E1 / .003))[..., None]; tone = tone * (1 - lich * .5) + lich * .5 * np.array([.42, .41, .34])
+b = save('roca', tone, h, .80 + .05 * rug - .30 * (grano > .93) - .10 * np.clip(cho - .6, 0, 1), 26, .9)
+# CORCHO: granulos prensados con poros oscuros
+g1, g2, c = worley(900); w = (fbm(1.5, 10, 200), fbm(1.5, 10, 200)); e = warp(g2 - g1, w, 5); c = warp(c, w, 5); po = np.clip(fbm(1.2, 25, 160) - 1.5, 0, 1); h = c * .16 + np.clip(e / .010, 0, 1) * .22 + .03 * fbm(1, 30, 400) - po * .5
+save('corcho', (.40 + .20 * c + .10 * np.clip(e / .010, 0, 1) + .02 * fbm(1, 40, 400) - .32 * po)[..., None] * np.array([1.05, 1., .93]), h, .82 + .1 * (1 - c), 12, 1.)
 # AGUJAS: manojos finos alargados
 s1 = u(warp(fbm(0.7, 20, 330, 5, 0.6), (fbm(2.4, 2, 30), fbm(2.4, 2, 30)), 14)); s2 = u(fbm(0.7, 16, 300, 0.7, 4)); m = u(fbm(2, 3, 30)); h = np.maximum(s1 * (0.5 + m * 0.5), s2 * (1 - m * 0.5))
 save('agujas', np.stack([0.18 + 0.55 * h ** 2, 0.22 + 0.62 * h ** 2, 0.2 + 0.5 * h ** 2], -1), h, 0.62 + 0.25 * (1 - h), 7, 1.0)
@@ -51,4 +68,4 @@ c = save('tela', 0.45 + 0.12 * np.where(ch > 0, wa, wb) + 0.06 * u(fbm(2, 2, 60)
 q = fbm(0.6, 40, 170); cr = np.abs(warp(fbm(1.8, 5, 60), (fbm(2.4, 2, 30), fbm(2.4, 2, 30)), 10)); po = np.clip(1 - np.abs(q) * 2.2, 0, 1); lin = np.clip(1 - cr / 0.07, 0, 1); us = u(fbm(2.2, 1, 40))
 h = 0.5 - po * 0.10 - lin * 0.22 + us * 0.5; save('cuero', (0.5 + 0.16 * us - 0.10 * po - 0.16 * lin + 0.02 * fine), h, 0.5 + 0.16 * us + 0.18 * po + 0.1 * lin, 13, 1.0)
 row = lambda n: np.concatenate([np.array(Image.open(f'{OUT}/{n}_{k}.png').resize((300, 300))) for k in ('albedo', 'normal', 'orm')], 1)
-Image.fromarray(np.concatenate([np.concatenate([row('nieve'), row('roca')], 1), np.concatenate([row('agujas'), row('tela')], 1)], 0)).save('/tmp/claude-0/s/681642888876/scratchpad/pbr.png')
+Image.fromarray(np.concatenate([np.concatenate([row('nieve'), row('roca')], 1), np.concatenate([row('corcho'), row('tela')], 1)], 0)).save('/tmp/claude-0/s/681642888876/scratchpad/pbr.png')

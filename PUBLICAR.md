@@ -592,3 +592,4 @@ Part 2 of "In This Town, Nobody Climbs The Wall".
 **Descripción:** Hachi iba cada tarde a la estación de Shibuya a recoger a su dueño. Un día no volvió. Y él lo siguió esperando casi 10 años. 🐕🚂 ¿Quién te esperaría a ti?
 **Comentario para fijar:** ¿Quién te esperaría a TI 10 años? 🐕❤️ ¿Qué historia real hago en 3D la próxima?
 **Fuentes:** Universidad de Tokio (estatua de 2015), Asahi Shimbun 4-10-1932, Wikipedia (Itoh 2017).
+**Programado:** 29 dic 2026, 20:00 (Madrid) → https://www.youtube.com/watch?v=wt5C-TsU0PY

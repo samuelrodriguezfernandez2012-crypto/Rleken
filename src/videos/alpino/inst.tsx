@@ -1,6 +1,7 @@
 import React, {useMemo} from 'react';
 import * as THREE from 'three';
 import {mergeVertices} from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import {PBR, pbrMat, sets} from './pbr';
 import {fbm, farH, fr, ground, h2, sm} from './Main';
 
 /** Instanciado procedural: miles de copias (rocas, pinos, crestas, grumos y copos) colocadas por reglas de ruido, altura y pendiente */
@@ -39,11 +40,11 @@ const conifer = (seed: number, whorls: number, per: number) => {
   }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); return g;
 };
-const treeMat = () => new THREE.MeshStandardMaterial({vertexColors: true, roughness: 1, side: THREE.DoubleSide});
+const treeMat = (sc = 1.6) => PBR.on ? pbrMat('agujas', {scale: sc, normal: 0.7, vertex: true, double: true}) : new THREE.MeshStandardMaterial({vertexColors: true, roughness: 1, side: THREE.DoubleSide});
 
 export const Scatter: React.FC = () => {
   const meshes = useMemo(() => {
-    const out: THREE.InstancedMesh[] = []; const std = () => new THREE.MeshStandardMaterial({vertexColors: true, roughness: 0.95});
+    const out: THREE.InstancedMesh[] = []; const std = () => PBR.on ? pbrMat('roca', {scale: 0.85, normal: 1.1, vertex: true}) : new THREE.MeshStandardMaterial({vertexColors: true, roughness: 0.95});
     // 1) rocas y piedras de la ladera: se agrupan donde el ruido manda y dejan libre el camino
     const big: It[][] = [[], [], [], [], []], small: It[][] = [[], [], []];
     for (let i = 0; i < 26000; i++) {
@@ -65,7 +66,7 @@ export const Scatter: React.FC = () => {
     const mid: It[][] = [[], [], []];
     const tr: It[] = [];
     for (let i = 0; i < 60000 && tr.length < 9000; i++) { const d = 230 + h2(i, 31) ** 1.7 * 1500, a = Math.PI * (0.12 + h2(i, 32) * 0.95), x = -Math.sin(a) * d, s = Math.cos(a) * d; if (fbm(x / 170 + 3, s / 170, 3) < (d < 760 ? 0.4 : 0.45) + 0.12 * h2(i, 38)) continue; const y = farH(x, s); if (y > (d < 760 ? 40 : -190) - h2(i, 33) * 70) continue; const sl = Math.hypot(farH(x + 9, s) - y, farH(x, s + 9) - y) / 9; if (sl > (d < 760 ? 1.5 : 0.95)) continue; const hh = 12 + h2(i, 34) * 16; (d < 560 ? mid[i % 3] : tr).push({p: [x, y - 0.8, -s], r: [0, h2(i, 35) * 6, (h2(i, 36) - 0.5) * 0.08], s: [hh * 1.05, hh, hh * 1.05], c: new THREE.Color().setScalar(0.75 + h2(i, 37) * 0.5)}); }
-mid.forEach((l, i) => out.push(build(conifer(i + 5, 15, 8), treeMat(), l))); out.push(build(conifer(9, 8, 6), treeMat(), tr));
+mid.forEach((l, i) => out.push(build(conifer(i + 5, 15, 8), treeMat(0.22), l))); out.push(build(conifer(9, 8, 6), treeMat(0.22), tr));
     return out;
   }, []);
   return <>{meshes.map((m, i) => <primitive key={i} object={m} />)}</>;
@@ -86,14 +87,15 @@ export const Blizzard: React.FC<{t: number; e: THREE.Vector3; power: number}> = 
 };
 
 /** montañas del fondo con detalle procedural por pixel (roca, vetas y nieve) */
-export const farMat = new THREE.ShaderMaterial({uniforms: {uC: {value: 0}}, side: THREE.DoubleSide, vertexShader: `#include <common>
+export const farMat = new THREE.ShaderMaterial({uniforms: {uC: {value: 0}, uP: {value: 0}, tA: {value: null as THREE.Texture | null}, tO: {value: null as THREE.Texture | null}}, side: THREE.DoubleSide, vertexShader: `#include <common>
 #include <logdepthbuf_pars_vertex>
 varying vec3 vN; varying vec3 vP; varying float vD;
 void main(){ vN=normal; vP=position; vec4 mv=modelViewMatrix*vec4(position,1.0); vD=length(mv.xyz); gl_Position=projectionMatrix*mv;
 #include <logdepthbuf_vertex>
 }`, fragmentShader: `#include <common>
 #include <logdepthbuf_pars_fragment>
-varying vec3 vN; varying vec3 vP; varying float vD; uniform float uC;
+varying vec3 vN; varying vec3 vP; varying float vD; uniform float uC, uP; uniform sampler2D tA, tO;
+vec3 tri(sampler2D t, vec3 p, vec3 w){ return texture2D(t,p.zy).rgb*w.x+texture2D(t,p.xz).rgb*w.y+texture2D(t,p.xy).rgb*w.z; }
 float hh(vec3 p){ p=fract(p*.3183099+.1); p*=17.; return fract(p.x*p.y*p.z*(p.x+p.y+p.z)); }
 float ns(vec3 x){ vec3 i=floor(x),f=fract(x); f=f*f*(3.-2.*f); return mix(mix(mix(hh(i),hh(i+vec3(1,0,0)),f.x),mix(hh(i+vec3(0,1,0)),hh(i+vec3(1,1,0)),f.x),f.y),mix(mix(hh(i+vec3(0,0,1)),hh(i+vec3(1,0,1)),f.x),mix(hh(i+vec3(0,1,1)),hh(i+vec3(1,1,1)),f.x),f.y),f.z); }
 float H(vec3 p){ float fa=smoothstep(3200.,300.,vD); float r1=1.-abs(ns(p/62.)*2.-1.), r2=1.-abs(ns(p/25.+7.)*2.-1.); return r1*15.+r2*7.+ns(p/10.)*3.2*(.35+.65*fa)+ns(p/3.6)*1.3*fa; }
@@ -104,6 +106,7 @@ void main(){
  float rock=smoothstep(.64,.52,n.y+(ns(vP/30.)-.5)*.22+(ns(vP/7.)-.5)*.12-.05*st); rock*=smoothstep(650.,1150.,vD)*.9+.1; float L=dot(n,normalize(vec3(.42,.46,.78))); float lit=smoothstep(.12,.78,L);
  vec3 snow=mix(vec3(.30,.43,.68),vec3(1.,.93,.83),lit); vec3 rc=mix(vec3(.035,.048,.09),mix(vec3(.20,.165,.135),vec3(.36,.30,.25),st),lit);
  vec3 snow2=mix(vec3(.27,.32,.40),vec3(.74,.77,.80),lit), rc2=mix(vec3(.045,.05,.062),mix(vec3(.12,.115,.115),vec3(.20,.19,.185),st),lit); snow=mix(snow,snow2,uC); rc=mix(rc,rc2,uC);
+ if(uP>.5){ vec3 w=pow(abs(n0),vec3(4.)); w/=w.x+w.y+w.z; vec3 a1=tri(tA,vP/95.,w)*tri(tA,vP/31.+.4,w)*4., o1=tri(tO,vP/95.,w); rc*=mix(vec3(1.),a1,.85)*mix(.65,1.15,o1.x); rock=clamp(rock+(o1.z-.55)*.8*rock*(1.-rock)*4.,0.,1.); }
  vec3 c=mix(snow,rc,rock*.95); c*=mix(.80,1.,smoothstep(-450.,-150.,vP.y)); float f=1.-exp(-pow(vD*.00031,1.6)); c=mix(c,mix(vec3(.47,.66,.90),vec3(.50,.555,.62),uC),f*mix(.88,.93,uC));
  float cl=smoothstep(170.,430.,vP.y+(ns(vP/170.)-.5)*260.)*uC; c=mix(c,vec3(.56,.61,.67),cl*.9*smoothstep(700.,1500.,vD)); gl_FragColor=vec4(c,1.);
 #include <colorspace_fragment>
@@ -126,3 +129,5 @@ export const CloudySky: React.FC<{t: number; e: THREE.Vector3}> = ({t, e}) => { 
 /** luz direccional suave (sol detras de las nubes) */
 export const SoftSun: React.FC<{e: THREE.Vector3}> = ({e}) => { const L = useMemo(() => { const l = new THREE.DirectionalLight('#f7f4ee', 1.75); l.castShadow = true; l.shadow.mapSize.set(1024, 1024); const c = l.shadow.camera; c.left = c.bottom = -9; c.right = c.top = 9; c.near = 0.5; c.far = 60; l.shadow.bias = -0.0008; l.shadow.normalBias = 0.04; l.shadow.intensity = 0.62; l.shadow.radius = 5; return l; }, []);
   L.target.position.set(e.x, e.y - 1.5, e.z - 3); L.position.copy(L.target.position).addScaledVector(SUN, 20); return <><primitive object={L} /><primitive object={L.target} /></>; };
+
+export const farPbr = () => { farMat.uniforms.uP.value = PBR.on ? 1 : 0; if (PBR.on) { farMat.uniforms.tA.value = sets.roca!.a; farMat.uniforms.tO.value = sets.roca!.o; } };

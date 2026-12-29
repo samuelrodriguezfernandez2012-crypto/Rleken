@@ -139,3 +139,4 @@ El espectador tiene que quedar enganchado desde el primer fotograma:
   miles de rocas, pinos, crestas, grumos y copos con `THREE.InstancedMesh` colocados por ruido/altura/pendiente, y montañas con detalle por píxel (`farMat`). Sonido: `scripts/audio_alpino.py`.
 - Feedback (29 dic 2026): quiere REALISMO: pocas piedras, coníferas nevadas (`conifer()` en `inst.tsx`) y bosque al fondo; nada de llenar la escena de rocas.
 - Versión 3 (`Alpino3Short`): NUBLADO con luz direccional suave (`CloudySky`, `SoftSun`, `farMat.uniforms.uC`). Es la más realista; usarla de base para lo siguiente.
+- Versión 4 (`Alpino4Short`): + texturas PBR propias (`scripts/pbr_alpino.py` hornea albedo/normal/ORM de nieve, roca, agujas y tela; `src/videos/alpino/pbr.tsx` las aplica en triplanar con `pbrMat`). Base para lo siguiente.

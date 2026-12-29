@@ -1,9 +1,12 @@
-import React, {useMemo} from 'react';
-import {AbsoluteFill, Audio, staticFile, useCurrentFrame} from 'remotion';
+import React, {useEffect, useMemo, useState} from 'react';
+import {AbsoluteFill, Audio, continueRender, delayRender, staticFile, useCurrentFrame} from 'remotion';
 import {ThreeCanvas} from '@remotion/three';
 import {useThree} from '@react-three/fiber';
 import * as THREE from 'three';
-import {Blizzard, CloudySky, farMat, Scatter, SoftSun} from './inst';
+import {Blizzard, CloudySky, farMat, farPbr, Scatter, SoftSun} from './inst';
+import {Kind, loadPbr, PBR, pbrMat} from './pbr';
+/** material: PBR si esta activado; si no, el de siempre */
+const Mat: React.FC<{c: string; ro: number; k?: Kind; sc?: number; n?: number; bump?: boolean}> = ({c, ro, k = 'tela', sc = 7, n = 0.9, bump}) => PBR.on ? <primitive object={pbrMat(k, {color: c, scale: sc, normal: n})} attach="material" /> : <meshStandardMaterial color={c} roughness={ro} {...(bump ? {bumpMap: snowTex(), bumpScale: 0.5} : {})} />;
 
 /** Prueba: alpinismo en primera persona. Sube clavando los bastones, se para y mira a la izquierda. */
 export const ALPINO_DUR = 11;
@@ -59,7 +62,7 @@ const Terrain: React.FC<{inst: boolean}> = ({inst}) => {
       const snow = SHADE.clone().lerp(LIT, lit), rock = RSH.clone().lerp(RLI, lit * (0.6 + 0.6 * vn(x / 40, s / 40))); return snow.lerp(rock, k * 0.92).lerp(SHADE, 0.35 * sm(-150, -480, y)); }, 0.02),
   }), []);
   return <>
-    <mesh geometry={near} receiveShadow castShadow><meshStandardMaterial vertexColors roughness={0.72} bumpMap={snowTex()} bumpScale={1.6} side={THREE.DoubleSide} /></mesh>
+    <mesh geometry={near} receiveShadow castShadow>{PBR.on ? <primitive object={pbrMat('nieve', {scale: 0.62, normal: 0.36, vertex: true, plano: true, double: true})} attach="material" /> : <meshStandardMaterial vertexColors roughness={0.72} bumpMap={snowTex()} bumpScale={1.6} side={THREE.DoubleSide} />}</mesh>
     {inst ? <mesh geometry={far} material={farMat} /> : <mesh geometry={far}><meshBasicMaterial vertexColors toneMapped={false} side={THREE.DoubleSide} /></mesh>}
   </>;
 };
@@ -78,12 +81,12 @@ const Clouds: React.FC<{t: number; cloudy?: boolean}> = ({t, cloudy}) => <>{Arra
 
 // ---------- cuerpo ----------
 const between = (a: THREE.Vector3, b: THREE.Vector3) => { const d = b.clone().sub(a); return {pos: a.clone().add(b).multiplyScalar(0.5), q: new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.clone().normalize()), len: d.length()}; };
-const Rod: React.FC<{a: THREE.Vector3; b: THREE.Vector3; r: number; r2?: number; c: string; m?: number; ro?: number}> = ({a, b, r, r2 = r, c, m = 0, ro = 0.6}) => { const k = between(a, b); return <mesh position={k.pos} quaternion={k.q} castShadow><cylinderGeometry args={[r2, r, k.len, 20]} /><meshStandardMaterial color={c} metalness={m} roughness={ro} /></mesh>; };
+const Rod: React.FC<{a: THREE.Vector3; b: THREE.Vector3; r: number; r2?: number; c: string; m?: number; ro?: number}> = ({a, b, r, r2 = r, c, m = 0, ro = 0.6}) => { const k = between(a, b); return <mesh position={k.pos} quaternion={k.q} castShadow><cylinderGeometry args={[r2, r, k.len, 20]} />{ro >= 0.75 && ro < 0.93 ? <Mat c={c} ro={ro} sc={4} /> : <meshStandardMaterial color={c} metalness={m} roughness={ro} />}</mesh>; };
 const LEN = 1.2;
 const Pole: React.FC<{tip: THREE.Vector3; hand: THREE.Vector3; elbow: THREE.Vector3; side: number; yaw: number}> = ({tip, hand, elbow, side, yaw}) => {
   const dir = hand.clone().sub(tip).normalize(); const P = (d: number) => tip.clone().addScaledVector(dir, d);
   const grip = P(LEN - 0.08); const q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir).multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), yaw));
-  const cap = (at: V3, r: number, l: number, c: string, rot: V3 = [0, 0, 0]) => <mesh position={at} rotation={rot} castShadow receiveShadow><capsuleGeometry args={[r, l, 8, 18]} /><meshStandardMaterial color={c} roughness={0.82} bumpMap={snowTex()} bumpScale={0.5} /></mesh>;
+  const cap = (at: V3, r: number, l: number, c: string, rot: V3 = [0, 0, 0]) => <mesh position={at} rotation={rot} castShadow receiveShadow><capsuleGeometry args={[r, l, 8, 18]} /><Mat c={c} ro={0.82} bump /></mesh>;
   const wrist = grip.clone().add(new THREE.Vector3(side * 0.035, -0.02, 0.075).applyQuaternion(q));
   return <group>
     <Rod a={P(0)} b={P(0.07)} r={0.003} r2={0.007} c="#d7dce4" m={0.9} ro={0.25} />
@@ -94,8 +97,8 @@ const Pole: React.FC<{tip: THREE.Vector3; hand: THREE.Vector3; elbow: THREE.Vect
     <mesh position={P(LEN)} quaternion={q} scale={[1, 0.7, 1]} castShadow><sphereGeometry args={[0.026, 18, 14]} /><meshStandardMaterial color="#25272d" roughness={0.8} /></mesh>
     {/* guante */}
     <group position={grip} quaternion={q}>
-      <mesh position={[side * 0.03, 0, 0.04]} castShadow receiveShadow scale={[0.72, 1, 0.95]}><sphereGeometry args={[0.062, 24, 18]} /><meshStandardMaterial color="#3b3f48" roughness={0.85} bumpMap={snowTex()} bumpScale={0.5} /></mesh>
-      <mesh position={[side * 0.05, 0.004, 0.034]} rotation={[0, side * 0.5, 0]} scale={[0.45, 0.85, 0.85]} castShadow><sphereGeometry args={[0.058, 24, 18]} /><meshStandardMaterial color="#f97316" roughness={0.7} /></mesh>
+      <mesh position={[side * 0.03, 0, 0.04]} castShadow receiveShadow scale={[0.72, 1, 0.95]}><sphereGeometry args={[0.062, 24, 18]} /><Mat c="#3b3f48" ro={0.85} bump /></mesh>
+      <mesh position={[side * 0.05, 0.004, 0.034]} rotation={[0, side * 0.5, 0]} scale={[0.45, 0.85, 0.85]} castShadow><sphereGeometry args={[0.058, 24, 18]} /><Mat c="#f97316" ro={0.7} /></mesh>
       {[0.036, 0.012, -0.012, -0.035].map((y, i) => <React.Fragment key={i}>{cap([side * 0.034, y, -0.014], 0.0145, 0.03, i % 2 ? '#3b3f48' : '#464b56', [Math.PI / 2, 0, side * -0.15])}{cap([side * 0.006, y, -0.034], 0.014, 0.03, '#3b3f48', [0, 0, Math.PI / 2])}{cap([side * 0.041, y, -0.012], 0.0075, 0.016, '#f97316', [Math.PI / 2, 0, 0])}</React.Fragment>)}
       {cap([side * -0.012, 0.042, 0.024], 0.0155, 0.04, '#3b3f48', [1.2, side * 0.6, 0])}
       <mesh position={[side * 0.02, -0.062, 0.02]} rotation={[0.35, 0, side * 0.2]}><torusGeometry args={[0.03, 0.004, 8, 24]} /><meshStandardMaterial color="#3f434c" /></mesh>
@@ -125,7 +128,7 @@ const tipAt = (t: number, side: number) => {
   const k = (t - st) / (next - st), b = spot(i + 1); const m = Math.min(1, k * 1.25); const p = a.clone().lerp(b, sm(0, 1, m)); p.y += Math.sin(Math.min(1, k) ** 0.75 * Math.PI) * 0.12 * (k > 0.8 ? 1 - ((k - 0.8) / 0.2) ** 2 * 0.3 : 1); return p;
 };
 const Scene: React.FC<{t: number; inst: boolean; cloudy: boolean}> = ({t, inst, cloudy}) => {
-  farMat.uniforms.uC.value = cloudy ? 1 : 0; const e = new THREE.Vector3(...eye(t)); const s = prog(t);
+  farMat.uniforms.uC.value = cloudy ? 1 : 0; farPbr(); const e = new THREE.Vector3(...eye(t)); const s = prog(t);
   const arm = (side: number) => { const tip = tipAt(t, side); const want = new THREE.Vector3(e.x + side * 0.185, e.y - 0.5, e.z - 0.52); const d = want.clone().sub(tip).normalize(); const hand = tip.clone().addScaledVector(d, LEN); const elbow = new THREE.Vector3(e.x + side * 0.4, e.y - 0.72, e.z - 0.08); return <Pole key={side} tip={tip} hand={hand} elbow={elbow} side={side} yaw={side * 0.25} />; };
   const boot = (side: number) => { const n = (t / PER + (side > 0 ? 0 : 1)) / 2, i = Math.floor(n), k = n - i; const at = (q: number) => prog(Math.max(0, Math.min(STOP + 0.3, (q * 2 - (side > 0 ? 0 : 1) + 1) * PER))) + 0.12; const f = sm(0.5, 1, k); const z = at(i - 0.5) * (1 - f) + at(i + 0.5) * f, x = side * 0.12; return <Boot key={side} p={[x, ground(x, z) - 0.03 + Math.sin(f * Math.PI) * 0.14, -z]} pitch={0.33 - Math.sin(f * Math.PI) * 0.2} />; };
   return <>
@@ -160,3 +163,11 @@ export const Alpino2Short: React.FC = () => <AlpinoShort inst />;
 
 /** version 3: nublado con luz direccional suave */
 export const Alpino3Short: React.FC = () => <AlpinoShort inst cloudy />;
+
+/** version 4: nublado + texturas PBR en nieve, roca, abetos y ropa */
+export const Alpino4Short: React.FC = () => {
+  const [ok, setOk] = useState(false); const [h] = useState(() => delayRender('texturas PBR', {timeoutInMilliseconds: 90000}));
+  useEffect(() => { loadPbr().then(() => { PBR.on = true; setOk(true); }); }, []);
+  useEffect(() => { if (ok) continueRender(h); }, [ok, h]);
+  return ok ? <AlpinoShort inst cloudy /> : null;
+};

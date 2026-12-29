@@ -133,3 +133,7 @@ El espectador tiene que quedar enganchado desde el primer fotograma:
 - SIEMPRE hechos comprobados (dos fuentes) antes de grabar. Corazón emocional + coletilla sonora repetida («¡chu, chu!») + última escena que cierra la primera.
 - Voz: trozos en `assets/<n>/capNN.wav` → `python3 scripts/voz_3d.py <n> 1.4 "<inicio 0>" "<inicio 1>"` (comprime pausas, +6 semitonos, crea `words.json`). Música propia (sin Numbers), así que se puede publicar por vidIQ.
 - Reutilizable en `src/videos/hachiko/set.tsx`: perro `Hachi` (sit/stand/lie, cachorro, viejo, bronce), estación con tren de vapor y 4 estaciones del año, casas japonesas, despacho, periódico, tumbas, universidad.
+
+## Pruebas en primera persona 3D (29 dic 2026)
+- Prueba de alpinismo: `src/videos/alpino/Main.tsx` (bastones, guantes, huellas, giro de cabeza) + `inst.tsx` con «procedural instancing» (el usuario lo pidió así):
+  miles de rocas, pinos, crestas, grumos y copos con `THREE.InstancedMesh` colocados por ruido/altura/pendiente, y montañas con detalle por píxel (`farMat`). Sonido: `scripts/audio_alpino.py`.

@@ -3,21 +3,22 @@ import {AbsoluteFill, Audio, staticFile, useCurrentFrame} from 'remotion';
 import {ThreeCanvas} from '@remotion/three';
 import {useThree} from '@react-three/fiber';
 import * as THREE from 'three';
+import {Blizzard, farMat, Scatter} from './inst';
 
 /** Prueba: alpinismo en primera persona. Sube clavando los bastones, se para y mira a la izquierda. */
 export const ALPINO_DUR = 11;
 type V3 = [number, number, number];
-const fr = (x: number) => x - Math.floor(x);
-const h2 = (x: number, y: number) => fr(Math.sin(x * 127.1 + y * 311.7) * 43758.5453);
-const sm = (a: number, b: number, x: number) => { const k = Math.max(0, Math.min(1, (x - a) / (b - a))); return k * k * (3 - 2 * k); };
-const vn = (x: number, y: number) => { const i = Math.floor(x), j = Math.floor(y), u = sm(0, 1, x - i), v = sm(0, 1, y - j); return (h2(i, j) * (1 - u) + h2(i + 1, j) * u) * (1 - v) + (h2(i, j + 1) * (1 - u) + h2(i + 1, j + 1) * u) * v; };
-const fbm = (x: number, y: number, o = 4) => { let s = 0, a = 0.5; for (let i = 0; i < o; i++) { s += a * vn(x, y); const nx = x * 1.6 - y * 1.2 + 17; y = x * 1.2 + y * 1.6 + 9; x = nx; a *= 0.5; } return s; };
+export const fr = (x: number) => x - Math.floor(x);
+export const h2 = (x: number, y: number) => fr(Math.sin(x * 127.1 + y * 311.7) * 43758.5453);
+export const sm = (a: number, b: number, x: number) => { const k = Math.max(0, Math.min(1, (x - a) / (b - a))); return k * k * (3 - 2 * k); };
+export const vn = (x: number, y: number) => { const i = Math.floor(x), j = Math.floor(y), u = sm(0, 1, x - i), v = sm(0, 1, y - j); return (h2(i, j) * (1 - u) + h2(i + 1, j) * u) * (1 - v) + (h2(i, j + 1) * (1 - u) + h2(i + 1, j + 1) * u) * v; };
+export const fbm = (x: number, y: number, o = 4) => { let s = 0, a = 0.5; for (let i = 0; i < o; i++) { s += a * vn(x, y); const nx = x * 1.6 - y * 1.2 + 17; y = x * 1.2 + y * 1.6 + 9; x = nx; a *= 0.5; } return s; };
 const ridged = (x: number, y: number, o = 7) => { let s = 0, a = 0.55, p = 1; for (let i = 0; i < o; i++) { let n = 1 - Math.abs(vn(x, y) * 2 - 1); n *= n; s += a * n * p; p = Math.min(1, n * 1.3); const nx = x * 1.6 - y * 1.2 + 31; y = x * 1.2 + y * 1.6 + 5; x = nx; a *= 0.5; } return s; };
 
 // ---------- movimiento ----------
 const STRIDE = 0.44, PER = 0.78, STOP = 5.4;
 const prog = (t: number) => { const v = STRIDE / PER; const e = 0.9; return t < STOP - e ? v * t : v * (STOP - e) + v * e * 0.5 * (1 - (1 - Math.min(1, (t - STOP + e) / e)) ** 2); };
-const ground = (x: number, s: number) => {
+export const ground = (x: number, s: number) => {
   let y = 0.36 * s + (fbm(x * 0.45 + 3, s * 0.45, 4) - 0.47) * 0.75 * (0.35 + Math.min(1, Math.abs(x) * 0.5)) + (fbm(x * 3.1, s * 3.1 + 40, 3) - 0.45) * 0.07;
   if (x < -1.5) y -= Math.pow(-x - 1.5, 1.45) * 0.62;
   if (x > 1.7) y += Math.pow(x - 1.7, 1.2) * 0.42 * (0.6 + 0.8 * vn(x * 0.3, s * 0.2));
@@ -25,7 +26,7 @@ const ground = (x: number, s: number) => {
   for (let i = 0; i < 16; i++) { const d = i % 2 ? 0.26 : -0.02, fs = 2.0 + i * 0.66; const dx = (x - d - 0.32) / 0.1, ds = (s - fs) / 0.19; const q = dx * dx + ds * ds; if (q < 4) y -= 0.09 * Math.exp(-q * q * 0.6) - 0.02 * Math.exp(-((q - 2) ** 2) * 3); }
   return y;
 };
-const farH = (x: number, s: number) => {
+export const farH = (x: number, s: number) => {
   const d = Math.hypot(x, s);
   const wx = x + (fbm(x / 260, s / 260, 3) - 0.5) * 150, ws = s + (fbm(x / 260 + 9, s / 260 + 4, 3) - 0.5) * 150;
   const n = ridged(wx / 1250 + 4.3, ws / 1250 + 1.7, 8), b = fbm(x / 1700 + 8, s / 1700 + 2, 3);
@@ -50,7 +51,7 @@ const lin = (a: number, b: number, n: number, pw = 1) => Array.from({length: n},
 const SNOW = new THREE.Color('#f7faff'), ROCK = new THREE.Color('#4b4a50'), ROCK2 = new THREE.Color('#6d6660');
 
 const SHADE = new THREE.Color('#7fa0d6'), LIT = new THREE.Color('#fff8ee'), RSH = new THREE.Color('#39425c'), RLI = new THREE.Color('#8f8379');
-const Terrain: React.FC = () => {
+const Terrain: React.FC<{inst: boolean}> = ({inst}) => {
   const {near, far} = useMemo(() => ({
     near: grid(lin(-46, 46, 300, 2.3), Array.from({length: 520}, (_, i) => -4 + (i / 519) ** 1.7 * 130), ground, (n, x, y, s) => { const r = n.y < 0.62 && vn(x * 1.3, s * 1.3) > 0.45 ? 1 : 0; return SNOW.clone().lerp(ROCK, r * 0.8); }, 0.9),
     far: grid(lin(-4200, 1500, 600), lin(-2000, 2800, 520), farH, (n, x, y, s) => { const st = (vn(x / 17 + s / 60, s / 17) - 0.5) * 0.26 + (vn(x / 70, s / 70) - 0.5) * 0.2; const k = sm(0.66, 0.52, n.y + st); const L = n.x * 0.34 + n.y * 0.4 + n.z * 0.85 + (fbm(x / 26, s / 26, 3) - 0.5) * 0.22; const lit = sm(0.12, 0.72, L);
@@ -58,7 +59,7 @@ const Terrain: React.FC = () => {
   }), []);
   return <>
     <mesh geometry={near} receiveShadow castShadow><meshStandardMaterial vertexColors roughness={0.72} bumpMap={snowTex()} bumpScale={1.6} side={THREE.DoubleSide} /></mesh>
-    <mesh geometry={far}><meshBasicMaterial vertexColors toneMapped={false} side={THREE.DoubleSide} /></mesh>
+    {inst ? <mesh geometry={far} material={farMat} /> : <mesh geometry={far}><meshBasicMaterial vertexColors toneMapped={false} side={THREE.DoubleSide} /></mesh>}
   </>;
 };
 const Rocks: React.FC = () => {
@@ -122,33 +123,36 @@ const tipAt = (t: number, side: number) => {
   const next = pl[i + 1], st = next - PER * 0.95; if (t < st) return a;
   const k = (t - st) / (next - st), b = spot(i + 1); const m = Math.min(1, k * 1.25); const p = a.clone().lerp(b, sm(0, 1, m)); p.y += Math.sin(Math.min(1, k) ** 0.75 * Math.PI) * 0.12 * (k > 0.8 ? 1 - ((k - 0.8) / 0.2) ** 2 * 0.3 : 1); return p;
 };
-const Scene: React.FC<{t: number}> = ({t}) => {
+const Scene: React.FC<{t: number; inst: boolean}> = ({t, inst}) => {
   const e = new THREE.Vector3(...eye(t)); const s = prog(t);
   const arm = (side: number) => { const tip = tipAt(t, side); const want = new THREE.Vector3(e.x + side * 0.185, e.y - 0.5, e.z - 0.52); const d = want.clone().sub(tip).normalize(); const hand = tip.clone().addScaledVector(d, LEN); const elbow = new THREE.Vector3(e.x + side * 0.4, e.y - 0.72, e.z - 0.08); return <Pole key={side} tip={tip} hand={hand} elbow={elbow} side={side} yaw={side * 0.25} />; };
   const boot = (side: number) => { const n = (t / PER + (side > 0 ? 0 : 1)) / 2, i = Math.floor(n), k = n - i; const at = (q: number) => prog(Math.max(0, Math.min(STOP + 0.3, (q * 2 - (side > 0 ? 0 : 1) + 1) * PER))) + 0.12; const f = sm(0.5, 1, k); const z = at(i - 0.5) * (1 - f) + at(i + 0.5) * f, x = side * 0.12; return <Boot key={side} p={[x, ground(x, z) - 0.03 + Math.sin(f * Math.PI) * 0.14, -z]} pitch={0.33 - Math.sin(f * Math.PI) * 0.2} />; };
   return <>
     <hemisphereLight args={['#a9ccff', '#dfe9fb', 1.25]} />
     <directionalLight position={[e.x + 14, e.y + 9.5, e.z + 5]} target-position={[e.x, e.y - 1.5, e.z - 3]} intensity={3.4} color="#ffedd2" castShadow shadow-mapSize-width={4096} shadow-mapSize-height={4096} shadow-camera-left={-9} shadow-camera-right={9} shadow-camera-top={9} shadow-camera-bottom={-9} shadow-camera-near={0.5} shadow-camera-far={60} shadow-bias={-0.0006} shadow-normalBias={0.02} />
-    <Terrain /><Rocks /><Clouds t={t} />
+    <Terrain inst={inst} />{inst ? <><Scatter /><Blizzard t={t} e={e} power={0.35 + 0.65 * sm(1.5, 5, t) - 0.6 * sm(6.2, 8, t)} /></> : <Rocks />}<Clouds t={t} />
     {arm(-1)}{arm(1)}{boot(-1)}{boot(1)}
     {/* nieve que salta al clavar */}
     {[-1, 1].map((sd) => plants(sd).map((p0, j) => { const k = (t - p0) / 0.75; if (k <= 0 || k >= 1) return null; const x = sd * 0.27, z = prog(Math.max(0, p0)) + 1.08 + (p0 < 0 ? p0 * 0.8 : 0), y = ground(x, z); return <React.Fragment key={sd + '-' + j}>
       {Array.from({length: 16}, (_, i) => { const a = i * 2.4, v = 0.25 + h2(i, j) * 0.5; return <mesh key={i} position={[x + Math.cos(a) * v * k * 0.4, y + v * k * 1.0 - 1.5 * k * k * 0.75 * 0.75, -z + Math.sin(a) * v * k * 0.4]} scale={0.006 + h2(i, 9) * 0.011}><icosahedronGeometry args={[1, 0]} /><meshStandardMaterial color="#fff" /></mesh>; })}
       <Puff at={[x - k * 0.12, y + 0.06 + k * 0.12, -z]} s={0.16 + k * 0.45} op={0.6 * (1 - k)} /></React.Fragment>; }))}
     {/* ventisca */}
-    {Array.from({length: 90}, (_, i) => { const u = fr(h2(i, 1) - t * (0.35 + h2(i, 2) * 0.3)); return <Puff key={i} at={[e.x - 5 + u * 10, e.y - 1.3 + h2(i, 3) * 3 + Math.sin(t * 2 + i) * 0.12, e.z - 5 + h2(i, 4) * 7]} s={0.018 + h2(i, 5) * 0.022} op={0.85} />; })}
+    {!inst && Array.from({length: 90}, (_, i) => { const u = fr(h2(i, 1) - t * (0.35 + h2(i, 2) * 0.3)); return <Puff key={i} at={[e.x - 5 + u * 10, e.y - 1.3 + h2(i, 3) * 3 + Math.sin(t * 2 + i) * 0.12, e.z - 5 + h2(i, 4) * 7]} s={0.018 + h2(i, 5) * 0.022} op={0.85} />; })}
     {Array.from({length: 9}, (_, i) => { const u = fr(h2(i, 11) - t * 0.22); return <Puff key={'v' + i} at={[e.x - 6 + u * 11, ground(-1, s + 2) + 0.15, e.z - 1.5 - i * 0.8]} s={2.2} sy={0.18} op={0.2 * Math.sin(u * Math.PI)} />; })}
   </>;
 };
 
-export const AlpinoShort: React.FC = () => {
+export const AlpinoShort: React.FC<{inst?: boolean}> = ({inst = false}) => {
   const t = useCurrentFrame() / 30; const l = look(t);
   const sunA = Math.max(0, 1 - Math.abs(l.yaw + 0.9) / 2.2) * 0.3; const br = (t % 2.6) / 2.6;
   return <AbsoluteFill style={{background: 'linear-gradient(#1d56ab 0%, #4d8fdc 38%, #a9cdf3 62%, #dcebfb 80%)'}}>
     <Audio src={staticFile('alpino/sonido.wav')} />
-    <ThreeCanvas width={1080} height={1920} shadows gl={{antialias: true, alpha: true, logarithmicDepthBuffer: true}} style={{background: 'transparent'}}><Cam t={t} /><Scene t={t} /></ThreeCanvas>
+    <ThreeCanvas width={1080} height={1920} shadows gl={{antialias: true, alpha: true, logarithmicDepthBuffer: true}} style={{background: 'transparent'}}><Cam t={t} /><Scene t={t} inst={inst} /></ThreeCanvas>
     <AbsoluteFill style={{background: `radial-gradient(circle at 105% 0%, rgba(255,240,205,${sunA}) 0%, rgba(255,240,205,0) 55%)`}} />
     <div style={{position: 'absolute', left: 240 - br * 160, bottom: -260 + br * 200, width: 700 + br * 400, height: 420, background: 'radial-gradient(closest-side, rgba(255,255,255,0.32), rgba(255,255,255,0))', opacity: Math.sin(Math.min(1, br * 1.6) * Math.PI)}} />
     <AbsoluteFill style={{background: 'radial-gradient(circle at 50% 48%, rgba(0,0,0,0) 58%, rgba(8,18,40,0.42) 100%)'}} />
   </AbsoluteFill>;
 };
+
+/** version 2: misma base con instanciado procedural */
+export const Alpino2Short: React.FC = () => <AlpinoShort inst />;

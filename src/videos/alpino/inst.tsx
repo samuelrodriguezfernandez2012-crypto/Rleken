@@ -18,6 +18,29 @@ const rockGeo = (i: number, det: number) => {
   g.computeVertexNormals(); return paint(g, (n, k) => cRock.clone().lerp(cRock2, h2(k, i) * 0.5).lerp(cSnow, sm(0.5, 0.78, n.y + (h2(k, i + 3) - 0.5) * 0.2)));
 };
 
+/** conifera realista: tronco + verticilos de ramas caidas, verde oscuro debajo y nieve posada encima */
+const conifer = (seed: number, whorls: number, per: number) => {
+  const pos: number[] = [], nor: number[] = [], col: number[] = []; let q = seed * 97; const rnd = () => h2(q++, seed + 0.5);
+  const G1 = new THREE.Color('#0f2a20'), G2 = new THREE.Color('#2c5240'), SN = new THREE.Color('#f3f7ff'), BR = new THREE.Color('#3a2a20');
+  const tri = (v: THREE.Vector3[], n: THREE.Vector3, c: THREE.Color[]) => v.forEach((x, i) => { pos.push(x.x, x.y, x.z); nor.push(n.x, n.y, n.z); col.push(c[i].r, c[i].g, c[i].b); });
+  const V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
+  for (let i = 0; i < 6; i++) { const a = (i / 6) * 6.283, b = ((i + 1) / 6) * 6.283, R = 0.018; tri([V(Math.cos(a) * R, -0.03, Math.sin(a) * R), V(Math.cos(b) * R, -0.03, Math.sin(b) * R), V(0, 0.97, 0)], V(Math.cos(a), 0.2, Math.sin(a)).normalize(), [BR, BR, G1]); }
+  for (let k = 0; k < whorls; k++) {
+    const h = k / whorls, y = 0.09 + h ** 0.92 * 0.9, R = (0.235 * (1 - h) ** 0.82 + 0.012) * (0.86 + rnd() * 0.28), n = Math.max(4, Math.round(per * (1 - h * 0.55)));
+    for (let i = 0; i < n; i++) {
+      const a = (i / n) * 6.283 + k * 1.7 + (rnd() - 0.5) * 0.5, L = R * (0.72 + rnd() * 0.45), w = L * (0.2 + rnd() * 0.1) + 0.006, dr = L * (0.34 + rnd() * 0.22) * (1 - h * 0.7), yy = y + (rnd() - 0.5) * 0.02;
+      const cx = Math.cos(a), sz = Math.sin(a), px = -sz, pz = cx; const at = (d: number, side: number, up: number) => V(cx * d + px * side, yy + up, sz * d + pz * side);
+      const base = at(0, 0, 0.012), mid = at(L * 0.55, 0, -dr * 0.35 + 0.012), tip = at(L, 0, -dr), ml = at(L * 0.5, w, -dr * 0.62), mr = at(L * 0.5, -w, -dr * 0.62), tl = at(L * 0.86, w * 0.55, -dr * 1.05), tr = at(L * 0.86, -w * 0.55, -dr * 1.05);
+      const up = V(cx * 0.45, 0.85, sz * 0.45).normalize(), out = V(cx * 0.95, 0.15, sz * 0.95).normalize(); const load = rnd() < 0.72 ? 0.55 + rnd() * 0.45 : 0.08; const g = G1.clone().lerp(G2, rnd()), s1 = g.clone().lerp(SN, load), s2 = g.clone().lerp(SN, load * 0.35);
+      tri([base, ml, mid], up, [g, s2, s1]); tri([base, mid, mr], up, [g, s1, s2]); tri([mid, ml, tl], up, [s1, s2, g]); tri([mid, tl, tip], up, [s1, g, s2]); tri([mid, tip, tr], up, [s1, s2, g]); tri([mid, tr, mr], up, [s1, g, s2]);
+      // agujas que cuelgan por debajo
+      const lo = 0.02 + L * 0.13; tri([at(L * 0.12, 0, 0), at(L * 0.5, w * 1.15, -dr * 0.62 - lo), at(L * 0.95, 0, -dr - lo * 0.7)], out, [G1, g, g]); tri([at(L * 0.12, 0, 0), at(L * 0.95, 0, -dr - lo * 0.7), at(L * 0.5, -w * 1.15, -dr * 0.62 - lo)], out, [G1, g, g]);
+    }
+  }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); return g;
+};
+const treeMat = () => new THREE.MeshStandardMaterial({vertexColors: true, roughness: 1, side: THREE.DoubleSide});
+
 export const Scatter: React.FC = () => {
   const meshes = useMemo(() => {
     const out: THREE.InstancedMesh[] = []; const std = () => new THREE.MeshStandardMaterial({vertexColors: true, roughness: 0.95});
@@ -25,24 +48,24 @@ export const Scatter: React.FC = () => {
     const big: It[][] = [[], [], [], [], []], small: It[][] = [[], [], []];
     for (let i = 0; i < 26000; i++) {
       const s = 1.2 + h2(i, 1) ** 1.6 * 95, x = -7 + h2(i, 2) * 26; if (x > -1.35 && x < 1.55) continue;
-      const cl = fbm(x * 0.33 + 11, s * 0.33, 3), edge = x < 0 ? 0.03 : 0; if (cl < 0.56 - edge || (x < 0 && s < 10 && h2(i, 10) < 0.93)) continue;
-      const sz = 0.03 + h2(i, 3) ** 5 * (x > 0 ? 0.8 : s < 11 ? 0.1 : 0.4) * (1 + s / 60); const it: It = {p: [x, ground(x, s) + sz * 0.08, -s], r: [(h2(i, 4) - 0.5) * 0.5, h2(i, 5) * 6.3, (h2(i, 6) - 0.5) * 0.5], s: [sz * (0.8 + h2(i, 7) * 0.7), sz * (0.7 + h2(i, 8) * 0.7), sz], c: new THREE.Color().setScalar(0.8 + h2(i, 9) * 0.35)};
+      const cl = fbm(x * 0.33 + 11, s * 0.33, 3), edge = x < 0 ? 0.03 : 0; if (cl < 0.63 - edge || h2(i, 12) < 0.72 || (x < 0 && s < 10 && h2(i, 10) < 0.93)) continue;
+      const sz = 0.03 + h2(i, 3) ** 5 * (x > 0 ? 0.55 : s < 11 ? 0.1 : 0.4) * (1 + s / 60); const it: It = {p: [x, ground(x, s) + sz * 0.08, -s], r: [(h2(i, 4) - 0.5) * 0.5, h2(i, 5) * 6.3, (h2(i, 6) - 0.5) * 0.5], s: [sz * (0.8 + h2(i, 7) * 0.7), sz * (0.7 + h2(i, 8) * 0.7), sz], c: new THREE.Color().setScalar(0.8 + h2(i, 9) * 0.35)};
       if (sz > 0.13 && s < 40) big[i % 5].push(it); else small[i % 3].push(it);
     }
     big.forEach((l, i) => out.push(build(rockGeo(i, 11), std(), l, true))); small.forEach((l, i) => out.push(build(rockGeo(i + 9, 3), std(), l, true)));
     // 2) grumos de nieve y costra rota por el camino
     const cl: It[] = [];
-    for (let i = 0; i < 9000; i++) { const s = 0.4 + h2(i, 21) ** 1.5 * 26, x = -2.4 + h2(i, 22) * 6; const sz = 0.005 + h2(i, 23) ** 6 * 0.026; if (fbm(x * 1.1, s * 1.1 + 50, 3) < 0.45) continue; cl.push({p: [x, ground(x, s) + sz * 0.3, -s], r: [h2(i, 24) * 6, h2(i, 25) * 6, 0], s: [sz * 1.3, sz * 0.8, sz], c: cSnow.clone().lerp(cIce, h2(i, 26))}); }
+    for (let i = 0; i < 2600; i++) { const s = 0.4 + h2(i, 21) ** 1.5 * 26, x = -2.4 + h2(i, 22) * 6; const sz = 0.005 + h2(i, 23) ** 6 * 0.013; if (fbm(x * 1.1, s * 1.1 + 50, 3) < 0.45) continue; cl.push({p: [x, ground(x, s) + sz * 0.3, -s], r: [h2(i, 24) * 6, h2(i, 25) * 6, 0], s: [sz * 1.3, sz * 0.8, sz], c: cSnow.clone().lerp(cIce, h2(i, 26))}); }
     out.push(build(new THREE.IcosahedronGeometry(1, 1), new THREE.MeshStandardMaterial({roughness: 0.7}), cl, true));
     // 3) bosque: pinos nevados solo por debajo del limite del arbolado, sin pendiente fuerte
-    const trunkless = (() => { const parts = [[0.42, 0.62, 0.26], [0.32, 0.5, 0.52], [0.2, 0.42, 0.8]].map(([r, hh, y]) => { const g = new THREE.ConeGeometry(r, hh, 6, 1).toNonIndexed(); g.translate(0, y, 0); return g; }); const tot = parts.reduce((a, g) => a + g.getAttribute('position').count, 0), p = new Float32Array(tot * 3); let o = 0; parts.forEach((g) => { p.set(g.getAttribute('position').array as Float32Array, o); o += g.getAttribute('position').count * 3; }); const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(p, 3)); g.computeVertexNormals(); const dk = new THREE.Color('#1c3a35'), sn = new THREE.Color('#e9f1ff'); return paint(g, (n, k, y) => dk.clone().lerp(sn, 0.04 + 0.5 * sm(0.25, 1, h2(Math.floor(k / 3), 4)) * (0.6 + 0.4 * n.y) + (n.x > 0.3 ? 0.12 : 0) + 0 * y)); })();
+    // coniferas sueltas en la cresta (cerca, con mucho detalle)
+    const nearT: It[][] = [[], [], []]; ([[-3.4, 15, 3.6], [-4.6, 17.5, 5.2], [-3.9, 21, 4.4], [-5.6, 23.5, 6.2], [-4.3, 28, 5.0], [6.8, 24, 5.4], [8.6, 27, 6.8], [7.4, 32, 6.0], [-5.2, 34, 6.4], [9.8, 36, 7.4], [-6.4, 11.5, 4.8]] as [number, number, number][]).forEach(([x, s, hh], i) => nearT[i % 3].push({p: [x, ground(x, s) - 0.15, -s], r: [(h2(i, 60) - 0.5) * 0.06, h2(i, 61) * 6, (h2(i, 62) - 0.5) * 0.06], s: [hh, hh, hh], c: new THREE.Color('#ffffff')}));
+    nearT.forEach((l, i) => out.push(build(conifer(i + 1, 30, 13), treeMat(), l, true)));
+    // bosque: detalle medio en la loma cercana y simple a lo lejos
+    const mid: It[][] = [[], [], []];
     const tr: It[] = [];
-    for (let i = 0; i < 90000 && tr.length < 26000; i++) { const d = 230 + h2(i, 31) ** 1.3 * 1750, a = Math.PI * (0.12 + h2(i, 32) * 0.95), x = -Math.sin(a) * d, s = Math.cos(a) * d; if (fbm(x / 170 + 3, s / 170, 3) < 0.47) continue; const y = farH(x, s); if (y > -215 - h2(i, 33) * 70) continue; const sl = Math.hypot(farH(x + 9, s) - y, farH(x, s + 9) - y) / 9; if (sl > 0.95) continue; const hh = 13 + h2(i, 34) * 15; tr.push({p: [x, y - 0.8, -s], r: [0, h2(i, 35) * 6, (h2(i, 36) - 0.5) * 0.08], s: [hh * 0.62, hh, hh * 0.62], c: new THREE.Color().setScalar(0.75 + h2(i, 37) * 0.5)}); }
-    out.push(build(trunkless, new THREE.MeshStandardMaterial({vertexColors: true, roughness: 1, flatShading: true}), tr));
-    // 4) crestas y agujas de piedra solo donde la montaña es muy empinada
-    const cr: It[][] = [[], [], []];
-    for (let i = 0; i < 42000; i++) { const d = 420 + h2(i, 41) * 2900, a = Math.PI * (0.1 + h2(i, 42) * 0.98), x = -Math.sin(a) * d, s = Math.cos(a) * d, y = farH(x, s); if (y < -260) continue; const gx = (farH(x + 8, s) - y) / 8, gs = (farH(x, s + 8) - y) / 8, sl = Math.hypot(gx, gs); if (sl < 1.25 + h2(i, 43) * 1.1 || h2(i, 51) < 0.6) continue; const sz = (3 + h2(i, 44) ** 3 * 9) * (0.7 + d / 2600); cr[i % 3].push({p: [x, y - sz * 0.45, -s], r: [(h2(i, 45) - 0.5) * 0.5, h2(i, 46) * 6, (h2(i, 47) - 0.5) * 0.5], s: [sz * (0.6 + h2(i, 48) * 0.6), sz * (0.9 + h2(i, 49) * 1.3), sz * 0.7], c: new THREE.Color().setScalar(0.85 + h2(i, 50) * 0.5)}); }
-    cr.forEach((l, i) => out.push(build(rockGeo(i + 20, 2), std(), l)));
+    for (let i = 0; i < 60000 && tr.length < 9000; i++) { const d = 230 + h2(i, 31) ** 1.7 * 1500, a = Math.PI * (0.12 + h2(i, 32) * 0.95), x = -Math.sin(a) * d, s = Math.cos(a) * d; if (fbm(x / 170 + 3, s / 170, 3) < (d < 760 ? 0.4 : 0.45) + 0.12 * h2(i, 38)) continue; const y = farH(x, s); if (y > (d < 760 ? 40 : -190) - h2(i, 33) * 70) continue; const sl = Math.hypot(farH(x + 9, s) - y, farH(x, s + 9) - y) / 9; if (sl > (d < 760 ? 1.5 : 0.95)) continue; const hh = 12 + h2(i, 34) * 16; (d < 560 ? mid[i % 3] : tr).push({p: [x, y - 0.8, -s], r: [0, h2(i, 35) * 6, (h2(i, 36) - 0.5) * 0.08], s: [hh * 1.05, hh, hh * 1.05], c: new THREE.Color().setScalar(0.75 + h2(i, 37) * 0.5)}); }
+mid.forEach((l, i) => out.push(build(conifer(i + 5, 15, 8), treeMat(), l))); out.push(build(conifer(9, 8, 6), treeMat(), tr));
     return out;
   }, []);
   return <>{meshes.map((m, i) => <primitive key={i} object={m} />)}</>;
@@ -78,8 +101,8 @@ void main(){
 #include <logdepthbuf_fragment>
  float e=2.2+vD*.0016; float h0=H(vP); vec3 g=vec3(H(vP+vec3(e,0,0))-h0,H(vP+vec3(0,e,0))-h0,H(vP+vec3(0,0,e))-h0)/e; vec3 n0=normalize(vN); if(n0.y<0.) n0=-n0;
  vec3 n=normalize(n0-.85*(g-dot(g,n0)*n0)); float st=ns(vec3(vP.x/90.,vP.y/7.,vP.z/90.)+ns(vP/40.)*2.);
- float rock=smoothstep(.64,.52,n.y+(ns(vP/30.)-.5)*.22+(ns(vP/7.)-.5)*.12-.05*st); float L=dot(n,normalize(vec3(.42,.46,.78))); float lit=smoothstep(.12,.78,L);
- vec3 snow=mix(vec3(.17,.33,.68),vec3(1.,.93,.83),lit); vec3 rc=mix(vec3(.035,.048,.09),mix(vec3(.20,.165,.135),vec3(.36,.30,.25),st),lit);
+ float rock=smoothstep(.64,.52,n.y+(ns(vP/30.)-.5)*.22+(ns(vP/7.)-.5)*.12-.05*st); rock*=smoothstep(650.,1150.,vD)*.9+.1; float L=dot(n,normalize(vec3(.42,.46,.78))); float lit=smoothstep(.12,.78,L);
+ vec3 snow=mix(vec3(.30,.43,.68),vec3(1.,.93,.83),lit); vec3 rc=mix(vec3(.035,.048,.09),mix(vec3(.20,.165,.135),vec3(.36,.30,.25),st),lit);
  vec3 c=mix(snow,rc,rock*.95); c*=mix(.80,1.,smoothstep(-450.,-150.,vP.y)); float f=1.-exp(-pow(vD*.00031,1.6)); c=mix(c,vec3(.47,.66,.90),f*.88); gl_FragColor=vec4(c,1.);
 #include <colorspace_fragment>
 }`});

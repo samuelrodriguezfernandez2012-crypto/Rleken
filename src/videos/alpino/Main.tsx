@@ -33,6 +33,7 @@ export const farH = (x: number, s: number) => {
   let y = -640 + n * 1120 * (0.45 + b * 1.05) + (fbm(x / 34, s / 34, 3) - 0.5) * 16;
   y = y * sm(260, 1250, d) - 430 * (1 - sm(260, 1250, d));
   y += 520 * Math.exp(-(((x - 70) / 210) ** 2) - ((s - 420) / 200) ** 2) * (0.75 + 0.5 * n); // cima a la que sube
+  y += (150 + 130 * fbm(x / 110, s / 110, 3)) * Math.exp(-(((x + 470) / 210) ** 2) - ((s - 40) / 420) ** 2); // loma con bosque a la izquierda
   return y;
 };
 

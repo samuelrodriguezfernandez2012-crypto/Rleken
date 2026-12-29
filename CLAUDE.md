@@ -137,3 +137,4 @@ El espectador tiene que quedar enganchado desde el primer fotograma:
 ## Pruebas en primera persona 3D (29 dic 2026)
 - Prueba de alpinismo: `src/videos/alpino/Main.tsx` (bastones, guantes, huellas, giro de cabeza) + `inst.tsx` con «procedural instancing» (el usuario lo pidió así):
   miles de rocas, pinos, crestas, grumos y copos con `THREE.InstancedMesh` colocados por ruido/altura/pendiente, y montañas con detalle por píxel (`farMat`). Sonido: `scripts/audio_alpino.py`.
+- Feedback (29 dic 2026): quiere REALISMO: pocas piedras, coníferas nevadas (`conifer()` en `inst.tsx`) y bosque al fondo; nada de llenar la escena de rocas.

@@ -3,7 +3,7 @@ import {AbsoluteFill, Audio, staticFile, useCurrentFrame} from 'remotion';
 import {ThreeCanvas} from '@remotion/three';
 import {useThree} from '@react-three/fiber';
 import * as THREE from 'three';
-import {Blizzard, farMat, Scatter} from './inst';
+import {Blizzard, CloudySky, farMat, Scatter, SoftSun} from './inst';
 
 /** Prueba: alpinismo en primera persona. Sube clavando los bastones, se para y mira a la izquierda. */
 export const ALPINO_DUR = 11;
@@ -74,7 +74,7 @@ const Rocks: React.FC = () => {
 const puffTex = (() => { let t: THREE.CanvasTexture | null = null; return () => { if (t) return t; const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d')!; const r = g.createRadialGradient(64, 64, 0, 64, 64, 64); r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(0.45, 'rgba(255,255,255,0.45)'); r.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = r; g.fillRect(0, 0, 128, 128); t = new THREE.CanvasTexture(c); return t; }; })();
 const Puff: React.FC<{at: V3; s: number; op: number; sy?: number; c?: string; fog?: boolean}> = ({at, s, op, sy = 1, c = '#fff', fog = false}) => op <= 0.01 ? null : <sprite position={at} scale={[s, s * sy, 1]}><spriteMaterial map={puffTex()} transparent opacity={op} depthWrite={false} color={c} fog={fog} /></sprite>;
 /** mar de nubes en el valle */
-const Clouds: React.FC<{t: number}> = ({t}) => <>{Array.from({length: 130}, (_, i) => { const a = Math.PI * (0.25 + h2(i, 1) * 1.1), d = 420 + h2(i, 2) ** 0.8 * 2300; return <Puff key={i} at={[-Math.sin(a) * d + t * 2.2, -300 + h2(i, 3) * 45, -Math.cos(a) * d]} s={330 + h2(i, 4) * 420} sy={0.24} op={0.62} c={h2(i, 5) > 0.5 ? '#ffffff' : '#e3ecfa'} />; })}</>;
+const Clouds: React.FC<{t: number; cloudy?: boolean}> = ({t, cloudy}) => <>{Array.from({length: 130}, (_, i) => { const a = Math.PI * (0.25 + h2(i, 1) * 1.1), d = 420 + h2(i, 2) ** 0.8 * 2300; return <Puff key={i} at={[-Math.sin(a) * d + t * 2.2, -300 + h2(i, 3) * 45, -Math.cos(a) * d]} s={330 + h2(i, 4) * 420} sy={0.24} op={0.62} c={cloudy ? (h2(i, 5) > 0.5 ? '#ccd3dc' : '#b9c2ce') : h2(i, 5) > 0.5 ? '#ffffff' : '#e3ecfa'} />; })}</>;
 
 // ---------- cuerpo ----------
 const between = (a: THREE.Vector3, b: THREE.Vector3) => { const d = b.clone().sub(a); return {pos: a.clone().add(b).multiplyScalar(0.5), q: new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.clone().normalize()), len: d.length()}; };
@@ -90,17 +90,17 @@ const Pole: React.FC<{tip: THREE.Vector3; hand: THREE.Vector3; elbow: THREE.Vect
     <mesh position={P(0.09)} quaternion={q}><cylinderGeometry args={[0.012, 0.045, 0.014, 20]} /><meshStandardMaterial color="#17181c" roughness={0.6} /></mesh>
     <Rod a={P(0.07)} b={P(0.55)} r={0.0075} c="#c9ced8" m={0.85} ro={0.28} />
     <Rod a={P(0.55)} b={P(0.61)} r={0.013} c="#f97316" /><Rod a={P(0.6)} b={P(LEN - 0.18)} r={0.0095} c="#1b1d22" m={0.4} ro={0.35} />
-    <Rod a={P(0.8)} b={P(0.9)} r={0.0098} c="#f97316" /><Rod a={P(LEN - 0.3)} b={P(LEN - 0.015)} r={0.016} r2={0.017} c="#0f1013" ro={0.95} />
-    <mesh position={P(LEN)} quaternion={q} scale={[1, 0.7, 1]} castShadow><sphereGeometry args={[0.026, 18, 14]} /><meshStandardMaterial color="#0f1013" roughness={0.8} /></mesh>
+    <Rod a={P(0.8)} b={P(0.9)} r={0.0098} c="#f97316" /><Rod a={P(LEN - 0.3)} b={P(LEN - 0.015)} r={0.016} r2={0.017} c="#25272d" ro={0.95} />
+    <mesh position={P(LEN)} quaternion={q} scale={[1, 0.7, 1]} castShadow><sphereGeometry args={[0.026, 18, 14]} /><meshStandardMaterial color="#25272d" roughness={0.8} /></mesh>
     {/* guante */}
     <group position={grip} quaternion={q}>
-      <mesh position={[side * 0.03, 0, 0.04]} castShadow receiveShadow scale={[0.72, 1, 0.95]}><sphereGeometry args={[0.062, 24, 18]} /><meshStandardMaterial color="#1c1d22" roughness={0.85} bumpMap={snowTex()} bumpScale={0.5} /></mesh>
+      <mesh position={[side * 0.03, 0, 0.04]} castShadow receiveShadow scale={[0.72, 1, 0.95]}><sphereGeometry args={[0.062, 24, 18]} /><meshStandardMaterial color="#3b3f48" roughness={0.85} bumpMap={snowTex()} bumpScale={0.5} /></mesh>
       <mesh position={[side * 0.05, 0.004, 0.034]} rotation={[0, side * 0.5, 0]} scale={[0.45, 0.85, 0.85]} castShadow><sphereGeometry args={[0.058, 24, 18]} /><meshStandardMaterial color="#f97316" roughness={0.7} /></mesh>
-      {[0.036, 0.012, -0.012, -0.035].map((y, i) => <React.Fragment key={i}>{cap([side * 0.034, y, -0.014], 0.0145, 0.03, i % 2 ? '#1c1d22' : '#22242a', [Math.PI / 2, 0, side * -0.15])}{cap([side * 0.006, y, -0.034], 0.014, 0.03, '#1c1d22', [0, 0, Math.PI / 2])}{cap([side * 0.041, y, -0.012], 0.0075, 0.016, '#f97316', [Math.PI / 2, 0, 0])}</React.Fragment>)}
-      {cap([side * -0.012, 0.042, 0.024], 0.0155, 0.04, '#1c1d22', [1.2, side * 0.6, 0])}
+      {[0.036, 0.012, -0.012, -0.035].map((y, i) => <React.Fragment key={i}>{cap([side * 0.034, y, -0.014], 0.0145, 0.03, i % 2 ? '#3b3f48' : '#464b56', [Math.PI / 2, 0, side * -0.15])}{cap([side * 0.006, y, -0.034], 0.014, 0.03, '#3b3f48', [0, 0, Math.PI / 2])}{cap([side * 0.041, y, -0.012], 0.0075, 0.016, '#f97316', [Math.PI / 2, 0, 0])}</React.Fragment>)}
+      {cap([side * -0.012, 0.042, 0.024], 0.0155, 0.04, '#3b3f48', [1.2, side * 0.6, 0])}
       <mesh position={[side * 0.02, -0.062, 0.02]} rotation={[0.35, 0, side * 0.2]}><torusGeometry args={[0.03, 0.004, 8, 24]} /><meshStandardMaterial color="#3f434c" /></mesh>
     </group>
-    <Rod a={wrist} b={wrist.clone().lerp(elbow, 0.2)} r={0.044} r2={0.05} c="#24262c" ro={0.9} />
+    <Rod a={wrist} b={wrist.clone().lerp(elbow, 0.2)} r={0.044} r2={0.05} c="#3d424c" ro={0.9} />
     <Rod a={wrist.clone().lerp(elbow, 0.17)} b={elbow} r={0.05} r2={0.072} c="#b3202c" ro={0.75} />
     {[0.3, 0.45, 0.62, 0.8].map((k) => <mesh key={k} position={wrist.clone().lerp(elbow, k)} quaternion={between(wrist, elbow).q}><torusGeometry args={[0.05 + k * 0.02, 0.006, 8, 28]} /><meshStandardMaterial color="#94161f" roughness={0.8} /></mesh>)}
   </group>;
@@ -113,7 +113,7 @@ const Boot: React.FC<{p: V3; pitch: number}> = ({p, pitch}) => <group position={
 const look = (t: number) => { const k = sm(5.9, 7.9, t); const step = (t / PER) * Math.PI; const mv = 1 - sm(4.6, 5.5, t);
   return {yaw: 1.42 * k + Math.sin(step) * 0.022 * mv + Math.sin(t * 0.7) * 0.012 + 0.07 * sm(8, 11, t), pitch: -0.4 + 0.05 * Math.sin(step * 2) * mv + 0.29 * sm(5.3, 7.4, t) + 0.012 * Math.sin(t * 1.9), roll: Math.sin(step) * 0.018 * mv - 0.05 * Math.sin(k * Math.PI)}; };
 const eye = (t: number): V3 => { const s = prog(t), step = (t / PER) * Math.PI, mv = 1 - sm(4.6, 5.5, t); return [Math.sin(step) * 0.035 * mv, 0.36 * s + 1.62 + Math.abs(Math.sin(step)) * 0.045 * mv + Math.sin(t * 2.2) * 0.008, -s]; };
-const Cam: React.FC<{t: number}> = ({t}) => { const {camera, scene} = useThree(); const l = look(t); camera.position.set(...eye(t)); camera.rotation.set(l.pitch, l.yaw, l.roll, 'YXZ'); const c = camera as THREE.PerspectiveCamera; c.fov = 78; c.near = 0.05; c.far = 9000; c.updateProjectionMatrix(); scene.fog = new THREE.FogExp2('#b9d3f2', 0.00026); return null; };
+const Cam: React.FC<{t: number; cloudy: boolean}> = ({t, cloudy}) => { const {camera, scene} = useThree(); const l = look(t); camera.position.set(...eye(t)); camera.rotation.set(l.pitch, l.yaw, l.roll, 'YXZ'); const c = camera as THREE.PerspectiveCamera; c.fov = 78; c.near = 0.05; c.far = 9000; c.updateProjectionMatrix(); scene.fog = new THREE.FogExp2(cloudy ? '#bcc5cf' : '#b9d3f2', cloudy ? 0.0005 : 0.00026); return null; };
 
 /** bastones: cada uno clava cada 2 pasos; entre medias vuela hacia delante y cae de golpe */
 export const plants = (side: number) => Array.from({length: 9}, (_, i) => (i * 2 + (side > 0 ? 1 : 0)) * PER - PER * 0.75).filter((x) => x < STOP + 0.2);
@@ -124,14 +124,14 @@ const tipAt = (t: number, side: number) => {
   const next = pl[i + 1], st = next - PER * 0.95; if (t < st) return a;
   const k = (t - st) / (next - st), b = spot(i + 1); const m = Math.min(1, k * 1.25); const p = a.clone().lerp(b, sm(0, 1, m)); p.y += Math.sin(Math.min(1, k) ** 0.75 * Math.PI) * 0.12 * (k > 0.8 ? 1 - ((k - 0.8) / 0.2) ** 2 * 0.3 : 1); return p;
 };
-const Scene: React.FC<{t: number; inst: boolean}> = ({t, inst}) => {
-  const e = new THREE.Vector3(...eye(t)); const s = prog(t);
+const Scene: React.FC<{t: number; inst: boolean; cloudy: boolean}> = ({t, inst, cloudy}) => {
+  farMat.uniforms.uC.value = cloudy ? 1 : 0; const e = new THREE.Vector3(...eye(t)); const s = prog(t);
   const arm = (side: number) => { const tip = tipAt(t, side); const want = new THREE.Vector3(e.x + side * 0.185, e.y - 0.5, e.z - 0.52); const d = want.clone().sub(tip).normalize(); const hand = tip.clone().addScaledVector(d, LEN); const elbow = new THREE.Vector3(e.x + side * 0.4, e.y - 0.72, e.z - 0.08); return <Pole key={side} tip={tip} hand={hand} elbow={elbow} side={side} yaw={side * 0.25} />; };
   const boot = (side: number) => { const n = (t / PER + (side > 0 ? 0 : 1)) / 2, i = Math.floor(n), k = n - i; const at = (q: number) => prog(Math.max(0, Math.min(STOP + 0.3, (q * 2 - (side > 0 ? 0 : 1) + 1) * PER))) + 0.12; const f = sm(0.5, 1, k); const z = at(i - 0.5) * (1 - f) + at(i + 0.5) * f, x = side * 0.12; return <Boot key={side} p={[x, ground(x, z) - 0.03 + Math.sin(f * Math.PI) * 0.14, -z]} pitch={0.33 - Math.sin(f * Math.PI) * 0.2} />; };
   return <>
-    <hemisphereLight args={['#a9ccff', '#dfe9fb', 1.25]} />
-    <directionalLight position={[e.x + 14, e.y + 9.5, e.z + 5]} target-position={[e.x, e.y - 1.5, e.z - 3]} intensity={3.4} color="#ffedd2" castShadow shadow-mapSize-width={4096} shadow-mapSize-height={4096} shadow-camera-left={-9} shadow-camera-right={9} shadow-camera-top={9} shadow-camera-bottom={-9} shadow-camera-near={0.5} shadow-camera-far={60} shadow-bias={-0.0006} shadow-normalBias={0.02} />
-    <Terrain inst={inst} />{inst ? <><Scatter /><Blizzard t={t} e={e} power={0.35 + 0.65 * sm(1.5, 5, t) - 0.6 * sm(6.2, 8, t)} /></> : <Rocks />}<Clouds t={t} />
+    {cloudy ? <><CloudySky t={t} e={e} /><SoftSun e={e} /><hemisphereLight args={['#c9d2de', '#dbe1e9', 1.75]} /></> : <><hemisphereLight args={['#a9ccff', '#dfe9fb', 1.25]} />
+    <directionalLight position={[e.x + 14, e.y + 9.5, e.z + 5]} target-position={[e.x, e.y - 1.5, e.z - 3]} intensity={3.4} color="#ffedd2" castShadow shadow-mapSize-width={4096} shadow-mapSize-height={4096} shadow-camera-left={-9} shadow-camera-right={9} shadow-camera-top={9} shadow-camera-bottom={-9} shadow-camera-near={0.5} shadow-camera-far={60} shadow-bias={-0.0006} shadow-normalBias={0.02} /></>}
+    <Terrain inst={inst} />{inst ? <><Scatter /><Blizzard t={t} e={e} power={0.35 + 0.65 * sm(1.5, 5, t) - 0.6 * sm(6.2, 8, t)} /></> : <Rocks />}<Clouds t={t} cloudy={cloudy} />
     {arm(-1)}{arm(1)}{boot(-1)}{boot(1)}
     {/* nieve que salta al clavar */}
     {[-1, 1].map((sd) => plants(sd).map((p0, j) => { const k = (t - p0) / 0.75; if (k <= 0 || k >= 1) return null; const x = sd * 0.27, z = prog(Math.max(0, p0)) + 1.08 + (p0 < 0 ? p0 * 0.8 : 0), y = ground(x, z); return <React.Fragment key={sd + '-' + j}>
@@ -143,12 +143,12 @@ const Scene: React.FC<{t: number; inst: boolean}> = ({t, inst}) => {
   </>;
 };
 
-export const AlpinoShort: React.FC<{inst?: boolean}> = ({inst = false}) => {
+export const AlpinoShort: React.FC<{inst?: boolean; cloudy?: boolean}> = ({inst = false, cloudy = false}) => {
   const t = useCurrentFrame() / 30; const l = look(t);
-  const sunA = Math.max(0, 1 - Math.abs(l.yaw + 0.9) / 2.2) * 0.3; const br = (t % 2.6) / 2.6;
+  const sunA = cloudy ? 0 : Math.max(0, 1 - Math.abs(l.yaw + 0.9) / 2.2) * 0.3; const br = (t % 2.6) / 2.6;
   return <AbsoluteFill style={{background: 'linear-gradient(#1d56ab 0%, #4d8fdc 38%, #a9cdf3 62%, #dcebfb 80%)'}}>
     <Audio src={staticFile('alpino/sonido.wav')} />
-    <ThreeCanvas width={1080} height={1920} shadows gl={{antialias: true, alpha: true, logarithmicDepthBuffer: true}} style={{background: 'transparent'}}><Cam t={t} /><Scene t={t} inst={inst} /></ThreeCanvas>
+    <ThreeCanvas width={1080} height={1920} shadows gl={{antialias: true, alpha: true, logarithmicDepthBuffer: true}} style={{background: 'transparent'}}><Cam t={t} cloudy={cloudy} /><Scene t={t} inst={inst} cloudy={cloudy} /></ThreeCanvas>
     <AbsoluteFill style={{background: `radial-gradient(circle at 105% 0%, rgba(255,240,205,${sunA}) 0%, rgba(255,240,205,0) 55%)`}} />
     <div style={{position: 'absolute', left: 240 - br * 160, bottom: -260 + br * 200, width: 700 + br * 400, height: 420, background: 'radial-gradient(closest-side, rgba(255,255,255,0.32), rgba(255,255,255,0))', opacity: Math.sin(Math.min(1, br * 1.6) * Math.PI)}} />
     <AbsoluteFill style={{background: 'radial-gradient(circle at 50% 48%, rgba(0,0,0,0) 58%, rgba(8,18,40,0.42) 100%)'}} />
@@ -157,3 +157,6 @@ export const AlpinoShort: React.FC<{inst?: boolean}> = ({inst = false}) => {
 
 /** version 2: misma base con instanciado procedural */
 export const Alpino2Short: React.FC = () => <AlpinoShort inst />;
+
+/** version 3: nublado con luz direccional suave */
+export const Alpino3Short: React.FC = () => <AlpinoShort inst cloudy />;

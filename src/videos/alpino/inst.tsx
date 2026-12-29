@@ -86,14 +86,14 @@ export const Blizzard: React.FC<{t: number; e: THREE.Vector3; power: number}> = 
 };
 
 /** montañas del fondo con detalle procedural por pixel (roca, vetas y nieve) */
-export const farMat = new THREE.ShaderMaterial({side: THREE.DoubleSide, vertexShader: `#include <common>
+export const farMat = new THREE.ShaderMaterial({uniforms: {uC: {value: 0}}, side: THREE.DoubleSide, vertexShader: `#include <common>
 #include <logdepthbuf_pars_vertex>
 varying vec3 vN; varying vec3 vP; varying float vD;
 void main(){ vN=normal; vP=position; vec4 mv=modelViewMatrix*vec4(position,1.0); vD=length(mv.xyz); gl_Position=projectionMatrix*mv;
 #include <logdepthbuf_vertex>
 }`, fragmentShader: `#include <common>
 #include <logdepthbuf_pars_fragment>
-varying vec3 vN; varying vec3 vP; varying float vD;
+varying vec3 vN; varying vec3 vP; varying float vD; uniform float uC;
 float hh(vec3 p){ p=fract(p*.3183099+.1); p*=17.; return fract(p.x*p.y*p.z*(p.x+p.y+p.z)); }
 float ns(vec3 x){ vec3 i=floor(x),f=fract(x); f=f*f*(3.-2.*f); return mix(mix(mix(hh(i),hh(i+vec3(1,0,0)),f.x),mix(hh(i+vec3(0,1,0)),hh(i+vec3(1,1,0)),f.x),f.y),mix(mix(hh(i+vec3(0,0,1)),hh(i+vec3(1,0,1)),f.x),mix(hh(i+vec3(0,1,1)),hh(i+vec3(1,1,1)),f.x),f.y),f.z); }
 float H(vec3 p){ float fa=smoothstep(3200.,300.,vD); float r1=1.-abs(ns(p/62.)*2.-1.), r2=1.-abs(ns(p/25.+7.)*2.-1.); return r1*15.+r2*7.+ns(p/10.)*3.2*(.35+.65*fa)+ns(p/3.6)*1.3*fa; }
@@ -103,6 +103,26 @@ void main(){
  vec3 n=normalize(n0-.85*(g-dot(g,n0)*n0)); float st=ns(vec3(vP.x/90.,vP.y/7.,vP.z/90.)+ns(vP/40.)*2.);
  float rock=smoothstep(.64,.52,n.y+(ns(vP/30.)-.5)*.22+(ns(vP/7.)-.5)*.12-.05*st); rock*=smoothstep(650.,1150.,vD)*.9+.1; float L=dot(n,normalize(vec3(.42,.46,.78))); float lit=smoothstep(.12,.78,L);
  vec3 snow=mix(vec3(.30,.43,.68),vec3(1.,.93,.83),lit); vec3 rc=mix(vec3(.035,.048,.09),mix(vec3(.20,.165,.135),vec3(.36,.30,.25),st),lit);
- vec3 c=mix(snow,rc,rock*.95); c*=mix(.80,1.,smoothstep(-450.,-150.,vP.y)); float f=1.-exp(-pow(vD*.00031,1.6)); c=mix(c,vec3(.47,.66,.90),f*.88); gl_FragColor=vec4(c,1.);
+ vec3 snow2=mix(vec3(.27,.32,.40),vec3(.74,.77,.80),lit), rc2=mix(vec3(.045,.05,.062),mix(vec3(.12,.115,.115),vec3(.20,.19,.185),st),lit); snow=mix(snow,snow2,uC); rc=mix(rc,rc2,uC);
+ vec3 c=mix(snow,rc,rock*.95); c*=mix(.80,1.,smoothstep(-450.,-150.,vP.y)); float f=1.-exp(-pow(vD*.00031,1.6)); c=mix(c,mix(vec3(.47,.66,.90),vec3(.50,.555,.62),uC),f*mix(.88,.93,uC));
+ float cl=smoothstep(170.,430.,vP.y+(ns(vP/170.)-.5)*260.)*uC; c=mix(c,vec3(.56,.61,.67),cl*.9*smoothstep(700.,1500.,vD)); gl_FragColor=vec4(c,1.);
 #include <colorspace_fragment>
 }`});
+
+/** cielo nublado: capas de nubes por ruido en perspectiva, con el sol tapado como mancha clara */
+export const SUN = new THREE.Vector3(-0.62, 0.62, -0.5).normalize();
+const skyMat = new THREE.ShaderMaterial({side: THREE.BackSide, depthWrite: false, depthTest: false, uniforms: {uT: {value: 0}, uS: {value: SUN}}, vertexShader: `varying vec3 vD; void main(){ vD=position; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }`, fragmentShader: `varying vec3 vD; uniform float uT; uniform vec3 uS;
+float h(vec2 p){ p=fract(p*vec2(.1031,.1030)); p+=dot(p,p.yx+33.33); return fract((p.x+p.y)*p.x*13.7); }
+float n(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y); }
+float fb(vec2 p){ float s=0.,a=.5; for(int i=0;i<6;i++){ s+=a*n(p); p=mat2(1.6,1.2,-1.2,1.6)*p+7.; a*=.5; } return s; }
+void main(){ vec3 d=normalize(vD); float y=max(d.y,0.); vec2 p=d.xz/(y+.16)*1.15+vec2(uT*.02,uT*.008);
+ vec2 w=vec2(fb(p*.9+3.),fb(p*.9+11.)); float a=fb(p+w*1.3); float b=fb(p+w*1.3+normalize(uS.xz)*.16); // relieve hacia el sol
+ float dens=smoothstep(.28,.72,a); vec3 c=mix(vec3(.60,.65,.71),vec3(.20,.235,.285),dens); c+=clamp((a-b)*1.5,-.10,.16);
+ float g=max(dot(d,normalize(uS)),0.); c+=vec3(1.,.95,.86)*(pow(g,7.)*.17+pow(g,60.)*.34)*(1.15-dens*.75);
+ c=mix(vec3(.50,.555,.62),c,smoothstep(.0,.30,d.y)); gl_FragColor=vec4(c,1.);
+#include <colorspace_fragment>
+}`});
+export const CloudySky: React.FC<{t: number; e: THREE.Vector3}> = ({t, e}) => { skyMat.uniforms.uT.value = t; return <mesh position={e} material={skyMat} renderOrder={-10} frustumCulled={false}><sphereGeometry args={[50, 48, 32]} /></mesh>; };
+/** luz direccional suave (sol detras de las nubes) */
+export const SoftSun: React.FC<{e: THREE.Vector3}> = ({e}) => { const L = useMemo(() => { const l = new THREE.DirectionalLight('#f7f4ee', 1.75); l.castShadow = true; l.shadow.mapSize.set(1024, 1024); const c = l.shadow.camera; c.left = c.bottom = -9; c.right = c.top = 9; c.near = 0.5; c.far = 60; l.shadow.bias = -0.0008; l.shadow.normalBias = 0.04; l.shadow.intensity = 0.62; l.shadow.radius = 5; return l; }, []);
+  L.target.position.set(e.x, e.y - 1.5, e.z - 3); L.position.copy(L.target.position).addScaledVector(SUN, 20); return <><primitive object={L} /><primitive object={L.target} /></>; };

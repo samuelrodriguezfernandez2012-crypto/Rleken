@@ -19,14 +19,35 @@ const loadHand = async () => {
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(F(3), 3)); g.setAttribute('normal', new THREE.BufferAttribute(F(3), 3)); g.setAttribute('color', new THREE.BufferAttribute(F(3), 3)); g.setAttribute('skinWeight', new THREE.BufferAttribute(F(4), 4));
   g.setAttribute('skinIndex', new THREE.BufferAttribute(new Uint16Array(new Uint32Array(b, o, n * 4)), 4)); o += n * 16; g.setIndex(new THREE.BufferAttribute(new Uint32Array(b, o, f * 3), 1)); hand.geo = g;
 };
+/** LUZ VOLUMETRICA: marcha por el rayo camara->pixel sumando la luz que entra por los huecos de las nubes (columnas paralelas al sol) */
+export const SUN = new THREE.Vector3(-0.84, 0.44, -0.40).normalize();
+export const VOL = {vSun: {value: SUN}, vT: {value: 0}, vPow: {value: 0}};
+export const VOLGLSL = `uniform vec3 vSun; uniform float vT, vPow;
+float vh(vec2 p){ vec3 q=fract(vec3(p.xyx)*.1031); q+=dot(q,q.yzx+33.33); return fract((q.x+q.y)*q.z); }
+float vno(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(vh(i),vh(i+vec2(1,0)),f.x),mix(vh(i+vec2(0,1)),vh(i+vec2(1,1)),f.x),f.y); }
+vec2 vuv(vec3 p){ vec3 a=normalize(cross(vSun,vec3(0.,1.,0.))), b=cross(a,vSun); return vec2(dot(p,a),dot(p,b)); }
+float vbeam(vec3 p){ vec2 u=vuv(p); return smoothstep(.52,.64,vno(u/vec2(95.,150.)+vec2(vT*.035,3.))*.68+vno(u/vec2(30.,60.)+vec2(vT*.05,9.))*.32); }
+vec3 volu(vec3 ro, vec3 p, float jit){ vec3 d=p-ro; float L=length(d); d/=L; float c=max(dot(d,vSun),0.); float ph=.17+.42*c*c*c+.35*pow(c,14.);
+ float Lf=min(L,2400.); if(d.y>.01) Lf=min(Lf,(560.-ro.y)/d.y); float acc=0.; if(L>60.){ for(int i=0;i<20;i++){ float t=(float(i)+jit)/20.; t*=Lf; vec3 q=ro+d*t; acc+=vbeam(q)*exp(-t*.0009)*mix(.35,1.,smoothstep(420.,-250.,q.y)); } acc*=Lf/20.*.0013; }
+ float Ln=min(L,16.), ac=0.; for(int i=0;i<8;i++){ vec3 q=ro+d*Ln*(float(i)+jit)/8.; vec2 u=vuv(q); ac+=smoothstep(.55,.80,vno(u*vec2(1.5,.55)+vec2(vT*.05,1.)))*smoothstep(1.,5.,Ln*(float(i)+.5)/8.); } ac*=Ln/8.*.026;
+ return vec3(1.,.94,.83)*ph*(acc+ac)*vPow; }
+vec3 shoul(vec3 c){ return mix(c, .5+.42*(1.-exp(-(c-.5)/.42)), step(.5,c)); }
+float ign(vec2 p){ return fract(52.9829189*fract(dot(p,vec2(.06711056,.00583715)))); }
+`;
 const cache = new Map<string, THREE.MeshStandardMaterial>();
 /** scale = repeticiones por metro; plano = solo desde arriba (terreno), mezclando dos escalas para que no se note la repeticion */
-export const pbrMat = (kind: Kind, o: {color?: string; scale: number; normal?: number; vertex?: boolean; plano?: boolean; double?: boolean}) => {
+export const pbrMat = (kind: Kind, o: {color?: string; scale: number; normal?: number; vertex?: boolean; plano?: boolean; double?: boolean; rest?: boolean}) => {
   const key = kind + JSON.stringify(o); const hit = cache.get(key); if (hit) return hit; const T = sets[kind]!;
   const m = new THREE.MeshStandardMaterial({color: o.color ?? '#ffffff', vertexColors: !!o.vertex, roughness: 1, side: o.double ? THREE.DoubleSide : THREE.FrontSide});
   m.onBeforeCompile = (s) => {
-    Object.assign(s.uniforms, {tA: {value: T.a}, tN: {value: T.n}, tO: {value: T.o}, uSc: {value: o.scale}, uNs: {value: o.normal ?? 1}});
-    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vTp; varying vec3 vTn; varying mat3 vTm;')
+    Object.assign(s.uniforms, VOL, {tA: {value: T.a}, tN: {value: T.n}, tO: {value: T.o}, uSc: {value: o.scale}, uNs: {value: o.normal ?? 1}});
+    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vTp; varying vec3 vTn; varying mat3 vTm; varying vec3 vWp;' + (o.rest ? '\nattribute vec3 aRest; attribute vec3 aRestN;' : ''))
+      .replace('#include <project_vertex>', `#include <project_vertex>
+ vec4 wP = vec4(transformed, 1.);
+#ifdef USE_INSTANCING
+ wP = instanceMatrix * wP;
+#endif
+ vWp = (modelMatrix * wP).xyz;`)
       .replace('#include <begin_vertex>', `#include <begin_vertex>
  vTn = normal; mat3 mI = mat3(1.0); vTp = position;
 #ifdef USE_SKINNING
@@ -35,7 +56,7 @@ export const pbrMat = (kind: Kind, o: {color?: string; scale: number; normal?: n
 #ifdef USE_INSTANCING
  vec3 sI = vec3(length(instanceMatrix[0].xyz), length(instanceMatrix[1].xyz), length(instanceMatrix[2].xyz)); mI = mat3(instanceMatrix[0].xyz / sI.x, instanceMatrix[1].xyz / sI.y, instanceMatrix[2].xyz / sI.z); vTp = position * sI + instanceMatrix[3].xyz * 0.37;
 #endif
- vTm = normalMatrix * mI;`);
+ vTm = normalMatrix * mI;${o.rest ? ' vTp = aRest; vTn = aRestN;' : ''}`);
     const samp = o.plano ? `vec2 q1 = vTp.xz * uSc, q2 = mat2(.8,.6,-.6,.8) * vTp.xz * uSc * .31 + .37; vec3 tn = vec3(0.,1.,0.);
  vec3 pA = mix(texture2D(tA, q1).rgb, texture2D(tA, q2).rgb, .5), pO = mix(texture2D(tO, q1).rgb, texture2D(tO, q2).rgb, .45);
  vec2 g = (texture2D(tN, q1).xy * 2. - 1.) + (texture2D(tN, q2).xy * 2. - 1.) * .8; vec3 dN = vec3(g.x, 0., -g.y);`
@@ -44,11 +65,12 @@ export const pbrMat = (kind: Kind, o: {color?: string; scale: number; normal?: n
  vec2 gx = texture2D(tN, qx).xy * 2. - 1., gy = texture2D(tN, qy).xy * 2. - 1., gz = texture2D(tN, qz).xy * 2. - 1.; vec3 dN = vec3(0., gx.y, gx.x) * w.x + vec3(gy.x, 0., gy.y) * w.y + vec3(gz.x, gz.y, 0.) * w.z;`;
     const mixc = kind === 'roca' ? `float lu = dot(diffuseColor.rgb, vec3(.33)); float sn = smoothstep(.34, .58, lu + (.55 - pO.z) * .42); vec3 rk = pA * vec3(.42, .40, .38) * mix(.55, 1.15, pO.z); diffuseColor.rgb = mix(rk, vec3(.88, .91, .96), sn); dN *= 1. - sn * .75; pO = mix(pO, vec3(1., .7, .5), sn * .8);`
       : `diffuseColor.rgb *= pA * 2.;`;
-    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform sampler2D tA, tN, tO; uniform float uSc, uNs; varying vec3 vTp; varying vec3 vTn; varying mat3 vTm;')
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform sampler2D tA, tN, tO; uniform float uSc, uNs; varying vec3 vTp; varying vec3 vTn; varying mat3 vTm; varying vec3 vWp;\n' + VOLGLSL)
+      .replace('#include <opaque_fragment>', kind === 'tela' || kind === 'cuero' ? '#include <opaque_fragment>' : 'outgoingLight += volu(cameraPosition, vWp, ign(gl_FragCoord.xy));\n#include <opaque_fragment>')
       .replace('#include <color_fragment>', `#include <color_fragment>\n ${samp}\n ${mixc}`)
       .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = roughness * pO.y;')
       .replace('#include <normal_fragment_maps>', 'normal = normalize(normal + vTm * dN * uNs);')
       .replace('#include <aomap_fragment>', 'reflectedLight.indirectDiffuse *= pO.x; reflectedLight.directDiffuse *= mix(1., pO.x, .45);');
   };
-  m.customProgramCacheKey = () => kind + (o.plano ? 'p' : 't'); cache.set(key, m); return m;
+  m.customProgramCacheKey = () => kind + (o.plano ? 'p' : 't') + (o.rest ? 'r' : ''); cache.set(key, m); return m;
 };

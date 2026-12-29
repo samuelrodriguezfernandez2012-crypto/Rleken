@@ -4,7 +4,7 @@ import {ThreeCanvas} from '@remotion/three';
 import {useThree} from '@react-three/fiber';
 import * as THREE from 'three';
 import rigJson from './mano.json';
-import {Blizzard, CloudySky, EnvLight, farMat, farPbr, Scatter, SoftSun} from './inst';
+import {Blizzard, CloudySky, EnvLight, farMat, farPbr, LITE, Scatter, SoftSun} from './inst';
 import {hand, Kind, loadPbr, MH, montH, MS0, MS1, MW, MX0, MX1, PBR, pbrMat} from './pbr';
 /** material: PBR si esta activado; si no, el de siempre */
 const Mat: React.FC<{c: string; ro: number; k?: Kind; sc?: number; n?: number; bump?: boolean}> = ({c, ro, k = 'tela', sc = 7, n = 0.9, bump}) => PBR.on ? <primitive object={pbrMat(k, {color: c, scale: sc, normal: n})} attach="material" /> : <meshStandardMaterial color={c} roughness={ro} {...(bump ? {bumpMap: snowTex(), bumpScale: 0.5} : {})} />;
@@ -20,7 +20,7 @@ export const fbm = (x: number, y: number, o = 4) => { let s = 0, a = 0.5; for (l
 const ridged = (x: number, y: number, o = 7) => { let s = 0, a = 0.55, p = 1; for (let i = 0; i < o; i++) { let n = 1 - Math.abs(vn(x, y) * 2 - 1); n *= n; s += a * n * p; p = Math.min(1, n * 1.3); const nx = x * 1.6 - y * 1.2 + 31; y = x * 1.2 + y * 1.6 + 5; x = nx; a *= 0.5; } return s; };
 
 // ---------- movimiento ----------
-const STRIDE = 0.44, PER = 0.78, STOP = 5.4;
+const STRIDE = 0.46, PER = 0.92, STOP = 5.5, VEL = STRIDE / PER;
 const prog = (t: number) => { const v = STRIDE / PER; const e = 0.9; return t < STOP - e ? v * t : v * (STOP - e) + v * e * 0.5 * (1 - (1 - Math.min(1, (t - STOP + e) / e)) ** 2); };
 export const ground = (x: number, s: number) => {
   let y = 0.36 * s + (fbm(x * 0.45 + 3, s * 0.45, 4) - 0.47) * 0.75 * (0.35 + Math.min(1, Math.abs(x) * 0.5)) + (fbm(x * 3.1, s * 3.1 + 40, 3) - 0.45) * 0.07;
@@ -59,13 +59,13 @@ const SNOW = new THREE.Color('#f7faff'), ROCK = new THREE.Color('#4b4a50'), ROCK
 const SHADE = new THREE.Color('#7fa0d6'), LIT = new THREE.Color('#fff8ee'), RSH = new THREE.Color('#39425c'), RLI = new THREE.Color('#8f8379');
 const Terrain: React.FC<{inst: boolean}> = ({inst}) => {
   const {near, far} = useMemo(() => ({
-    near: grid(lin(-46, 46, PBR.on ? 440 : 300, 2.3), Array.from({length: PBR.on ? 900 : 520}, (_, i, m = PBR.on ? 899 : 519) => -4 + (i / m) ** 1.9 * 130), PBR.on ? (x, s) => ground(x, s) + (Math.abs(x) < 9 && s < 26 ? 0.075 * (fbm(x * 1.7 + 1.5 * vn(x, s), s * 3.6, 3) - 0.5) + 0.006 * (fbm(x * 14, s * 14, 2) - 0.4) : 0) : ground, (n, x, y, s) => { const r = n.y < 0.62 && vn(x * 1.3, s * 1.3) > 0.45 ? 1 : 0; return SNOW.clone().lerp(ROCK, r * 0.8); }, 0.9),
+    near: grid(lin(-46, 46, LITE ? 160 : PBR.on ? 440 : 300, 2.3), Array.from({length: LITE ? 300 : PBR.on ? 900 : 520}, (_, i, m = LITE ? 299 : PBR.on ? 899 : 519) => -4 + (i / m) ** 1.9 * 130), PBR.on ? (x, s) => ground(x, s) + (Math.abs(x) < 9 && s < 26 ? 0.075 * (fbm(x * 1.7 + 1.5 * vn(x, s), s * 3.6, 3) - 0.5) + 0.006 * (fbm(x * 14, s * 14, 2) - 0.4) : 0) : ground, (n, x, y, s) => { const r = n.y < 0.62 && vn(x * 1.3, s * 1.3) > 0.45 ? 1 : 0; return SNOW.clone().lerp(ROCK, r * 0.8); }, 0.9),
     far: grid(lin(MX0, MX1, PBR.on ? MW : 600), lin(MS0, MS1, PBR.on ? MH : 520), farH, (n, x, y, s) => { if (PBR.on) return SNOW; const st = (vn(x / 17 + s / 60, s / 17) - 0.5) * 0.26 + (vn(x / 70, s / 70) - 0.5) * 0.2; const k = sm(0.66, 0.52, n.y + st); const L = n.x * 0.34 + n.y * 0.4 + n.z * 0.85 + (fbm(x / 26, s / 26, 3) - 0.5) * 0.22; const lit = sm(0.12, 0.72, L);
       const snow = SHADE.clone().lerp(LIT, lit), rock = RSH.clone().lerp(RLI, lit * (0.6 + 0.6 * vn(x / 40, s / 40))); return snow.lerp(rock, k * 0.92).lerp(SHADE, 0.35 * sm(-150, -480, y)); }, 0.02, PBR.on ? (x, s) => { const a = Math.atan2(-x, s); return Math.hypot(x, s) < 90 || (a > -0.75 && a < 2.2); } : undefined),
   }), []);
   return <>
     <mesh geometry={near} receiveShadow castShadow>{PBR.on ? <primitive object={pbrMat('nieve', {scale: 0.62, normal: 0.34, vertex: true, plano: true, double: true})} attach="material" /> : <meshStandardMaterial vertexColors roughness={0.72} bumpMap={snowTex()} bumpScale={1.6} side={THREE.DoubleSide} />}</mesh>
-    {inst ? <mesh geometry={far} material={farMat} /> : <mesh geometry={far}><meshBasicMaterial vertexColors toneMapped={false} side={THREE.DoubleSide} /></mesh>}
+    {LITE ? null : inst ? <mesh geometry={far} material={farMat} /> : <mesh geometry={far}><meshBasicMaterial vertexColors toneMapped={false} side={THREE.DoubleSide} /></mesh>}
   </>;
 };
 const Rocks: React.FC = () => {
@@ -84,7 +84,7 @@ const Clouds: React.FC<{t: number; cloudy?: boolean}> = ({t, cloudy}) => <>{Arra
 // ---------- cuerpo ----------
 const between = (a: THREE.Vector3, b: THREE.Vector3) => { const d = b.clone().sub(a); return {pos: a.clone().add(b).multiplyScalar(0.5), q: new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.clone().normalize()), len: d.length()}; };
 const Rod: React.FC<{a: THREE.Vector3; b: THREE.Vector3; r: number; r2?: number; c: string; m?: number; ro?: number}> = ({a, b, r, r2 = r, c, m = 0, ro = 0.6}) => { const k = between(a, b); return <mesh position={k.pos} quaternion={k.q} castShadow><cylinderGeometry args={[r2, r, k.len, 20]} />{PBR.on && ro === 0.95 ? <Mat c={c} ro={ro} k="corcho" sc={9} n={0.9} /> : ro >= 0.75 && ro < 0.93 ? <Mat c={c} ro={ro} sc={4} /> : <meshStandardMaterial color={c} metalness={m} roughness={ro} />}</mesh>; };
-const LEN = 1.2;
+const LEN = 1.1;
 const Pole: React.FC<{tip: THREE.Vector3; hand: THREE.Vector3; elbow: THREE.Vector3; side: number; yaw: number; shoulder?: THREE.Vector3}> = ({tip, hand, elbow, side, yaw, shoulder}) => {
   const dir = hand.clone().sub(tip).normalize(); const P = (d: number) => tip.clone().addScaledVector(dir, d);
   const grip = P(LEN - 0.08); const q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir).multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), yaw));
@@ -168,56 +168,54 @@ const Boot: React.FC<{p: V3; pitch: number}> = ({p, pitch}) => <group position={
   <mesh position={[0, 0.16, 0.05]} castShadow><cylinderGeometry args={[0.062, 0.06, 0.24, 20]} /><meshStandardMaterial color="#26282e" roughness={0.85} /></mesh><mesh position={[0, 0.42, 0.07]} castShadow><cylinderGeometry args={[0.085, 0.066, 0.4, 20]} /><meshStandardMaterial color="#1e2a44" roughness={0.9} /></mesh></group>;
 
 // ---------- camara ----------
-const look = (t: number) => { const k = sm(5.9, 7.9, t); const step = (t / PER) * Math.PI; const mv = 1 - sm(4.6, 5.5, t);
-  return {yaw: 1.42 * k + Math.sin(step) * 0.022 * mv + Math.sin(t * 0.7) * 0.012 + 0.07 * sm(8, 11, t), pitch: -0.4 + 0.05 * Math.sin(step * 2) * mv + 0.29 * sm(5.3, 7.4, t) + 0.012 * Math.sin(t * 1.9), roll: Math.sin(step) * 0.018 * mv - 0.05 * Math.sin(k * Math.PI)}; };
-const eye = (t: number): V3 => { const s = prog(t), step = (t / PER) * Math.PI, mv = 1 - sm(4.6, 5.5, t); return [Math.sin(step) * 0.035 * mv, 0.36 * s + 1.62 + Math.abs(Math.sin(step)) * 0.045 * mv + Math.sin(t * 2.2) * 0.008, -s]; };
+/** ANDAR real cuesta arriba: el pie derecho pisa en los pasos pares y el izquierdo en los impares. En cada pisada el cuerpo cae y se hunde en la nieve,
+ *  el peso se va a ese pie, y luego la pierna empuja: sube y acelera. La cabeza lo amortigua, pero nota el golpe. */
+const gait = (t: number) => { const p = t / PER, q = fr(p), side = Math.floor(p) % 2 === 0 ? 1 : -1, mv = 1 - sm(4.7, 5.7, t); const n = Math.floor(p), amp = 0.82 + 0.36 * h2(n, 71), ampN = 0.82 + 0.36 * h2(n + 1, 71), am = amp + (ampN - amp) * sm(0.6, 1, q);
+  const w = q < 0.64 ? sm(0.03, 0.64, q) : 1 - sm(0.64, 1, q); // 0 = pie recien apoyado, 1 = pierna estirada
+  const hit = Math.exp(-q * 8) * Math.sin(q * 17) * sm(0, 0.12, q); // golpe amortiguado
+  const c = Math.sin(Math.PI * (p + 0.12)), lat = Math.tanh(1.7 * c) / Math.tanh(1.7); // peso de un pie al otro, con pausa encima de cada uno
+  return {mv, side, y: mv * am * (0.062 * w - 0.02 - 0.013 * hit), x: mv * 0.052 * lat, s: mv * 0.05 * Math.sin(2 * Math.PI * (p - 0.3)), lat: lat * mv, w, hit: hit * mv * am}; };
+/** pulso de mano y respiracion: ruido lento, nunca una onda perfecta */
+const wob = (t: number, k: number) => (vn(t * 1.1, k) - 0.5) * 1.3 + (vn(t * 2.9, k + 5) - 0.5) * 0.5;
+const look = (t: number) => { const k = sm(5.9, 7.9, t), g = gait(t); const glance = 0.05 * (vn(t * 0.55, 31) - 0.5) * 2 * g.mv;
+  return {yaw: 1.42 * k - g.lat * 0.026 + wob(t, 3) * 0.016 + 0.07 * sm(8, 11, t), pitch: -0.42 - 0.017 * g.hit - 0.016 * (1 - g.w) * g.mv + glance + wob(t, 9) * 0.013 + 0.30 * sm(5.3, 7.4, t) + 0.006 * Math.sin(t * 2.4), roll: -g.lat * 0.024 + wob(t, 14) * 0.008 - 0.05 * Math.sin(k * Math.PI)}; };
+const eye = (t: number): V3 => { const g = gait(t), s = prog(t) + g.s; return [g.x + wob(t, 20) * 0.006, 0.36 * s + 1.62 + g.y + Math.sin(t * 2.4) * 0.007, -s]; };
 const Cam: React.FC<{t: number; cloudy: boolean}> = ({t, cloudy}) => { const {camera, scene} = useThree(); const l = look(t); camera.position.set(...eye(t)); camera.rotation.set(l.pitch, l.yaw, l.roll, 'YXZ'); const c = camera as THREE.PerspectiveCamera; c.fov = 78; c.near = 0.05; c.far = 9000; c.updateProjectionMatrix(); scene.fog = new THREE.FogExp2(cloudy ? '#bcc5cf' : '#b9d3f2', cloudy ? 0.0005 : 0.00026); return null; };
 
-/** bastones: cada uno clava cada 2 pasos; entre medias vuela hacia delante y cae de golpe */
-export const plants = (side: number) => Array.from({length: 9}, (_, i) => (i * 2 + (side > 0 ? 1 : 0)) * PER - PER * 0.75).filter((x) => x < STOP + 0.2);
-const tipAt = (t: number, side: number) => {
+/** bastones en diagonal: cada uno se clava con el pie CONTRARIO y se queda fijo mientras el cuerpo lo adelanta; luego vuela hacia delante */
+const REACH = 0.98, SWING = PER * 0.86;
+export const plants = (side: number) => Array.from({length: 9}, (_, i) => (i * 2 + (side > 0 ? 1 : 0) - 0.07) * PER).filter((x) => x < STOP + 0.2);
+const plantS = (tp: number) => prog(Math.max(0, tp)) + (tp < 0 ? tp * VEL : 0) + REACH;
+const poleAt = (t: number, side: number) => {
   const pl = plants(side); let i = -1; pl.forEach((x, k) => { if (t >= x) i = k; });
-  const spot = (k: number) => { const tp = pl[Math.max(0, Math.min(pl.length - 1, k))] + (k < 0 ? -PER * 2 : 0); const s = prog(Math.max(0, tp)) + (tp < 0 ? tp * 0.8 : 0) + 1.08, x = side * 0.27; return new THREE.Vector3(x, ground(x, s) - (PBR.on ? 0.118 : 0.075), -s); };
-  const a = spot(i); if (i >= pl.length - 1) return a;
-  const next = pl[i + 1], st = next - PER * 0.95; if (t < st) return a;
-  const k = (t - st) / (next - st), b = spot(i + 1); const m = Math.min(1, k * 1.25); const p = a.clone().lerp(b, sm(0, 1, m)); p.y += Math.sin(Math.min(1, k) ** 0.75 * Math.PI) * 0.12 * (k > 0.8 ? 1 - ((k - 0.8) / 0.2) ** 2 * 0.3 : 1); return p;
+  const spot = (k: number) => { const s = plantS(k < 0 ? pl[0] - PER * 2 : pl[Math.min(pl.length - 1, k)]), x = side * 0.27; return new THREE.Vector3(x, ground(x, s) - (PBR.on ? 0.118 : 0.075), -s); };
+  const a = spot(i), since = t - (i < 0 ? pl[0] - PER * 2 : pl[i]); if (i >= pl.length - 1) return {tip: a, k: 0, since}; const next = pl[i + 1], k = (t - next + SWING) / SWING; if (k <= 0) return {tip: a, k: 0, since};
+  const b = spot(i + 1), m = k < 0.12 ? 0 : sm(0.12, 0.93, k), tip = a.clone().lerp(b, m); tip.y += 0.15 * Math.sin(Math.PI * Math.min(1, k) ** 0.8) * (1 - 0.35 * sm(0.75, 1, k)); return {tip, k, since}; // primero sale recto de la nieve, luego avanza y cae de golpe
 };
+/** mano respecto al cuerpo: delante y alta al clavar, baja y pegada a la cadera al soltar, y vuelve adelante con el balanceo */
+const handAt = (t: number, side: number, e: THREE.Vector3) => { const {tip, k, since} = poleAt(t, side); const g = gait(t), rel = (q: number) => Math.max(0, Math.min(1, (prog(Math.max(0, q)) + Math.min(0, q) * VEL - prog(Math.max(0, t - since)) - Math.min(0, t - since) * VEL) / 0.56)), tl = t - k * SWING, sw = sm(0.05, 0.86, k), st = rel(k > 0 ? tl : t) * sm(0, 0.3, since) * (1 - sw); const jolt = Math.exp(-since * 9) * Math.sin(since * 22) * sm(0, 0.1, since);
+  const want = new THREE.Vector3(e.x + side * (0.125 + 0.025 * st + 0.02 * Math.sin(sw * Math.PI)) - g.x * 0.5, e.y - g.y * 0.4 - (0.415 + 0.115 * st - 0.035 * Math.sin(sw * Math.PI)) - 0.012 * jolt, e.z - (0.545 - 0.185 * st) + g.s * 0.3); return {tip, want}; };
 const Scene: React.FC<{t: number; inst: boolean; cloudy: boolean}> = ({t, inst, cloudy}) => {
   farMat.uniforms.uC.value = cloudy ? 1 : 0; farPbr(t); const e = new THREE.Vector3(...eye(t)); const s = prog(t);
-  const arm = (side: number) => { const tip = tipAt(t, side); const want = new THREE.Vector3(e.x + side * (PBR.on ? 0.112 : 0.185), e.y - (PBR.on ? 0.44 : 0.5), e.z - (PBR.on ? 0.485 : 0.52)); const d = want.clone().sub(tip).normalize(); const hand = tip.clone().addScaledVector(d, LEN); const elbow = new THREE.Vector3(e.x + side * 0.4, e.y - 0.72, e.z - 0.08); return <Pole key={side} tip={tip} hand={hand} elbow={elbow} side={side} yaw={side * 0.25} shoulder={new THREE.Vector3(e.x + side * 0.175, e.y - 0.4, e.z + 0.03)} />; };
+  const arm = (side: number) => { const {tip, want} = handAt(t, side, e); const d = want.clone().sub(tip).normalize(); const hand = tip.clone().addScaledVector(d, LEN); const elbow = new THREE.Vector3(e.x + side * 0.4, e.y - 0.72, e.z - 0.08); return <Pole key={side} tip={tip} hand={hand} elbow={elbow} side={side} yaw={side * 0.25} shoulder={new THREE.Vector3(e.x + side * 0.175, e.y - 0.4, e.z + 0.03 + side * 0.035 * gait(t).lat)} />; };
   const boot = (side: number) => { const n = (t / PER + (side > 0 ? 0 : 1)) / 2, i = Math.floor(n), k = n - i; const at = (q: number) => prog(Math.max(0, Math.min(STOP + 0.3, (q * 2 - (side > 0 ? 0 : 1) + 1) * PER))) + 0.12; const f = sm(0.5, 1, k); const z = at(i - 0.5) * (1 - f) + at(i + 0.5) * f, x = side * 0.12; return <Boot key={side} p={[x, ground(x, z) - 0.03 + Math.sin(f * Math.PI) * 0.14, -z]} pitch={0.33 - Math.sin(f * Math.PI) * 0.2} />; };
   return <>
     {cloudy ? <><CloudySky t={t} e={e} /><SoftSun e={e} />{PBR.on && <EnvLight />}<hemisphereLight args={['#c9d2de', '#dbe1e9', PBR.on ? 0.3 : 1.75]} /></> : <><hemisphereLight args={['#a9ccff', '#dfe9fb', 1.25]} />
     <directionalLight position={[e.x + 14, e.y + 9.5, e.z + 5]} target-position={[e.x, e.y - 1.5, e.z - 3]} intensity={3.4} color="#ffedd2" castShadow shadow-mapSize-width={4096} shadow-mapSize-height={4096} shadow-camera-left={-9} shadow-camera-right={9} shadow-camera-top={9} shadow-camera-bottom={-9} shadow-camera-near={0.5} shadow-camera-far={60} shadow-bias={-0.0006} shadow-normalBias={0.02} /></>}
-    <Terrain inst={inst} />{inst ? <><Scatter /><Blizzard t={t} e={e} power={0.35 + 0.65 * sm(1.5, 5, t) - 0.6 * sm(6.2, 8, t)} /></> : <Rocks />}<Clouds t={t} cloudy={cloudy} />
+    <Terrain inst={inst} />{inst ? <>{!LITE && <Scatter t={t} />}<Blizzard t={t} e={e} power={0.35 + 0.65 * sm(1.5, 5, t) - 0.6 * sm(6.2, 8, t)} /></> : <Rocks />}<Clouds t={t} cloudy={cloudy} />
     {arm(-1)}{arm(1)}{boot(-1)}{boot(1)}
-    {PBR.on && [-1, 1].map((sd) => plants(sd).map((p0, j) => { const k = sm(p0 - 0.02, p0 + 0.09, t); if (k <= 0) return null; const x = sd * 0.27, z = prog(Math.max(0, p0)) + 1.08 + (p0 < 0 ? p0 * 0.8 : 0), y = ground(x, z); return <group key={'h' + sd + j} position={[x, y - 0.004, -z]} quaternion={new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), new THREE.Vector3(-(ground(x + 0.12, z) - ground(x - 0.12, z)) / 0.24, 1, (ground(x, z + 0.12) - ground(x, z - 0.12)) / 0.24).normalize())} scale={[k, k, k]}>
+    {PBR.on && [-1, 1].map((sd) => plants(sd).map((p0, j) => { const k = sm(p0 - 0.02, p0 + 0.09, t); if (k <= 0) return null; const x = sd * 0.27, z = prog(Math.max(0, p0)) + REACH + (p0 < 0 ? p0 * VEL : 0), y = ground(x, z); return <group key={'h' + sd + j} position={[x, y - 0.004, -z]} quaternion={new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), new THREE.Vector3(-(ground(x + 0.12, z) - ground(x - 0.12, z)) / 0.24, 1, (ground(x, z + 0.12) - ground(x, z - 0.12)) / 0.24).normalize())} scale={[k, k, k]}>
       <mesh geometry={rimGeo()} receiveShadow><primitive object={pbrMat('nieve', {scale: 2, normal: 0.3, plano: true, double: true})} attach="material" /></mesh><mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.012, 0]} renderOrder={1}><planeGeometry args={[0.125, 0.125]} /><meshBasicMaterial map={puffTex()} color="#3b4759" transparent opacity={0.85} depthWrite={false} /></mesh></group>; }))}
     {/* nieve que salta al clavar */}
-    {[-1, 1].map((sd) => plants(sd).map((p0, j) => { const k = (t - p0) / 0.75; if (k <= 0 || k >= 1) return null; const x = sd * 0.27, z = prog(Math.max(0, p0)) + 1.08 + (p0 < 0 ? p0 * 0.8 : 0), y = ground(x, z); return <React.Fragment key={sd + '-' + j}>
+    {[-1, 1].map((sd) => plants(sd).map((p0, j) => { const k = (t - p0) / 0.75; if (k <= 0 || k >= 1) return null; const x = sd * 0.27, z = prog(Math.max(0, p0)) + REACH + (p0 < 0 ? p0 * VEL : 0), y = ground(x, z); return <React.Fragment key={sd + '-' + j}>
       {Array.from({length: 16}, (_, i) => { const a = i * 2.4, v = 0.25 + h2(i, j) * 0.5; return <mesh key={i} position={[x + Math.cos(a) * v * k * 0.4, y + v * k * 1.0 - 1.5 * k * k * 0.75 * 0.75, -z + Math.sin(a) * v * k * 0.4]} scale={0.006 + h2(i, 9) * 0.011}><icosahedronGeometry args={[1, 0]} /><meshStandardMaterial color="#fff" /></mesh>; })}
       <Puff at={[x - k * 0.12, y + 0.06 + k * 0.12, -z]} s={0.16 + k * 0.45} op={0.6 * (1 - k)} /></React.Fragment>; }))}
-    {PBR.on && <Eagle t={t} e={e} />}
-    {/* ventisca */}
+        {/* ventisca */}
     {!inst && Array.from({length: 90}, (_, i) => { const u = fr(h2(i, 1) - t * (0.35 + h2(i, 2) * 0.3)); return <Puff key={i} at={[e.x - 5 + u * 10, e.y - 1.3 + h2(i, 3) * 3 + Math.sin(t * 2 + i) * 0.12, e.z - 5 + h2(i, 4) * 7]} s={0.018 + h2(i, 5) * 0.022} op={0.85} />; })}
     {Array.from({length: 9}, (_, i) => { const u = fr(h2(i, 11) - t * 0.22); return <Puff key={'v' + i} at={[e.x - 6 + u * 11, ground(-1, s + 2) + 0.15, e.z - 1.5 - i * 0.8]} s={2.2} sy={0.18} op={0.2 * Math.sin(u * Math.PI)} />; })}
   </>;
 };
 
-/** aguila real: alas curvas con coberteras y primarias separadas, cuerpo afilado y cola en abanico */
-const birdGeo = (() => { let o: {wing: THREE.BufferGeometry; tail: THREE.BufferGeometry} | null = null; return () => { if (o) return o; const C = (h: string) => new THREE.Color(h);
-  const build = (f: (q: (a: number[], b: number[], w0: number, w1: number, c0: THREE.Color, c1: THREE.Color) => void) => void) => { const p: number[] = [], c: number[] = []; f((a, b, w0, w1, c0, c1) => { const N = 7; const pt = (k: number, sd: number) => { const w = (w0 + (w1 - w0) * k) * Math.sin(Math.min(1, 0.25 + k * 1.1) * Math.PI * 0.5) * (k > 0.8 ? Math.sqrt(Math.max(0, 1 - ((k - 0.8) / 0.2) ** 2)) : 1); const dx = b[0] - a[0], dz = b[2] - a[2], L = Math.hypot(dx, dz) || 1; return [a[0] + dx * k + (-dz / L) * w * sd, a[1] + (b[1] - a[1]) * k + Math.sin(k * Math.PI) * 0.012 - Math.abs(sd) * 0.006, a[2] + dz * k + (dx / L) * w * sd]; };
-      for (let i = 0; i < N; i++) for (const sd of [-1, 1]) { const k0 = i / N, k1 = (i + 1) / N; const A = pt(k0, 0), B = pt(k1, 0), D = pt(k0, sd), E = pt(k1, sd); [[A, B, D], [B, E, D]].forEach((t) => t.forEach((v) => p.push(...v))); const q0 = c0.clone().lerp(c1, k0), q1 = c0.clone().lerp(c1, k1), e = 0.72; [q0, q1, q0.clone().multiplyScalar(e), q1, q1.clone().multiplyScalar(e), q0.clone().multiplyScalar(e)].forEach((v) => c.push(v.r, v.g, v.b)); } }); const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(c, 3)); g.computeVertexNormals(); return g; };
-  const arc = (k: number) => [k * 1.0, 0.10 * Math.sin(k * 2.4), -0.10 - 0.10 * Math.sin(k * Math.PI) + 0.06 * k];
-  const wing = build((q) => { for (let i = 0; i < 15; i++) { const k = 0.05 + i / 15 * 0.72, a = arc(k); q(a, [a[0] + 0.03 + 0.05 * k, a[1] - 0.02, a[2] + 0.43 - 0.06 * k], 0.045, 0.036, C('#5d4430'), C('#2f2118')); }
-    for (let i = 0; i < 8; i++) { const k = 0.76 + i * 0.03, a = arc(k), an = 1.15 - i * 0.20, L = 0.46 + 0.05 * Math.sin(i * 0.7); q(a, [a[0] + Math.cos(an) * L, a[1] + 0.05 + i * 0.012, a[2] + Math.sin(an) * L], 0.036, 0.022, C('#6b5239'), C('#1b1411')); }
-    for (let r = 0; r < 3; r++) for (let i = 0; i < 17; i++) { const k = 0.02 + i / 17 * 0.95, a = arc(k); q([a[0], a[1] + 0.022 - r * 0.004, a[2] - 0.03 + r * 0.05], [a[0] + 0.03, a[1] + 0.006, a[2] + 0.12 + r * 0.06], 0.042, 0.034, C(['#a07a4c', '#86633f', '#6d5036'][r]), C(['#7d5c39', '#66492f', '#4b3526'][r])); } });
-  const tail = build((q) => { for (let i = -4; i <= 4; i++) { const an = i * 0.13; q([i * 0.012, 0, 0.26], [Math.sin(an) * 0.42, -0.01 * Math.abs(i), 0.26 + Math.cos(an) * 0.42], 0.03, 0.045, C('#cfc5b2'), C('#3a2a1f')); } });
-  o = {wing, tail}; return o; }; })();
-const Eagle: React.FC<{t: number; e: THREE.Vector3}> = ({t, e}) => { const k = (t - 7.3) / 3.9; if (k < 0 || k > 1.05) return null; const g = birdGeo(), fl = Math.sin(t * 8) * 0.42 * (sm(7.9, 8.2, t) - sm(9.2, 9.7, t)) + 0.12; const fm = <meshStandardMaterial vertexColors roughness={0.85} side={THREE.DoubleSide} emissive="#6b5640" emissiveIntensity={0.16} />; const m = (c: string) => <meshStandardMaterial color={c} roughness={0.9} emissive={c} emissiveIntensity={0.14} />;
-  return <group position={[e.x - 17 + 4 * k, e.y + 1.1 + 2.0 * k + Math.sin(k * 5) * 0.3, e.z + 8 - 16 * k]} rotation={[0.05, -0.3, -0.62 + 0.12 * Math.sin(t * 1.3)]} scale={1.45}>
-    <mesh rotation={[Math.PI / 2, 0, 0]} position={[0, -0.01, 0.02]} scale={[1, 1, 0.9]}><capsuleGeometry args={[0.092, 0.34, 8, 18]} />{m('#5a412c')}</mesh><mesh position={[0, 0.012, -0.27]} scale={[0.85, 0.85, 1.5]}><sphereGeometry args={[0.078, 18, 14]} />{m('#a37a49')}</mesh><mesh position={[0, 0.022, -0.39]} scale={[0.9, 0.95, 1.2]}><sphereGeometry args={[0.055, 18, 14]} />{m('#c29a62')}</mesh><mesh position={[0, 0.008, -0.475]} rotation={[-Math.PI / 2 - 0.25, 0, 0]}><coneGeometry args={[0.02, 0.07, 10]} /><meshStandardMaterial color="#d9a13a" /></mesh>
-    <mesh geometry={g.tail}>{fm}</mesh><group position={[0.04, 0.02, 0]} rotation={[0, 0, fl]}><mesh geometry={g.wing}>{fm}</mesh></group><group position={[-0.04, 0.02, 0]} rotation={[0, 0, -fl]} scale={[-1, 1, 1]}><mesh geometry={g.wing}>{fm}</mesh></group></group>; };
 export const AlpinoShort: React.FC<{inst?: boolean; cloudy?: boolean}> = ({inst = false, cloudy = false}) => {
   const t = useCurrentFrame() / 30; const l = look(t);
   const sunA = cloudy ? 0 : Math.max(0, 1 - Math.abs(l.yaw + 0.9) / 2.2) * 0.3; const br = (t % 2.6) / 2.6; const mb = PBR.on ? Math.min(11, Math.max(0, Math.abs(look(t + 0.02).yaw - look(t - 0.02).yaw) / 0.04 - 0.15) * 6) : 0;

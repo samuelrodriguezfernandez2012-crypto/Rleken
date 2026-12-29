@@ -43,7 +43,8 @@ const conifer = (seed: number, whorls: number, per: number) => {
 };
 const treeMat = (sc = 1.6) => PBR.on ? pbrMat('agujas', {scale: sc, normal: 0.7, vertex: true, double: true}) : new THREE.MeshStandardMaterial({vertexColors: true, roughness: 1, side: THREE.DoubleSide});
 
-export const Scatter: React.FC = () => {
+export const LITE = process.env.REMOTION_LITE === '1'; // vista previa rapida: solo cuerpo, camara y nieve cercana
+export const Scatter: React.FC<{t?: number}> = ({t = 99}) => {
   const meshes = useMemo(() => {
     const out: THREE.InstancedMesh[] = []; const std = () => PBR.on ? pbrMat('roca', {scale: 1.15, normal: 1.7, vertex: true}) : new THREE.MeshStandardMaterial({vertexColors: true, roughness: 0.95});
     // 1) rocas y piedras de la ladera: se agrupan donde el ruido manda y dejan libre el camino
@@ -67,9 +68,10 @@ export const Scatter: React.FC = () => {
     const mid: It[][] = [[], [], []];
     const tr: It[] = []; let cut = 0;
     for (let i = 0; i < 60000 && tr.length + cut < 9000; i++) { const d = 230 + h2(i, 31) ** 1.7 * 1500, a = Math.PI * (0.12 + h2(i, 32) * 0.95), x = -Math.sin(a) * d, s = Math.cos(a) * d; if (fbm(x / 170 + 3, s / 170, 3) < (d < 760 ? 0.4 : 0.45) + 0.12 * h2(i, 38)) continue; const y = farH(x, s); if (y > (d < 760 ? 40 : -190) - h2(i, 33) * 70) continue; const sl = Math.hypot(farH(x + 9, s) - y, farH(x, s + 9) - y) / 9; if (sl > (d < 760 ? (PBR.on ? 1.15 : 1.5) : 0.95)) continue; const hh = 12 + h2(i, 34) * 16; if (PBR.on && a > 2.12) { if (d >= 560) cut++; continue; } (d < 560 ? mid[i % 3] : tr).push({p: [x, y - 0.8, -s], r: [0, h2(i, 35) * 6, (h2(i, 36) - 0.5) * 0.08], s: [hh * 1.05, hh, hh * 1.05], c: new THREE.Color().setScalar(0.75 + h2(i, 37) * 0.5)}); }
-mid.forEach((l, i) => out.push(build(conifer(i + 5, 15, 8), treeMat(0.22), l))); out.push(build(conifer(9, 8, 6), treeMat(0.22), tr));
+const lejos = out.length; mid.forEach((l, i) => out.push(build(conifer(i + 5, 15, 8), treeMat(0.22), l))); out.push(build(conifer(9, 8, 6), treeMat(0.22), tr)); out.slice(lejos).forEach((m) => { m.userData.lejos = true; });
     return out;
   }, []);
+  meshes.forEach((m) => { m.visible = !m.userData.lejos || !PBR.on || t > 5.75; }); // el bosque del valle no se ve mientras sube
   return <>{meshes.map((m, i) => <primitive key={i} object={m} />)}</>;
 };
 

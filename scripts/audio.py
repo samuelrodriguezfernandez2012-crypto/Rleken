@@ -2065,7 +2065,70 @@ def cfg_muralla2(m):
     return dur, ev
 
 
-CFG = {'deriva': cfg_deriva, 'selva': cfg_selva, 'oscuridad': cfg_oscuridad, 'lago': cfg_lago, 'meteorito': cfg_meteorito, 'terremoto': cfg_terremoto, 'incendio': cfg_incendio, 'tsunami': cfg_tsunami, 'arenas': cfg_arenas, 'avalancha': cfg_avalancha, 'rayo': cfg_rayo, 'tornado': cfg_tornado, 'murallaes2': cfg_muralla2, 'muralla2': cfg_muralla2, 'neutrones': cfg_neutrones, 'gtatrucos6': cfg_gtatrucos6, 'dentrosol': cfg_dentrosol, 'negro': cfg_negro, 'gtatrucos5': cfg_gtatrucos5, 'murallaes': cfg_muralla, 'muralla': cfg_muralla, 'saltar': cfg_saltar, 'pueblo': cfg_pueblo, 'puebloen': cfg_puebloen, 'gatita1': cfg_gatita1, 'gatita': cfg_gatita, 'nevera': cfg_nevera, 'obbyen': cfg_obbyen, 'gtasecretos2': cfg_gtasecretos2, 'mini': cfg_mini, 'cumple': cfg_cumple, 'sahara': cfg_sahara, 'obby': cfg_obby, 'gtatrucos4': cfg_gtatrucos4, 'everest': cfg_everest, 'huracan': cfg_huracan, 'gtatrucos3': cfg_gtatrucos3, 'gtasecretos': cfg_gtasecretos, 'gtasecretosen': cfg_gtasecretosen, 'gtarico': cfg_gtarico, 'antartida': cfg_antartida, 'jupiter': cfg_jupiter, 'gtatrucos2': cfg_gtatrucos2, 'venus': cfg_venus, 'gtareal': cfg_gtareal, 'gtatrucos': cfg_gtatrucos, 'gtatipsen': cfg_gtatipsen, 'gtaleaken': cfg_gtaleaken, 'gtahoyen': cfg_gtahoyen, 'gtaflorida': cfg_gtaflorida, 'gtaeggs': cfg_gtaeggs, 'gtaleak': cfg_gtaleak, 'gtahoy': cfg_gtahoy, 'congela': cfg_congela, 'avion': cfg_avion, 'rueda': cfg_rueda, 'inventa': cfg_inventa, 'gta19': cfg_gta19, 'anios': cfg_anios, 'volcan': cfg_volcan, 'marte': cfg_marte, 'salto': cfg_salto, 'mar': cfg_mar, 'rapido': cfg_rapido, 'limites': cfg_limites, 'agua': cfg_agua, 'espacio': cfg_espacio, 'tiempo': cfg_tiempo, 'insomnio': cfg_insomnio, 'presente': cfg_presente, 'oceanos': cfg_oceanos, 'nombre': cfg_nombre, 'nivel0largo': cfg_nivel0largo, 'doble': cfg_doble, 'luna': cfg_luna, 'fuerte': cfg_fuerte, 'nivel0': cfg_nivel0, 'futuro': cfg_futuro, 'gta6': cfg_gta6, 'agujero': cfg_agujero, 'parpadeo': cfg_parpadeo, 'sol': cfg_sol, 'duplicar': cfg_duplicar, 'largo1': cfg_largo1, 'mentiras': cfg_mentiras, 'reflejo': cfg_reflejo, 'mentes': cfg_mentes, 'tierra': cfg_tierra}
+def whistle():
+    # silbato de tren de vapor: dos pitidos (chu, chu)
+    out = np.zeros(int(SR * 1.3))
+    for a, d in ((0.0, 0.28), (0.36, 0.75)):
+        t = t_(d)
+        s = sum(np.sin(2 * np.pi * f * (1 - 0.04 * np.exp(-t * 18)) * t + i) for i, f in enumerate((587, 740, 880))) / 3
+        s = s + lowpass(noise(d), 0.5) * 0.25
+        add(out, s * env(len(t), 0.03, 0.15), a, 0.8)
+    return out
+
+
+def chug():
+    # vapor: chu-chu-chu-chu
+    out = np.zeros(int(SR * 1.6))
+    for i in range(8):
+        d = 0.14
+        t = t_(d)
+        add(out, lowpass(noise(d), 0.35) * np.exp(-t * 22) * (1.0 if i % 2 == 0 else 0.6), i * 0.17, 1.2)
+    return out
+
+
+SFX['whistle'] = whistle
+SFX['chug'] = chug
+
+
+def cfg_hachiko(m):
+    ws = json.load(open('src/videos/hachiko/words.json'))
+    def at(x, n=1):
+        c = 0
+        for w in ws:
+            if ''.join(ch for ch in w['text'].lower() if ch.isalnum()) == x:
+                c += 1
+                if c == n:
+                    return w['start_ms'] / 1000
+        raise KeyError(x)
+    dur = np.ceil((ws[-1]['end_ms'] / 1000 + 2.8) * 10) / 10
+    m.beat = 60 / 118
+    sad = (76, 74, 72, 71, 69, 71, 72, 74, 72, 69, 67, 69)
+    warm = (72, 76, 79, 76, 74, 77, 81, 77, 72, 76, 79, 84)
+    menos, le4, noche, hoy, fin = at('menos'), at('le', 4), at('una', 5), at('hoy'), at('chuchú', 5)
+    bouncy(m, 0.0, at('tokio') - 0.2, minor=True)
+    bouncy(m, at('tokio') - 0.2, menos - 0.1)
+    m.musicbox(menos + 0.2, at('1'), seq=sad, step=0.55)
+    m.calm(menos + 0.2, at('1'), notes=(57, 60, 64))
+    bouncy(m, at('1'), at('y', 6), minor=True)
+    bouncy(m, at('y', 6), noche - 0.2)
+    m.musicbox(noche, hoy, seq=sad, step=0.6)
+    m.calm(noche, hoy, notes=(57, 60, 64))
+    m.musicbox(hoy, fin, seq=warm, step=0.5)
+    m.calm(hoy, fin, notes=(60, 64, 67))
+    bouncy(m, fin, dur)
+    ev = [('whistle', 0.0, 0.7), ('impact', 0.0, 0.6), ('chug', 0.1, 0.6), ('wind', 1.6, 0.3), ('pop', at('casi'), 0.5), ('thud', at('10'), 0.6), ('thud', at('es'), 0.6)]
+    for n in range(1, 6):
+        ev += [('whistle', at('chuchú', n), 0.75), ('chug', at('chuchú', n), 0.7)]
+    ev += [('chime', at('tokio'), 0.4), ('pop', at('cachorro'), 0.7), ('sparkle', at('meses'), 0.4), ('chime', at('hachi'), 0.5), ('bark', at('igual'), 0.5), ('bark', at('estaba') + 0.1, 0.5),
+           ('heartbeat', at('21'), 0.6), ('impact', menos, 0.6), ('wind', menos + 0.2, 0.4), ('heartbeat', at('muerto', 2), 0.6), ('whoosh', at('y', 4), 0.5),
+           ('thud', at('patadas'), 0.6), ('swell', at('tiraban') - 0.9, 0.4), ('scratch', at('pintaban'), 0.4), ('whoosh', at('hasta', 3), 0.6), ('sparkle', at('famoso'), 0.6),
+           ('pop', at('traían'), 0.5), ('chime', at('hicieron'), 0.5), ('wind', noche, 0.4), ('wind', at('recorrió'), 0.3), ('thud', at('10', 2), 0.5), ('chime', at('15'), 0.5),
+           ('sparkle', hoy, 0.4), ('whoosh', at('hizo', 2), 0.6), ('chime', at('estatua', 3), 0.5), ('bark', at('sí') + 0.1, 0.7), ('sparkle', at('sí') + 0.2, 0.7), ('ding', at('él', 5) + 0.7, 0.5)]
+    return dur, ev
+
+
+CFG = {
+    'hachiko': cfg_hachiko,'deriva': cfg_deriva, 'selva': cfg_selva, 'oscuridad': cfg_oscuridad, 'lago': cfg_lago, 'meteorito': cfg_meteorito, 'terremoto': cfg_terremoto, 'incendio': cfg_incendio, 'tsunami': cfg_tsunami, 'arenas': cfg_arenas, 'avalancha': cfg_avalancha, 'rayo': cfg_rayo, 'tornado': cfg_tornado, 'murallaes2': cfg_muralla2, 'muralla2': cfg_muralla2, 'neutrones': cfg_neutrones, 'gtatrucos6': cfg_gtatrucos6, 'dentrosol': cfg_dentrosol, 'negro': cfg_negro, 'gtatrucos5': cfg_gtatrucos5, 'murallaes': cfg_muralla, 'muralla': cfg_muralla, 'saltar': cfg_saltar, 'pueblo': cfg_pueblo, 'puebloen': cfg_puebloen, 'gatita1': cfg_gatita1, 'gatita': cfg_gatita, 'nevera': cfg_nevera, 'obbyen': cfg_obbyen, 'gtasecretos2': cfg_gtasecretos2, 'mini': cfg_mini, 'cumple': cfg_cumple, 'sahara': cfg_sahara, 'obby': cfg_obby, 'gtatrucos4': cfg_gtatrucos4, 'everest': cfg_everest, 'huracan': cfg_huracan, 'gtatrucos3': cfg_gtatrucos3, 'gtasecretos': cfg_gtasecretos, 'gtasecretosen': cfg_gtasecretosen, 'gtarico': cfg_gtarico, 'antartida': cfg_antartida, 'jupiter': cfg_jupiter, 'gtatrucos2': cfg_gtatrucos2, 'venus': cfg_venus, 'gtareal': cfg_gtareal, 'gtatrucos': cfg_gtatrucos, 'gtatipsen': cfg_gtatipsen, 'gtaleaken': cfg_gtaleaken, 'gtahoyen': cfg_gtahoyen, 'gtaflorida': cfg_gtaflorida, 'gtaeggs': cfg_gtaeggs, 'gtaleak': cfg_gtaleak, 'gtahoy': cfg_gtahoy, 'congela': cfg_congela, 'avion': cfg_avion, 'rueda': cfg_rueda, 'inventa': cfg_inventa, 'gta19': cfg_gta19, 'anios': cfg_anios, 'volcan': cfg_volcan, 'marte': cfg_marte, 'salto': cfg_salto, 'mar': cfg_mar, 'rapido': cfg_rapido, 'limites': cfg_limites, 'agua': cfg_agua, 'espacio': cfg_espacio, 'tiempo': cfg_tiempo, 'insomnio': cfg_insomnio, 'presente': cfg_presente, 'oceanos': cfg_oceanos, 'nombre': cfg_nombre, 'nivel0largo': cfg_nivel0largo, 'doble': cfg_doble, 'luna': cfg_luna, 'fuerte': cfg_fuerte, 'nivel0': cfg_nivel0, 'futuro': cfg_futuro, 'gta6': cfg_gta6, 'agujero': cfg_agujero, 'parpadeo': cfg_parpadeo, 'sol': cfg_sol, 'duplicar': cfg_duplicar, 'largo1': cfg_largo1, 'mentiras': cfg_mentiras, 'reflejo': cfg_reflejo, 'mentes': cfg_mentes, 'tierra': cfg_tierra}
 
 
 def read_wav(p):
@@ -2099,7 +2162,7 @@ def main(name):
     duck = lowpass(duck, 0.0008)
 
     nz = lambda x: x / (np.max(np.abs(x)) + 1e-9)
-    mg, dk = {'saltar': (0.42, 0.62), 'muralla2': (0.8, 0.85), 'murallaes2': (0.8, 0.85)}.get(name, (0.32, 0.45))
+    mg, dk = {'saltar': (0.42, 0.62), 'hachiko': (0.5, 0.6), 'muralla2': (0.8, 0.85), 'murallaes2': (0.8, 0.85)}.get(name, (0.32, 0.45))
     nomus = bool(os.environ.get('NOMUSIC'))  # version sin musica (para poner la musica en la app de YouTube)
     if nomus:
         mg = 0.0

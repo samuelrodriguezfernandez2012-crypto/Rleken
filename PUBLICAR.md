@@ -584,3 +584,11 @@ Part 2 of "In This Town, Nobody Climbs The Wall".
 - Comentario para fijar: 438 días solo en el mar 🌊 ¿Qué imaginarías tú para no rendirte? 👇
 - Fuentes: The Guardian, 7 nov 2015 (extracto de «438 Days») · NOAA (agua de mar)
 - Enlace: https://www.youtube.com/watch?v=FUDtfdncylA (programado, público a las 17:00)
+
+# Historias REALES en 3D — Nº 1: Hachi, el perro que esperó 10 años
+
+**Vídeo:** `out/hachiko/chiki_hachiko_short.mp4` · **Miniatura:** `out/hachiko/miniatura.png` · música propia
+**Título:** `Este perro esperó 10 AÑOS a su dueño 😭 (historia REAL) #shorts`
+**Descripción:** Hachi iba cada tarde a la estación de Shibuya a recoger a su dueño. Un día no volvió. Y él lo siguió esperando casi 10 años. 🐕🚂 ¿Quién te esperaría a ti?
+**Comentario para fijar:** ¿Quién te esperaría a TI 10 años? 🐕❤️ ¿Qué historia real hago en 3D la próxima?
+**Fuentes:** Universidad de Tokio (estatua de 2015), Asahi Shimbun 4-10-1932, Wikipedia (Itoh 2017).

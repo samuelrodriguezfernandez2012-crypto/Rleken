@@ -109,7 +109,7 @@ const shirtTex = (kind: string, base: string) => cached('shirt' + kind + base, (
 
 // ---------- personaje de bloques ----------
 export type Hair = 'spiky' | 'bun' | 'long' | 'short' | 'bald' | 'cap' | 'bob' | 'swoop';
-export type Look = {skin?: string; shirt: string; pants: string; hair: Hair; hairColor?: string; chain?: boolean; collar?: boolean; glasses?: boolean; mop?: boolean; phone?: boolean; lashes?: boolean; iris?: string; shoes?: string; belt?: string; jacket?: string; pattern?: 'plaid' | 'stripe'; jeans?: boolean; capUnder?: string; stick?: boolean; can?: boolean; blanket?: string};
+export type Look = {skin?: string; shirt: string; pants: string; hair: Hair; hairColor?: string; chain?: boolean; collar?: boolean; glasses?: boolean; mop?: boolean; phone?: boolean; lashes?: boolean; iris?: string; shoes?: string; belt?: string; jacket?: string; pattern?: 'plaid' | 'stripe'; jeans?: boolean; capUnder?: string; stick?: boolean; can?: boolean; blanket?: string; fedora?: string; stache?: string};
 const M: React.FC<{g: THREE.BufferGeometry; at: [number, number, number]; c: string; r?: number; rot?: [number, number, number]; sc?: [number, number, number]; map?: THREE.Texture}> = ({g, at, c, r = 0.45, rot = [0, 0, 0], sc = [1, 1, 1], map}) => (
   <mesh position={at} rotation={rot} scale={sc} geometry={g} castShadow receiveShadow><meshStandardMaterial color={map ? '#ffffff' : c} map={map} roughness={r} /></mesh>
 );
@@ -199,6 +199,12 @@ export const Blocky: React.FC<{look: Look; p: [number, number, number]; ry?: num
           <mesh position={[0, 0.44, 0]} material={fmat} geometry={headGeo} castShadow />
           {look.glasses && <><B a={[0.3, 0.16, 0.05]} at={[-0.15, 0.5, 0.39]} c="#0b0b0b" r={0.1} /><B a={[0.3, 0.16, 0.05]} at={[0.15, 0.5, 0.39]} c="#0b0b0b" r={0.1} /><B a={[0.7, 0.04, 0.05]} at={[0, 0.55, 0.39]} c="#0b0b0b" r={0.1} /></>}
           <group scale={[0.84, 0.86, 0.84]} position={[0, 0.06, 0]}><Hairdo h={look.hair} c={hc} under={look.capUnder} /></group>
+          {look.stache && <><B a={[0.17, 0.07, 0.06]} at={[-0.09, 0.3, 0.38]} c={look.stache} r={0.8} /><B a={[0.17, 0.07, 0.06]} at={[0.09, 0.3, 0.38]} c={look.stache} r={0.8} /></>}
+          {look.fedora && <group position={[0, 0.84, 0]}>
+            <mesh castShadow><cylinderGeometry args={[0.66, 0.66, 0.07, 32]} /><meshStandardMaterial color={look.fedora} roughness={0.8} /></mesh>
+            <mesh position={[0, 0.22, 0]} castShadow><cylinderGeometry args={[0.34, 0.41, 0.42, 24]} /><meshStandardMaterial color={look.fedora} roughness={0.8} /></mesh>
+            <mesh position={[0, 0.09, 0]}><cylinderGeometry args={[0.415, 0.42, 0.12, 24]} /><meshStandardMaterial color="#1c1917" roughness={0.7} /></mesh>
+          </group>}
           {look.can && <group position={[0, 1.12, 0]}>
             <mesh castShadow><cylinderGeometry args={[0.42, 0.42, 0.55, 24, 1, true]} /><meshStandardMaterial color="#d4d4d8" metalness={0.85} roughness={0.25} side={THREE.DoubleSide} /></mesh>
             <mesh position={[0, -0.02, 0]}><cylinderGeometry args={[0.425, 0.425, 0.3, 24, 1, true]} /><meshStandardMaterial color="#dc2626" roughness={0.5} side={THREE.DoubleSide} /></mesh>

@@ -126,3 +126,10 @@ El espectador tiene que quedar enganchado desde el primer fotograma:
   · Antes de renderizar: hoja con un fotograma de cada plano y revisar (cámara dentro de una casa, personaje tapando, plano vacío).
 - VOZ EN ESPAÑOL (10 dic 2026): el usuario odia "Rafa". Elegida **Álvaro** (ElevenLabs `3xATW5paiEuC6JI5e3fg`, acento de España, NO latino),
   con tono +6 semitonos (`asetrate=24000*2^(6/12),aresample,atempo=1/2^(6/12)`) y velocidad **x1,5** (RMIN 1.45 / RMAX 1.6 en `scripts/align_es.py`).
+
+## Historias REALES en 3D (desde el 29 dic 2026)
+- Petición del usuario: «Quiero más vídeos en 3D como los que hacíamos antes del huss huss pero con historias reales».
+- Mismo estilo de bloques 3D que «In this town» (`src/videos/pueblo/kit.tsx`), en ESPAÑOL con la voz de Álvaro. Nº 1: Hachi (`src/videos/hachiko`).
+- SIEMPRE hechos comprobados (dos fuentes) antes de grabar. Corazón emocional + coletilla sonora repetida («¡chu, chu!») + última escena que cierra la primera.
+- Voz: trozos en `assets/<n>/capNN.wav` → `python3 scripts/voz_3d.py <n> 1.4 "<inicio 0>" "<inicio 1>"` (comprime pausas, +6 semitonos, crea `words.json`). Música propia (sin Numbers), así que se puede publicar por vidIQ.
+- Reutilizable en `src/videos/hachiko/set.tsx`: perro `Hachi` (sit/stand/lie, cachorro, viejo, bronce), estación con tren de vapor y 4 estaciones del año, casas japonesas, despacho, periódico, tumbas, universidad.

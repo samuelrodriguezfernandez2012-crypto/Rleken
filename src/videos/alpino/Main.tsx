@@ -3,8 +3,9 @@ import {AbsoluteFill, Audio, continueRender, delayRender, staticFile, useCurrent
 import {ThreeCanvas} from '@remotion/three';
 import {useThree} from '@react-three/fiber';
 import * as THREE from 'three';
+import rigJson from './mano.json';
 import {Blizzard, CloudySky, EnvLight, farMat, farPbr, Scatter, SoftSun} from './inst';
-import {glove, Kind, loadPbr, PBR, pbrMat} from './pbr';
+import {hand, Kind, loadPbr, PBR, pbrMat} from './pbr';
 /** material: PBR si esta activado; si no, el de siempre */
 const Mat: React.FC<{c: string; ro: number; k?: Kind; sc?: number; n?: number; bump?: boolean}> = ({c, ro, k = 'tela', sc = 7, n = 0.9, bump}) => PBR.on ? <primitive object={pbrMat(k, {color: c, scale: sc, normal: n})} attach="material" /> : <meshStandardMaterial color={c} roughness={ro} {...(bump ? {bumpMap: snowTex(), bumpScale: 0.5} : {})} />;
 
@@ -90,12 +91,12 @@ const Pole: React.FC<{tip: THREE.Vector3; hand: THREE.Vector3; elbow: THREE.Vect
   const wrist = grip.clone().add(new THREE.Vector3(side * 0.035, -0.02, 0.075).applyQuaternion(q));
   return <group>
     <Rod a={P(0)} b={P(0.07)} r={0.003} r2={0.007} c="#d7dce4" m={0.9} ro={0.25} />
-    <mesh position={P(0.09)} quaternion={q}><cylinderGeometry args={[0.012, 0.045, 0.014, 20]} /><meshStandardMaterial color="#17181c" roughness={0.6} /></mesh>
+    <mesh position={P(0.09)} quaternion={q}><cylinderGeometry args={[0.012, PBR.on ? 0.034 : 0.045, 0.014, 28]} /><meshStandardMaterial color="#17181c" roughness={0.6} /></mesh>
     <Rod a={P(0.07)} b={P(0.55)} r={0.0075} c="#c9ced8" m={0.85} ro={0.28} />
     <Rod a={P(0.55)} b={P(0.61)} r={0.013} c="#f97316" /><Rod a={P(0.6)} b={P(LEN - 0.18)} r={0.0095} c="#1b1d22" m={0.4} ro={0.35} />
-    <Rod a={P(0.8)} b={P(0.9)} r={0.0098} c="#f97316" /><Rod a={P(LEN - 0.3)} b={P(LEN - 0.015)} r={0.016} r2={0.017} c="#25272d" ro={0.95} />
-    <mesh position={P(LEN)} quaternion={q} scale={[1, 0.7, 1]} castShadow><sphereGeometry args={[0.026, 18, 14]} /><meshStandardMaterial color="#25272d" roughness={0.8} /></mesh>
-    {PBR.on ? <Hand grip={grip} dir={dir} elbow={elbow} side={side} /> : <>
+    <Rod a={P(0.8)} b={P(0.9)} r={0.0098} c="#f97316" /><Rod a={P(LEN - 0.3)} b={P(LEN - 0.015)} r={PBR.on ? 0.0142 : 0.016} r2={PBR.on ? 0.0152 : 0.017} c={PBR.on ? '#a37a50' : '#25272d'} ro={0.95} />
+    <mesh position={P(PBR.on ? LEN - 0.012 : LEN)} quaternion={q} scale={PBR.on ? [0.61, 0.4, 0.61] : [1, 0.7, 1]} castShadow><sphereGeometry args={[0.026, 18, 14]} /><Mat c={PBR.on ? '#a37a50' : '#25272d'} ro={0.8} k="cuero" sc={16} /></mesh>
+    {PBR.on ? <Hand grip={grip} dir={dir} elbow={elbow} side={side} tight={0.9 + 0.1 * sm(0.8, 0.98, dir.y)} /> : <>
     {/* guante */}
     <group position={grip} quaternion={q}>
       <mesh position={[side * 0.03, 0, 0.04]} castShadow receiveShadow scale={[0.72, 1, 0.95]}><sphereGeometry args={[0.062, 24, 18]} /><Mat c="#3b3f48" ro={0.85} bump /></mesh>
@@ -113,15 +114,33 @@ const Pole: React.FC<{tip: THREE.Vector3; hand: THREE.Vector3; elbow: THREE.Vect
 /** manga de chaqueta con pliegues (unidad: 0.34 m de largo, +y hacia el codo) */
 const sleeveGeo = (() => { let g: THREE.BufferGeometry | null = null; return () => { if (g) return g; const A = 120, H = 170, p: number[] = [], c: number[] = [], id: number[] = []; const red = new THREE.Color('#a81d29'), dk = new THREE.Color('#33373f');
   for (let j = 0; j <= H; j++) for (let i = 0; i <= A; i++) { const h = j / H, a = (i / A) * Math.PI * 2, ca = Math.cos(a), sa = Math.sin(a); const cw = (vn(ca * 1.4 + 5, sa * 1.4 + 5) - 0.5) * 1.6; const f = Math.sin(h * 34 + cw * 5 + 2.2 * fbm(ca * 1.2 + 4, h * 5 + sa, 3)) * (0.35 + 0.65 * vn(ca * 2 + 9, h * 7 + sa * 2)); const hem = j < 9 ? 1 : 0;
-    const r = 0.0445 + 0.024 * h ** 0.8 + (hem ? 0.0022 : 0.0038 * f * sm(0.05, 0.2, h) + 0.005 * (fbm(ca * 1.7 + 3, h * 6 + sa * 1.7, 3) - 0.5)) - (j === 0 ? 0.004 : 0) - (j === 9 || j === 10 ? 0.0012 : 0); p.push(ca * r, h * 0.34, sa * r); const q = hem ? dk : red.clone().multiplyScalar(0.72 + 0.28 * sm(-1, 0.6, f)); c.push(q.r, q.g, q.b); }
+    const r = 0.0385 + 0.024 * h ** 0.8 + (hem ? 0.0022 : 0.0038 * f * sm(0.05, 0.2, h) + 0.005 * (fbm(ca * 1.7 + 3, h * 6 + sa * 1.7, 3) - 0.5)) - (j === 0 ? 0.004 : 0) - (j === 9 || j === 10 ? 0.0012 : 0); p.push(ca * r, h * 0.34, sa * r); const q = hem ? dk : red.clone().multiplyScalar(0.72 + 0.28 * sm(-1, 0.6, f)); c.push(q.r, q.g, q.b); }
   for (let j = 0; j < H; j++) for (let i = 0; i < A; i++) { const a = j * (A + 1) + i; id.push(a, a + A + 1, a + 1, a + 1, a + A + 1, a + A + 2); }
   g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(c, 3)); g.setIndex(id); g.computeVertexNormals(); return g; }; })();
-/** mano realista: el guante gira alrededor del baston para que la muñeca apunte al codo */
-const Hand: React.FC<{grip: THREE.Vector3; dir: THREE.Vector3; elbow: THREE.Vector3; side: number}> = ({grip, dir, elbow, side}) => {
-  const zAx = elbow.clone().sub(grip); zAx.addScaledVector(dir, -zAx.dot(dir)).normalize(); const xAx = new THREE.Vector3().crossVectors(dir, zAx); const q = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(xAx, dir, zAx));
-  const w = new THREE.Vector3(side * 0.021, -0.006, 0.116).applyQuaternion(q).add(grip); const k = between(w, elbow);
-  return <><mesh geometry={glove.geo!} position={grip} quaternion={q} scale={[side, 1, 1]} castShadow receiveShadow><primitive object={pbrMat('cuero', {scale: 11, normal: 0.75, vertex: true, double: true})} attach="material" /></mesh>
-    <mesh geometry={sleeveGeo()} position={w} quaternion={k.q} scale={[1, k.len / 0.34, 1]} castShadow receiveShadow><primitive object={pbrMat('tela', {scale: 10, normal: 0.7, vertex: true, double: true})} attach="material" /></mesh></>;
+type Rig = {names: string[]; rest: number[][]; parent: number[]; pole: number[]; tilt: number[]; fingers: Record<string, {j: number[]; axis: number[]; th: number[]}>; thumb: {j: number[]; euler: number[]; axis: number[]; th: number[]}};
+const RIG = rigJson as unknown as Rig;
+const v3 = (a: number[]) => new THREE.Vector3(a[0], a[1], a[2]);
+const makeHand = () => {
+  const bones = RIG.names.map((n) => { const b = new THREE.Bone(); b.name = n; return b; }), root = new THREE.Group();
+  bones.forEach((b, i) => { const p = RIG.parent[i]; b.position.copy(v3(RIG.rest[i])); if (p >= 0) { b.position.sub(v3(RIG.rest[p])); bones[p].add(b); } else root.add(b); });
+  root.updateMatrixWorld(true); const m = new THREE.SkinnedMesh(hand.geo!, pbrMat('cuero', {scale: 15, normal: 0.55, vertex: true, double: true})); m.frustumCulled = false; m.castShadow = m.receiveShadow = true; root.add(m); m.bind(new THREE.Skeleton(bones), new THREE.Matrix4()); root.matrixAutoUpdate = false; return {root, bones};
+};
+/** dobla cada falange: grip 1 = puño cerrado sobre el baston, <1 = dedos algo mas sueltos (de meñique a indice) */
+const poseHand = (bones: THREE.Bone[], grip: number) => {
+  ['index', 'middle', 'ring', 'pinky'].forEach((n, k) => { const f = RIG.fingers[n], g = 1 - (1 - grip) * (0.45 + 0.3 * k); f.j.forEach((j, i) => bones[j].quaternion.setFromAxisAngle(v3(f.axis), f.th[i] * g)); });
+  const t = RIG.thumb, ax = v3(t.axis); const qx = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), t.euler[0]), qy = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), t.euler[1]), qz = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 0, 1), t.euler[2]);
+  bones[t.j[0]].quaternion.copy(qx.multiply(qy).multiply(qz)); bones[t.j[1]].quaternion.setFromAxisAngle(ax, t.th[0]); bones[t.j[2]].quaternion.setFromAxisAngle(ax, t.th[1] * (1 - (1 - grip) * 0.35));
+};
+/** mano con esqueleto real, enganchada al baston; la muñeca mira hacia el codo */
+const Hand: React.FC<{grip: THREE.Vector3; dir: THREE.Vector3; elbow: THREE.Vector3; side: number; tight: number}> = ({grip, dir, elbow, side, tight}) => {
+  const h = useMemo(makeHand, []); poseHand(h.bones, tight);
+  const zW = elbow.clone().sub(grip); zW.addScaledVector(dir, -zW.dot(dir)).normalize(); const xW = new THREE.Vector3().crossVectors(dir, zW).multiplyScalar(side);
+  const yL = new THREE.Vector3(-RIG.tilt[0], -RIG.tilt[1], -1).normalize(), zL = new THREE.Vector3(0, 1, 0); zL.addScaledVector(yL, -zL.dot(yL)).normalize(); const xL = new THREE.Vector3().crossVectors(yL, zL);
+  const zc = 0.024, c = new THREE.Vector3(RIG.pole[0] + RIG.tilt[0] * zc, RIG.pole[1] + RIG.tilt[1] * zc, zc);
+  const m = new THREE.Matrix4().makeBasis(xW, dir, zW).multiply(new THREE.Matrix4().makeBasis(xL, yL, zL).transpose()); m.setPosition(0, 0, 0); m.setPosition(grip.clone().sub(c.applyMatrix4(m)));
+  h.root.matrix.copy(m); h.root.matrixWorldNeedsUpdate = true; h.root.updateMatrixWorld(true);
+  const w = new THREE.Vector3(RIG.rest[RIG.names.indexOf('wrist')][0] - 0.006, 0.094, RIG.rest[RIG.names.indexOf('wrist')][2]).applyMatrix4(m); const k = between(w, elbow);
+  return <><primitive object={h.root} /><mesh geometry={sleeveGeo()} position={w} quaternion={k.q} scale={[1, k.len / 0.34, 1]} castShadow receiveShadow><primitive object={pbrMat('tela', {scale: 10, normal: 0.7, vertex: true, double: true})} attach="material" /></mesh></>;
 };
 const Boot: React.FC<{p: V3; pitch: number}> = ({p, pitch}) => <group position={p} rotation={[pitch, 0, 0]}>
   <mesh position={[0, 0.055, -0.06]} castShadow scale={[0.055, 0.05, 0.15]}><sphereGeometry args={[1, 24, 18]} /><meshStandardMaterial color="#f59e0b" roughness={0.6} /></mesh><mesh position={[0, 0.02, -0.03]} castShadow><boxGeometry args={[0.1, 0.035, 0.29]} /><meshStandardMaterial color="#17181c" /></mesh>

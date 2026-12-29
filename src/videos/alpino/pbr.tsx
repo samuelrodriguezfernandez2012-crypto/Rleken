@@ -10,13 +10,14 @@ let loading: Promise<void> | null = null;
 export const loadPbr = () => {
   if (loading) return loading; const L = new THREE.TextureLoader();
   const one = async (k: Kind, m: string) => { const t = await L.loadAsync(staticFile(`alpino/pbr/${k}_${m}.png`)); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.NoColorSpace; t.anisotropy = 4; return t; };
-  loading = Promise.all((['nieve', 'roca', 'agujas', 'tela', 'cuero'] as Kind[]).map(async (k) => { const [a, n, o] = await Promise.all([one(k, 'albedo'), one(k, 'normal'), one(k, 'orm')]); sets[k] = {a, n, o}; }).concat(loadGlove())).then(() => undefined); return loading;
+  loading = Promise.all((['nieve', 'roca', 'agujas', 'tela', 'cuero'] as Kind[]).map(async (k) => { const [a, n, o] = await Promise.all([one(k, 'albedo'), one(k, 'normal'), one(k, 'orm')]); sets[k] = {a, n, o}; }).concat(loadHand())).then(() => undefined); return loading;
 };
-/** guante anatomico modelado en scripts/guante_alpino.py */
-export const glove: {geo: THREE.BufferGeometry | null} = {geo: null};
-const loadGlove = async () => {
-  const b = await (await fetch(staticFile('alpino/guante.bin'))).arrayBuffer(); const [n, f] = new Uint32Array(b, 0, 2); let o = 8; const F = (k: number) => { const a = new Float32Array(b, o, n * k); o += n * k * 4; return a; };
-  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(F(3), 3)); g.setAttribute('normal', new THREE.BufferAttribute(F(3), 3)); g.setAttribute('color', new THREE.BufferAttribute(F(3), 3)); F(1); g.setIndex(new THREE.BufferAttribute(new Uint32Array(b, o, f * 3), 1)); glove.geo = g;
+/** mano humana con esqueleto (scripts/mano_rig.py): malla con pesos de 25 huesos */
+export const hand: {geo: THREE.BufferGeometry | null} = {geo: null};
+const loadHand = async () => {
+  const b = await (await fetch(staticFile('alpino/mano.bin'))).arrayBuffer(); const [n, f] = new Uint32Array(b, 0, 2); let o = 8; const F = (k: number) => { const a = new Float32Array(b, o, n * k); o += n * k * 4; return a; };
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(F(3), 3)); g.setAttribute('normal', new THREE.BufferAttribute(F(3), 3)); g.setAttribute('color', new THREE.BufferAttribute(F(3), 3)); g.setAttribute('skinWeight', new THREE.BufferAttribute(F(4), 4));
+  g.setAttribute('skinIndex', new THREE.BufferAttribute(new Uint16Array(new Uint32Array(b, o, n * 4)), 4)); o += n * 16; g.setIndex(new THREE.BufferAttribute(new Uint32Array(b, o, f * 3), 1)); hand.geo = g;
 };
 const cache = new Map<string, THREE.MeshStandardMaterial>();
 /** scale = repeticiones por metro; plano = solo desde arriba (terreno), mezclando dos escalas para que no se note la repeticion */
@@ -28,6 +29,9 @@ export const pbrMat = (kind: Kind, o: {color?: string; scale: number; normal?: n
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vTp; varying vec3 vTn; varying mat3 vTm;')
       .replace('#include <begin_vertex>', `#include <begin_vertex>
  vTn = normal; mat3 mI = mat3(1.0); vTp = position;
+#ifdef USE_SKINNING
+ mI = mat3(skinMatrix);
+#endif
 #ifdef USE_INSTANCING
  vec3 sI = vec3(length(instanceMatrix[0].xyz), length(instanceMatrix[1].xyz), length(instanceMatrix[2].xyz)); mI = mat3(instanceMatrix[0].xyz / sI.x, instanceMatrix[1].xyz / sI.y, instanceMatrix[2].xyz / sI.z); vTp = position * sI + instanceMatrix[3].xyz * 0.37;
 #endif

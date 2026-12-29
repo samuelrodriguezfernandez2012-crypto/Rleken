@@ -583,4 +583,4 @@ Part 2 of "In This Town, Nobody Climbs The Wall".
 - Título: ¿Cuánto aguantarías A LA DERIVA EN EL OCÉANO? 🌊🚣 #26
 - Comentario para fijar: 438 días solo en el mar 🌊 ¿Qué imaginarías tú para no rendirte? 👇
 - Fuentes: The Guardian, 7 nov 2015 (extracto de «438 Days») · NOAA (agua de mar)
-- Enlace: pendiente (vidIQ postId c42a4465-7d9d-4887-b475-0367c000f31e)
+- Enlace: https://www.youtube.com/watch?v=FUDtfdncylA (programado, público a las 17:00)

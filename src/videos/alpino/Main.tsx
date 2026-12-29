@@ -1,0 +1,154 @@
+import React, {useMemo} from 'react';
+import {AbsoluteFill, Audio, staticFile, useCurrentFrame} from 'remotion';
+import {ThreeCanvas} from '@remotion/three';
+import {useThree} from '@react-three/fiber';
+import * as THREE from 'three';
+
+/** Prueba: alpinismo en primera persona. Sube clavando los bastones, se para y mira a la izquierda. */
+export const ALPINO_DUR = 11;
+type V3 = [number, number, number];
+const fr = (x: number) => x - Math.floor(x);
+const h2 = (x: number, y: number) => fr(Math.sin(x * 127.1 + y * 311.7) * 43758.5453);
+const sm = (a: number, b: number, x: number) => { const k = Math.max(0, Math.min(1, (x - a) / (b - a))); return k * k * (3 - 2 * k); };
+const vn = (x: number, y: number) => { const i = Math.floor(x), j = Math.floor(y), u = sm(0, 1, x - i), v = sm(0, 1, y - j); return (h2(i, j) * (1 - u) + h2(i + 1, j) * u) * (1 - v) + (h2(i, j + 1) * (1 - u) + h2(i + 1, j + 1) * u) * v; };
+const fbm = (x: number, y: number, o = 4) => { let s = 0, a = 0.5; for (let i = 0; i < o; i++) { s += a * vn(x, y); const nx = x * 1.6 - y * 1.2 + 17; y = x * 1.2 + y * 1.6 + 9; x = nx; a *= 0.5; } return s; };
+const ridged = (x: number, y: number, o = 7) => { let s = 0, a = 0.55, p = 1; for (let i = 0; i < o; i++) { let n = 1 - Math.abs(vn(x, y) * 2 - 1); n *= n; s += a * n * p; p = Math.min(1, n * 1.3); const nx = x * 1.6 - y * 1.2 + 31; y = x * 1.2 + y * 1.6 + 5; x = nx; a *= 0.5; } return s; };
+
+// ---------- movimiento ----------
+const STRIDE = 0.44, PER = 0.78, STOP = 5.4;
+const prog = (t: number) => { const v = STRIDE / PER; const e = 0.9; return t < STOP - e ? v * t : v * (STOP - e) + v * e * 0.5 * (1 - (1 - Math.min(1, (t - STOP + e) / e)) ** 2); };
+const ground = (x: number, s: number) => {
+  let y = 0.36 * s + (fbm(x * 0.45 + 3, s * 0.45, 4) - 0.47) * 0.75 * (0.35 + Math.min(1, Math.abs(x) * 0.5)) + (fbm(x * 3.1, s * 3.1 + 40, 3) - 0.45) * 0.07;
+  if (x < -1.5) y -= Math.pow(-x - 1.5, 1.45) * 0.62;
+  if (x > 1.7) y += Math.pow(x - 1.7, 1.2) * 0.42 * (0.6 + 0.8 * vn(x * 0.3, s * 0.2));
+  // huellas de otros
+  for (let i = 0; i < 16; i++) { const d = i % 2 ? 0.26 : -0.02, fs = 2.0 + i * 0.66; const dx = (x - d - 0.32) / 0.1, ds = (s - fs) / 0.19; const q = dx * dx + ds * ds; if (q < 4) y -= 0.09 * Math.exp(-q * q * 0.6) - 0.02 * Math.exp(-((q - 2) ** 2) * 3); }
+  return y;
+};
+const farH = (x: number, s: number) => {
+  const d = Math.hypot(x, s);
+  const wx = x + (fbm(x / 260, s / 260, 3) - 0.5) * 150, ws = s + (fbm(x / 260 + 9, s / 260 + 4, 3) - 0.5) * 150;
+  const n = ridged(wx / 1250 + 4.3, ws / 1250 + 1.7, 8), b = fbm(x / 1700 + 8, s / 1700 + 2, 3);
+  let y = -640 + n * 1120 * (0.45 + b * 1.05) + (fbm(x / 34, s / 34, 3) - 0.5) * 16;
+  y = y * sm(260, 1250, d) - 430 * (1 - sm(260, 1250, d));
+  y += 520 * Math.exp(-(((x - 70) / 210) ** 2) - ((s - 420) / 200) ** 2) * (0.75 + 0.5 * n); // cima a la que sube
+  return y;
+};
+
+const snowTex = (() => { let t: THREE.CanvasTexture | null = null; return () => { if (t) return t; const c = document.createElement('canvas'); c.width = c.height = 512; const g = c.getContext('2d')!; const im = g.createImageData(512, 512); for (let i = 0; i < 512 * 512; i++) { const x = i % 512, y = (i / 512) | 0; const v = 120 + h2(x, y) * 80 + (h2((x >> 2), (y >> 2)) - 0.5) * 60; im.data[i * 4] = im.data[i * 4 + 1] = im.data[i * 4 + 2] = v; im.data[i * 4 + 3] = 255; } g.putImageData(im, 0, 0); t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; return t; }; })();
+
+const grid = (xs: number[], ss: number[], f: (x: number, s: number) => number, col: (n: THREE.Vector3, x: number, y: number, s: number) => THREE.Color, uv = 1) => {
+  const g = new THREE.BufferGeometry(), W = xs.length, H = ss.length; const p = new Float32Array(W * H * 3), u = new Float32Array(W * H * 2), c = new Float32Array(W * H * 3);
+  for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) { const k = j * W + i; p[k * 3] = xs[i]; p[k * 3 + 1] = f(xs[i], ss[j]); p[k * 3 + 2] = -ss[j]; u[k * 2] = xs[i] * uv; u[k * 2 + 1] = ss[j] * uv; }
+  const id: number[] = []; for (let j = 0; j < H - 1; j++) for (let i = 0; i < W - 1; i++) { const a = j * W + i; id.push(a, a + 1, a + W, a + 1, a + W + 1, a + W); }
+  g.setAttribute('position', new THREE.BufferAttribute(p, 3)); g.setAttribute('uv', new THREE.BufferAttribute(u, 2)); g.setIndex(id); g.computeVertexNormals();
+  const n = g.getAttribute('normal'), v = new THREE.Vector3();
+  for (let k = 0; k < W * H; k++) { v.fromBufferAttribute(n, k); const q = col(v, p[k * 3], p[k * 3 + 1], -p[k * 3 + 2]); c[k * 3] = q.r; c[k * 3 + 1] = q.g; c[k * 3 + 2] = q.b; }
+  g.setAttribute('color', new THREE.BufferAttribute(c, 3)); return g;
+};
+const lin = (a: number, b: number, n: number, pw = 1) => Array.from({length: n}, (_, i) => { const q = (i / (n - 1)) * 2 - 1; const w = Math.sign(q) * Math.abs(q) ** pw; return (a + b) / 2 + (w * (b - a)) / 2; });
+const SNOW = new THREE.Color('#f7faff'), ROCK = new THREE.Color('#4b4a50'), ROCK2 = new THREE.Color('#6d6660');
+
+const SHADE = new THREE.Color('#7fa0d6'), LIT = new THREE.Color('#fff8ee'), RSH = new THREE.Color('#39425c'), RLI = new THREE.Color('#8f8379');
+const Terrain: React.FC = () => {
+  const {near, far} = useMemo(() => ({
+    near: grid(lin(-46, 46, 300, 2.3), Array.from({length: 520}, (_, i) => -4 + (i / 519) ** 1.7 * 130), ground, (n, x, y, s) => { const r = n.y < 0.62 && vn(x * 1.3, s * 1.3) > 0.45 ? 1 : 0; return SNOW.clone().lerp(ROCK, r * 0.8); }, 0.9),
+    far: grid(lin(-4200, 1500, 600), lin(-2000, 2800, 520), farH, (n, x, y, s) => { const st = (vn(x / 17 + s / 60, s / 17) - 0.5) * 0.26 + (vn(x / 70, s / 70) - 0.5) * 0.2; const k = sm(0.66, 0.52, n.y + st); const L = n.x * 0.34 + n.y * 0.4 + n.z * 0.85 + (fbm(x / 26, s / 26, 3) - 0.5) * 0.22; const lit = sm(0.12, 0.72, L);
+      const snow = SHADE.clone().lerp(LIT, lit), rock = RSH.clone().lerp(RLI, lit * (0.6 + 0.6 * vn(x / 40, s / 40))); return snow.lerp(rock, k * 0.92).lerp(SHADE, 0.35 * sm(-150, -480, y)); }, 0.02),
+  }), []);
+  return <>
+    <mesh geometry={near} receiveShadow castShadow><meshStandardMaterial vertexColors roughness={0.72} bumpMap={snowTex()} bumpScale={1.6} side={THREE.DoubleSide} /></mesh>
+    <mesh geometry={far}><meshBasicMaterial vertexColors toneMapped={false} side={THREE.DoubleSide} /></mesh>
+  </>;
+};
+const Rocks: React.FC = () => {
+  const list = useMemo(() => Array.from({length: 26}, (_, i) => { const right = i % 4 !== 0; const s = 3.2 + i * 1.15 + h2(i, 1) * 1.2, x = right ? 1.9 + h2(i, 2) * 4.5 : -1.7 - h2(i, 3) * 2; const r = 0.18 + h2(i, 4) * (right ? 0.55 : 0.28);
+    const g = new THREE.IcosahedronGeometry(1, 4), p = g.getAttribute('position'), v = new THREE.Vector3(); for (let k = 0; k < p.count; k++) { v.fromBufferAttribute(p, k); const m = 0.62 + 0.7 * fbm(v.x * 1.9 + i * 7 + v.z, v.y * 1.9 + v.z * 1.6 + 5, 4); const q = Math.round(m * 9) / 9 * 0.5 + m * 0.5; p.setXYZ(k, v.x * q, v.y * q * 0.8, v.z * q); }
+    g.computeVertexNormals(); const n = g.getAttribute('normal'), c = new Float32Array(p.count * 3); for (let k = 0; k < p.count; k++) { const w = sm(0.55, 0.8, n.getY(k) + (h2(k, i) - 0.5) * 0.12); const q = ROCK.clone().lerp(ROCK2, h2(k, 3) * 0.5).lerp(SNOW, w); c.set([q.r, q.g, q.b], k * 3); } g.setAttribute('color', new THREE.BufferAttribute(c, 3));
+    return {g, at: [x, ground(x, s) + r * 0.12, -s] as V3, r, ry: h2(i, 6) * 6}; }), []);
+  return <>{list.map((o, i) => <mesh key={i} geometry={o.g} position={o.at} scale={o.r} rotation={[0, o.ry, 0]} castShadow receiveShadow><meshStandardMaterial vertexColors roughness={0.95} /></mesh>)}</>;
+};
+
+const puffTex = (() => { let t: THREE.CanvasTexture | null = null; return () => { if (t) return t; const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d')!; const r = g.createRadialGradient(64, 64, 0, 64, 64, 64); r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(0.45, 'rgba(255,255,255,0.45)'); r.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = r; g.fillRect(0, 0, 128, 128); t = new THREE.CanvasTexture(c); return t; }; })();
+const Puff: React.FC<{at: V3; s: number; op: number; sy?: number; c?: string; fog?: boolean}> = ({at, s, op, sy = 1, c = '#fff', fog = false}) => op <= 0.01 ? null : <sprite position={at} scale={[s, s * sy, 1]}><spriteMaterial map={puffTex()} transparent opacity={op} depthWrite={false} color={c} fog={fog} /></sprite>;
+/** mar de nubes en el valle */
+const Clouds: React.FC<{t: number}> = ({t}) => <>{Array.from({length: 130}, (_, i) => { const a = Math.PI * (0.25 + h2(i, 1) * 1.1), d = 420 + h2(i, 2) ** 0.8 * 2300; return <Puff key={i} at={[-Math.sin(a) * d + t * 2.2, -300 + h2(i, 3) * 45, -Math.cos(a) * d]} s={330 + h2(i, 4) * 420} sy={0.24} op={0.62} c={h2(i, 5) > 0.5 ? '#ffffff' : '#e3ecfa'} />; })}</>;
+
+// ---------- cuerpo ----------
+const between = (a: THREE.Vector3, b: THREE.Vector3) => { const d = b.clone().sub(a); return {pos: a.clone().add(b).multiplyScalar(0.5), q: new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.clone().normalize()), len: d.length()}; };
+const Rod: React.FC<{a: THREE.Vector3; b: THREE.Vector3; r: number; r2?: number; c: string; m?: number; ro?: number}> = ({a, b, r, r2 = r, c, m = 0, ro = 0.6}) => { const k = between(a, b); return <mesh position={k.pos} quaternion={k.q} castShadow><cylinderGeometry args={[r2, r, k.len, 20]} /><meshStandardMaterial color={c} metalness={m} roughness={ro} /></mesh>; };
+const LEN = 1.2;
+const Pole: React.FC<{tip: THREE.Vector3; hand: THREE.Vector3; elbow: THREE.Vector3; side: number; yaw: number}> = ({tip, hand, elbow, side, yaw}) => {
+  const dir = hand.clone().sub(tip).normalize(); const P = (d: number) => tip.clone().addScaledVector(dir, d);
+  const grip = P(LEN - 0.08); const q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir).multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), yaw));
+  const cap = (at: V3, r: number, l: number, c: string, rot: V3 = [0, 0, 0]) => <mesh position={at} rotation={rot} castShadow receiveShadow><capsuleGeometry args={[r, l, 8, 18]} /><meshStandardMaterial color={c} roughness={0.82} bumpMap={snowTex()} bumpScale={0.5} /></mesh>;
+  const wrist = grip.clone().add(new THREE.Vector3(side * 0.035, -0.02, 0.075).applyQuaternion(q));
+  return <group>
+    <Rod a={P(0)} b={P(0.07)} r={0.003} r2={0.007} c="#d7dce4" m={0.9} ro={0.25} />
+    <mesh position={P(0.09)} quaternion={q}><cylinderGeometry args={[0.012, 0.045, 0.014, 20]} /><meshStandardMaterial color="#17181c" roughness={0.6} /></mesh>
+    <Rod a={P(0.07)} b={P(0.55)} r={0.0075} c="#c9ced8" m={0.85} ro={0.28} />
+    <Rod a={P(0.55)} b={P(0.61)} r={0.013} c="#f97316" /><Rod a={P(0.6)} b={P(LEN - 0.18)} r={0.0095} c="#1b1d22" m={0.4} ro={0.35} />
+    <Rod a={P(0.8)} b={P(0.9)} r={0.0098} c="#f97316" /><Rod a={P(LEN - 0.3)} b={P(LEN - 0.015)} r={0.016} r2={0.017} c="#0f1013" ro={0.95} />
+    <mesh position={P(LEN)} quaternion={q} scale={[1, 0.7, 1]} castShadow><sphereGeometry args={[0.026, 18, 14]} /><meshStandardMaterial color="#0f1013" roughness={0.8} /></mesh>
+    {/* guante */}
+    <group position={grip} quaternion={q}>
+      <mesh position={[side * 0.03, 0, 0.04]} castShadow receiveShadow scale={[0.72, 1, 0.95]}><sphereGeometry args={[0.062, 24, 18]} /><meshStandardMaterial color="#1c1d22" roughness={0.85} bumpMap={snowTex()} bumpScale={0.5} /></mesh>
+      <mesh position={[side * 0.05, 0.004, 0.034]} rotation={[0, side * 0.5, 0]} scale={[0.45, 0.85, 0.85]} castShadow><sphereGeometry args={[0.058, 24, 18]} /><meshStandardMaterial color="#f97316" roughness={0.7} /></mesh>
+      {[0.036, 0.012, -0.012, -0.035].map((y, i) => <React.Fragment key={i}>{cap([side * 0.034, y, -0.014], 0.0145, 0.03, i % 2 ? '#1c1d22' : '#22242a', [Math.PI / 2, 0, side * -0.15])}{cap([side * 0.006, y, -0.034], 0.014, 0.03, '#1c1d22', [0, 0, Math.PI / 2])}{cap([side * 0.041, y, -0.012], 0.0075, 0.016, '#f97316', [Math.PI / 2, 0, 0])}</React.Fragment>)}
+      {cap([side * -0.012, 0.042, 0.024], 0.0155, 0.04, '#1c1d22', [1.2, side * 0.6, 0])}
+      <mesh position={[side * 0.02, -0.062, 0.02]} rotation={[0.35, 0, side * 0.2]}><torusGeometry args={[0.03, 0.004, 8, 24]} /><meshStandardMaterial color="#3f434c" /></mesh>
+    </group>
+    <Rod a={wrist} b={wrist.clone().lerp(elbow, 0.2)} r={0.044} r2={0.05} c="#24262c" ro={0.9} />
+    <Rod a={wrist.clone().lerp(elbow, 0.17)} b={elbow} r={0.05} r2={0.072} c="#b3202c" ro={0.75} />
+    {[0.3, 0.45, 0.62, 0.8].map((k) => <mesh key={k} position={wrist.clone().lerp(elbow, k)} quaternion={between(wrist, elbow).q}><torusGeometry args={[0.05 + k * 0.02, 0.006, 8, 28]} /><meshStandardMaterial color="#94161f" roughness={0.8} /></mesh>)}
+  </group>;
+};
+const Boot: React.FC<{p: V3; pitch: number}> = ({p, pitch}) => <group position={p} rotation={[pitch, 0, 0]}>
+  <mesh position={[0, 0.055, -0.06]} castShadow scale={[0.055, 0.05, 0.15]}><sphereGeometry args={[1, 24, 18]} /><meshStandardMaterial color="#f59e0b" roughness={0.6} /></mesh><mesh position={[0, 0.02, -0.03]} castShadow><boxGeometry args={[0.1, 0.035, 0.29]} /><meshStandardMaterial color="#17181c" /></mesh>
+  <mesh position={[0, 0.16, 0.05]} castShadow><cylinderGeometry args={[0.062, 0.06, 0.24, 20]} /><meshStandardMaterial color="#26282e" roughness={0.85} /></mesh><mesh position={[0, 0.42, 0.07]} castShadow><cylinderGeometry args={[0.085, 0.066, 0.4, 20]} /><meshStandardMaterial color="#1e2a44" roughness={0.9} /></mesh></group>;
+
+// ---------- camara ----------
+const look = (t: number) => { const k = sm(5.9, 7.9, t); const step = (t / PER) * Math.PI; const mv = 1 - sm(4.6, 5.5, t);
+  return {yaw: 1.42 * k + Math.sin(step) * 0.022 * mv + Math.sin(t * 0.7) * 0.012 + 0.07 * sm(8, 11, t), pitch: -0.4 + 0.05 * Math.sin(step * 2) * mv + 0.29 * sm(5.3, 7.4, t) + 0.012 * Math.sin(t * 1.9), roll: Math.sin(step) * 0.018 * mv - 0.05 * Math.sin(k * Math.PI)}; };
+const eye = (t: number): V3 => { const s = prog(t), step = (t / PER) * Math.PI, mv = 1 - sm(4.6, 5.5, t); return [Math.sin(step) * 0.035 * mv, 0.36 * s + 1.62 + Math.abs(Math.sin(step)) * 0.045 * mv + Math.sin(t * 2.2) * 0.008, -s]; };
+const Cam: React.FC<{t: number}> = ({t}) => { const {camera, scene} = useThree(); const l = look(t); camera.position.set(...eye(t)); camera.rotation.set(l.pitch, l.yaw, l.roll, 'YXZ'); const c = camera as THREE.PerspectiveCamera; c.fov = 78; c.near = 0.05; c.far = 9000; c.updateProjectionMatrix(); scene.fog = new THREE.FogExp2('#b9d3f2', 0.00026); return null; };
+
+/** bastones: cada uno clava cada 2 pasos; entre medias vuela hacia delante y cae de golpe */
+export const plants = (side: number) => Array.from({length: 9}, (_, i) => (i * 2 + (side > 0 ? 1 : 0)) * PER - PER * 0.75).filter((x) => x < STOP + 0.2);
+const tipAt = (t: number, side: number) => {
+  const pl = plants(side); let i = -1; pl.forEach((x, k) => { if (t >= x) i = k; });
+  const spot = (k: number) => { const tp = pl[Math.max(0, Math.min(pl.length - 1, k))] + (k < 0 ? -PER * 2 : 0); const s = prog(Math.max(0, tp)) + (tp < 0 ? tp * 0.8 : 0) + 1.08, x = side * 0.27; return new THREE.Vector3(x, ground(x, s) - 0.075, -s); };
+  const a = spot(i); if (i >= pl.length - 1) return a;
+  const next = pl[i + 1], st = next - PER * 0.95; if (t < st) return a;
+  const k = (t - st) / (next - st), b = spot(i + 1); const m = Math.min(1, k * 1.25); const p = a.clone().lerp(b, sm(0, 1, m)); p.y += Math.sin(Math.min(1, k) ** 0.75 * Math.PI) * 0.12 * (k > 0.8 ? 1 - ((k - 0.8) / 0.2) ** 2 * 0.3 : 1); return p;
+};
+const Scene: React.FC<{t: number}> = ({t}) => {
+  const e = new THREE.Vector3(...eye(t)); const s = prog(t);
+  const arm = (side: number) => { const tip = tipAt(t, side); const want = new THREE.Vector3(e.x + side * 0.185, e.y - 0.5, e.z - 0.52); const d = want.clone().sub(tip).normalize(); const hand = tip.clone().addScaledVector(d, LEN); const elbow = new THREE.Vector3(e.x + side * 0.4, e.y - 0.72, e.z - 0.08); return <Pole key={side} tip={tip} hand={hand} elbow={elbow} side={side} yaw={side * 0.25} />; };
+  const boot = (side: number) => { const n = (t / PER + (side > 0 ? 0 : 1)) / 2, i = Math.floor(n), k = n - i; const at = (q: number) => prog(Math.max(0, Math.min(STOP + 0.3, (q * 2 - (side > 0 ? 0 : 1) + 1) * PER))) + 0.12; const f = sm(0.5, 1, k); const z = at(i - 0.5) * (1 - f) + at(i + 0.5) * f, x = side * 0.12; return <Boot key={side} p={[x, ground(x, z) - 0.03 + Math.sin(f * Math.PI) * 0.14, -z]} pitch={0.33 - Math.sin(f * Math.PI) * 0.2} />; };
+  return <>
+    <hemisphereLight args={['#a9ccff', '#dfe9fb', 1.25]} />
+    <directionalLight position={[e.x + 14, e.y + 9.5, e.z + 5]} target-position={[e.x, e.y - 1.5, e.z - 3]} intensity={3.4} color="#ffedd2" castShadow shadow-mapSize-width={4096} shadow-mapSize-height={4096} shadow-camera-left={-9} shadow-camera-right={9} shadow-camera-top={9} shadow-camera-bottom={-9} shadow-camera-near={0.5} shadow-camera-far={60} shadow-bias={-0.0006} shadow-normalBias={0.02} />
+    <Terrain /><Rocks /><Clouds t={t} />
+    {arm(-1)}{arm(1)}{boot(-1)}{boot(1)}
+    {/* nieve que salta al clavar */}
+    {[-1, 1].map((sd) => plants(sd).map((p0, j) => { const k = (t - p0) / 0.75; if (k <= 0 || k >= 1) return null; const x = sd * 0.27, z = prog(Math.max(0, p0)) + 1.08 + (p0 < 0 ? p0 * 0.8 : 0), y = ground(x, z); return <React.Fragment key={sd + '-' + j}>
+      {Array.from({length: 16}, (_, i) => { const a = i * 2.4, v = 0.25 + h2(i, j) * 0.5; return <mesh key={i} position={[x + Math.cos(a) * v * k * 0.4, y + v * k * 1.0 - 1.5 * k * k * 0.75 * 0.75, -z + Math.sin(a) * v * k * 0.4]} scale={0.006 + h2(i, 9) * 0.011}><icosahedronGeometry args={[1, 0]} /><meshStandardMaterial color="#fff" /></mesh>; })}
+      <Puff at={[x - k * 0.12, y + 0.06 + k * 0.12, -z]} s={0.16 + k * 0.45} op={0.6 * (1 - k)} /></React.Fragment>; }))}
+    {/* ventisca */}
+    {Array.from({length: 90}, (_, i) => { const u = fr(h2(i, 1) - t * (0.35 + h2(i, 2) * 0.3)); return <Puff key={i} at={[e.x - 5 + u * 10, e.y - 1.3 + h2(i, 3) * 3 + Math.sin(t * 2 + i) * 0.12, e.z - 5 + h2(i, 4) * 7]} s={0.018 + h2(i, 5) * 0.022} op={0.85} />; })}
+    {Array.from({length: 9}, (_, i) => { const u = fr(h2(i, 11) - t * 0.22); return <Puff key={'v' + i} at={[e.x - 6 + u * 11, ground(-1, s + 2) + 0.15, e.z - 1.5 - i * 0.8]} s={2.2} sy={0.18} op={0.2 * Math.sin(u * Math.PI)} />; })}
+  </>;
+};
+
+export const AlpinoShort: React.FC = () => {
+  const t = useCurrentFrame() / 30; const l = look(t);
+  const sunA = Math.max(0, 1 - Math.abs(l.yaw + 0.9) / 2.2) * 0.3; const br = (t % 2.6) / 2.6;
+  return <AbsoluteFill style={{background: 'linear-gradient(#1d56ab 0%, #4d8fdc 38%, #a9cdf3 62%, #dcebfb 80%)'}}>
+    <Audio src={staticFile('alpino/sonido.wav')} />
+    <ThreeCanvas width={1080} height={1920} shadows gl={{antialias: true, alpha: true, logarithmicDepthBuffer: true}} style={{background: 'transparent'}}><Cam t={t} /><Scene t={t} /></ThreeCanvas>
+    <AbsoluteFill style={{background: `radial-gradient(circle at 105% 0%, rgba(255,240,205,${sunA}) 0%, rgba(255,240,205,0) 55%)`}} />
+    <div style={{position: 'absolute', left: 240 - br * 160, bottom: -260 + br * 200, width: 700 + br * 400, height: 420, background: 'radial-gradient(closest-side, rgba(255,255,255,0.32), rgba(255,255,255,0))', opacity: Math.sin(Math.min(1, br * 1.6) * Math.PI)}} />
+    <AbsoluteFill style={{background: 'radial-gradient(circle at 50% 48%, rgba(0,0,0,0) 58%, rgba(8,18,40,0.42) 100%)'}} />
+  </AbsoluteFill>;
+};

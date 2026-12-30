@@ -78,6 +78,7 @@ import {RegaloShort, RegaloThumb, REGALO_DUR} from './videos/regalo/Main';
 import {ArbolShort, ArbolThumb, ARBOL_DUR} from './videos/arbol/Main';
 import {AlpinoShort, Alpino2Short, Alpino3Short, Alpino4Short, ALPINO_DUR} from './videos/alpino/Main';
 import {HachikoShort, HachikoThumb, HACHIKO_DUR} from './videos/hachiko/Main';
+import {TogoShort, TogoThumb, TOGO_DUR} from './videos/togo/Main';
 import {Muralla2Short, Muralla2EsShort, Muralla2EsThumb, Muralla2Thumb, MURALLA2_DUR} from './videos/muralla2/Main';
 import {NieveShort, PerroShort, BiciShort, NieveThumb, PerroThumb, BiciThumb, GatoShort, GatoThumb, SkateShort, SkateThumb, PizzaShort, PizzaThumb, SnowShort, SnowThumb, PezShort, PezThumb, DronShort, DronThumb, HoverShort, HoverThumb, DerechosShort, DerechosThumb, hussDur} from './videos/huss/Main';
 import {AmigoShort, AmigoThumb, AMIGO_DUR} from './videos/amigo/Main';
@@ -258,6 +259,8 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="AlpinoShort" component={AlpinoShort} durationInFrames={ALPINO_DUR * FPS} fps={FPS} width={W} height={H} />
     <Composition id="HachikoShort" component={HachikoShort} durationInFrames={Math.round(HACHIKO_DUR * FPS)} fps={FPS} width={W} height={H} />
     <Still id="HachikoThumb" component={HachikoThumb} width={W} height={H} />
+    <Composition id="TogoShort" component={TogoShort} durationInFrames={Math.round(TOGO_DUR * FPS)} fps={FPS} width={W} height={H} />
+    <Still id="TogoThumb" component={TogoThumb} width={W} height={H} />
     <Composition id="Muralla2Short" component={Muralla2Short} durationInFrames={Math.round(MURALLA2_DUR * FPS)} fps={FPS} width={W} height={H} />
     <Still id="Muralla2Thumb" component={Muralla2Thumb} width={W} height={H} />
     <Composition id="Muralla2EsShort" component={Muralla2EsShort} durationInFrames={Math.round(MURALLA2_DUR * FPS)} fps={FPS} width={W} height={H} />

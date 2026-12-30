@@ -132,6 +132,10 @@ El espectador tiene que quedar enganchado desde el primer fotograma:
 - Mismo estilo de bloques 3D que «In this town» (`src/videos/pueblo/kit.tsx`), en ESPAÑOL con la voz de Álvaro. Nº 1: Hachi (`src/videos/hachiko`).
 - SIEMPRE hechos comprobados (dos fuentes) antes de grabar. Corazón emocional + coletilla sonora repetida («¡chu, chu!») + última escena que cierra la primera.
 - Voz: trozos en `assets/<n>/capNN.wav` → `python3 scripts/voz_3d.py <n> 1.4 "<inicio 0>" "<inicio 1>"` (comprime pausas, +6 semitonos, crea `words.json`). Música propia (sin Numbers), así que se puede publicar por vidIQ.
+- MÚSICA (30 dic 2026, petición del usuario: «ponme la canción de numbers de fondo, desde ahora siempre»): TODAS las historias 3D llevan «Numbers» de Temporex.
+  `scripts/numbers.sh <nombre> <numbers.mp3>` crea `out/<n>/chiki_<n>_NUMBERS.mp4` (ignorado por git; el mp3 está privado en Cloudinary `chiki/musica/numbers_temporex`).
+  Tiene copyright: se le ENTREGA al usuario y lo sube él; no publicarla por vidIQ. En el repositorio queda la versión con música propia.
+- Nº 2: Togo (`src/videos/togo`, 30 dic 2026): perro del trineo de Nome, 1925. Coletilla «¡Guau, guau!». `set.tsx` tiene nieve, cabañas, trineo con perros, mar helado, Nome y Nueva York; `Hachi` acepta `col`, `mask`, `eye`, `harness`, `bark`. Siguiente idea: Juliane Koepcke.
 - Reutilizable en `src/videos/hachiko/set.tsx`: perro `Hachi` (sit/stand/lie, cachorro, viejo, bronce), estación con tren de vapor y 4 estaciones del año, casas japonesas, despacho, periódico, tumbas, universidad.
 
 ## Pruebas en primera persona 3D (29 dic 2026)

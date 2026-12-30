@@ -600,3 +600,10 @@ Part 2 of "In This Town, Nobody Climbs The Wall".
 - Comentario para fijar: ¿Saldrías el PRIMERO o el ÚLTIMO? ⛏️ Sé sincero 👇
 - Fuentes: Reuters 14-10-2010 · The Guardian 24-8 y 5-9-2010 · LA Times 23-8-2010 · BBC (10 kg perdidos; «quarrelled about who would be the last») · The National · Britannica
 - Enlace: https://www.youtube.com/watch?v=lyVhSTTHRX4 (programado, público a las 17:00)
+
+# Historias REALES en 3D — Nº 2: Togo, el verdadero héroe (30 dic 2026)
+- MP4 con «Numbers» (para subir a mano): `out/togo/chiki_togo_NUMBERS.mp4` (no está en git) · versión con música propia `out/togo/chiki_togo_short.mp4` · miniatura `out/togo/miniatura.png`
+- Título: La estatua se la dieron a OTRO perro 😭 (historia REAL) #shorts
+- Descripción: En 1925 un pueblo de Alaska necesitaba una medicina y solo podían llevarla los perros. Togo hizo la parte más larga y peligrosa… y la fama se la llevó Balto. 🐕❄️ ¿Quién fue el héroe para ti?
+- Comentario para fijar: ¿Quién fue el héroe: TOGO o BALTO? 🐕 👇
+- Fuentes: National Park Service (nps.gov/people/togo.htm) · American Kennel Club (264 millas frente a 31 de media; 12 años; estatua en 2001) · Wikipedia (Togo; 1925 serum run to Nome)

@@ -6,19 +6,19 @@ import {brickTex, woodTex} from '../pueblo/kit';
 /** Decorados de «Hachi» (Tokio, años 20-30): estación con tren de vapor, casa, despacho, tumbas y universidad */
 export type V3 = [number, number, number];
 const h = (i: number) => { const x = Math.sin(i * 127.1 + 3.7) * 43758.5453; return x - Math.floor(x); };
-const Ball: React.FC<{at: V3; r: number; c: string; sc?: V3; op?: number; basic?: boolean}> = ({at, r, c, sc = [1, 1, 1], op = 1, basic}) => (
+export const Ball: React.FC<{at: V3; r: number; c: string; sc?: V3; op?: number; basic?: boolean}> = ({at, r, c, sc = [1, 1, 1], op = 1, basic}) => (
   <mesh position={at} scale={sc} castShadow={!basic}><sphereGeometry args={[r, 16, 12]} />{basic ? <meshBasicMaterial color={c} transparent={op < 1} opacity={op} depthWrite={op >= 1} /> : <meshStandardMaterial color={c} roughness={0.8} />}</mesh>
 );
 const tc = new Map<string, THREE.Texture>();
-const tex = (k: string, w: number, hh: number, f: (c: CanvasRenderingContext2D) => void) => {
+export const tex = (k: string, w: number, hh: number, f: (c: CanvasRenderingContext2D) => void) => {
   if (!tc.has(k)) { const cv = document.createElement('canvas'); cv.width = w; cv.height = hh; f(cv.getContext('2d')!); const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; tc.set(k, t); }
   return tc.get(k)!;
 };
 
 // ---------- Hachi ----------
-export type Dog = {p: V3; ry?: number; pose?: 'stand' | 'sit' | 'lie'; s?: number; walk?: number; headX?: number; headY?: number; wag?: number; paint?: boolean; sad?: boolean; old?: boolean; tilt?: number; bronze?: boolean; closed?: boolean; puppy?: boolean; collar?: boolean};
-export const Hachi: React.FC<Dog & {t: number}> = ({t, p, ry = 0, pose = 'sit', s = 1, walk = 0, headX = 0, headY = 0, wag = 0, paint, sad, old, tilt = 0, bronze, closed, puppy, collar = true}) => {
-  const C = bronze ? '#9a6a38' : '#f0d6a4', C2 = bronze ? '#a87845' : '#fff6e4', K = bronze ? '#6b4420' : '#161210';
+export type Dog = {p: V3; ry?: number; pose?: 'stand' | 'sit' | 'lie'; s?: number; walk?: number; headX?: number; headY?: number; wag?: number; paint?: boolean; sad?: boolean; old?: boolean; tilt?: number; bronze?: boolean; closed?: boolean; puppy?: boolean; collar?: boolean; col?: [string, string]; mask?: boolean; harness?: string; eye?: string; bark?: number; collarC?: string};
+export const Hachi: React.FC<Dog & {t: number}> = ({t, p, ry = 0, pose = 'sit', s = 1, walk = 0, headX = 0, headY = 0, wag = 0, paint, sad, old, tilt = 0, bronze, closed, puppy, collar = true, col, mask, harness, eye, bark = 0, collarC = '#dc2626'}) => {
+  const C = bronze ? '#9a6a38' : col?.[0] ?? '#f0d6a4', C2 = bronze ? '#a87845' : col?.[1] ?? '#fff6e4', K = bronze ? '#6b4420' : '#161210';
   const m = bronze ? {metal: 0.55, rough: 0.35} : {rough: 0.85};
   const sit = pose === 'sit', lie = pose === 'lie';
   const br = Math.sin(t * 2.4) * 0.015;
@@ -44,14 +44,16 @@ export const Hachi: React.FC<Dog & {t: number}> = ({t, p, ry = 0, pose = 'sit', 
         {leg(-0.28, 0.55, walk)}{leg(0.28, 0.55, -walk)}{leg(-0.28, -0.58, -walk)}{leg(0.28, -0.58, walk)}
         <group position={[0, 1.55, -0.78]}>{tail}</group>
       </>}
-      {collar && <Bx a={[0.72, 0.15, 0.62]} at={[hp[0], hp[1] - 0.42, hp[2] - (sit ? 0.06 : 0.12)]} c={bronze ? K : '#dc2626'} r={0.06} />}
+      {collar && <Bx a={[0.72, 0.15, 0.62]} at={[hp[0], hp[1] - 0.42, hp[2] - (sit ? 0.06 : 0.12)]} c={bronze ? K : collarC} r={0.06} />}
+      {harness && (sit ? <><Bx a={[1.0, 0.16, 0.9]} at={[0, 1.02, 0.12]} rot={[-0.7, 0, 0]} c={harness} r={0.06} /><Bx a={[0.18, 0.7, 0.1]} at={[0, 1.08, 0.58]} rot={[-0.18, 0, 0]} c={harness} r={0.04} /></> : !lie && <>{[0.42, -0.35].map((z) => <Bx key={z} a={[0.98, 0.92, 0.16]} at={[0, 1.02, z]} c={harness} r={0.06} />)}<Bx a={[0.16, 0.08, 0.9]} at={[0, 1.47, 0.03]} c={harness} r={0.03} /></>)}
       <group position={hp} rotation={[headX + (sad ? 0.2 : 0), headY, 0]} scale={hs}>
         <Bx a={[0.9, 0.76, 0.74]} at={[0, 0.06, 0]} c={C} r={0.24} {...m} />
         {[-0.3, 0.3].map((x) => <Bx key={x} a={[0.36, 0.4, 0.4]} at={[x, -0.12, 0.2]} c={C2} r={0.15} {...m} />)}
         <Bx a={[0.44, 0.34, 0.46]} at={[0, -0.12, 0.5]} c={C2} r={0.14} {...m} />
         <Bx a={[0.2, 0.14, 0.12]} at={[0, -0.01, 0.73]} c={K} r={0.05} rough={0.3} />
-        <Bx a={[0.03, 0.12, 0.04]} at={[0, -0.12, 0.725]} c={K} r={0.01} />
-        {[-0.2, 0.2].map((x) => blink ? <Bx key={x} a={[0.17, 0.04, 0.05]} at={[x, 0.15, 0.37]} c={K} r={0.015} /> : <group key={x}><Ball at={[x, 0.15, 0.36]} r={0.085} c={K} sc={[1, 1.15, 0.5]} />{!bronze && <Ball at={[x + 0.03, 0.19, 0.4]} r={0.027} c="#ffffff" basic />}</group>)}
+        {bark > 0 ? <><Bx a={[0.34, 0.2, 0.1]} at={[0, -0.24, 0.69]} c="#5b1220" r={0.04} /><Bx a={[0.4, 0.12, 0.42]} at={[0, -0.3 - 0.12 * bark, 0.48]} rot={[0.35 * bark, 0, 0]} c={C2} r={0.05} /><Bx a={[0.2, 0.05, 0.3]} at={[0, -0.24 - 0.1 * bark, 0.55]} rot={[0.3 * bark, 0, 0]} c="#fb7185" r={0.02} /></> : <Bx a={[0.03, 0.12, 0.04]} at={[0, -0.12, 0.725]} c={K} r={0.01} />}
+        {mask && <>{[-1, 1].map((d) => <React.Fragment key={d}><Bx a={[0.34, 0.42, 0.1]} at={[d * 0.24, 0.02, 0.34]} c={C2} r={0.05} {...m} /><Bx a={[0.17, 0.09, 0.05]} at={[d * 0.2, 0.31, 0.365]} rot={[0, 0, d * 0.25]} c={C2} r={0.03} {...m} /></React.Fragment>)}<Bx a={[0.12, 0.34, 0.06]} at={[0, 0.27, 0.355]} c={C} r={0.03} {...m} /></>}
+        {[-0.2, 0.2].map((x) => blink ? <Bx key={x} a={[0.17, 0.04, 0.05]} at={[x, 0.15, 0.37]} c={K} r={0.015} /> : <group key={x}>{eye && !bronze && <Ball at={[x, 0.15, 0.375]} r={0.1} c={eye} sc={[1, 1.1, 0.35]} />}<Ball at={[x, 0.15, eye ? 0.4 : 0.36]} r={eye ? 0.055 : 0.085} c={K} sc={[1, 1.15, 0.5]} />{!bronze && <Ball at={[x + 0.03, 0.19, eye ? 0.43 : 0.4]} r={0.027} c="#ffffff" basic />}</group>)}
         {sad && [-1, 1].map((d) => <Bx key={d} a={[0.2, 0.05, 0.05]} at={[d * 0.2, 0.32, 0.37]} rot={[0, 0, -d * 0.45]} c={bronze ? K : '#c99a55'} r={0.02} />)}
         {[-1, 1].map((d) => { const droop = old && d === 1; return <group key={d} position={[d * 0.3, 0.42, -0.05]} rotation={[droop ? 1.0 : 0, 0, droop ? -0.7 : -d * 0.14]}><mesh position={[0, 0.17, 0]} rotation={[0, Math.PI / 4, 0]} castShadow><coneGeometry args={[0.22, 0.46, 4]} /><meshStandardMaterial color={C} roughness={0.85} metalness={bronze ? 0.55 : 0} /></mesh>{!bronze && !droop && <mesh position={[0, 0.13, 0.09]} rotation={[0.1, Math.PI / 4, 0]} scale={[0.6, 0.7, 0.6]}><coneGeometry args={[0.2, 0.42, 4]} /><meshStandardMaterial color="#e8a98f" /></mesh>}</group>; })}
         {paint && <>{[-0.2, 0.2].map((x) => <mesh key={x} position={[x, 0.15, 0.4]}><torusGeometry args={[0.15, 0.03, 8, 24]} /><meshBasicMaterial color="#111" /></mesh>)}<Bx a={[0.16, 0.035, 0.05]} at={[0, 0.15, 0.4]} c="#111" r={0.01} />{[-1, 1].map((d) => <Bx key={d} a={[0.2, 0.06, 0.05]} at={[d * 0.13, -0.06, 0.725]} rot={[0, 0, d * 0.35]} c="#111" r={0.02} />)}</>}
@@ -109,7 +111,7 @@ const JHouse: React.FC<{at: V3; c: string; roof: string; w?: number; snow?: bool
     <Bx a={[w + 1.7, 0.35, 0.5]} at={[0, 4.85, 0]} c={snow ? '#f1f5f9' : roof} r={0.12} />
   </group>
 );
-const signT = (txt: string, bg = '#fffdf5', fg = '#111') => tex('sg' + txt + bg, 512, 160, (c) => { c.fillStyle = bg; c.fillRect(0, 0, 512, 160); c.strokeStyle = fg; c.lineWidth = 10; c.strokeRect(10, 10, 492, 140); c.fillStyle = fg; c.textAlign = 'center'; c.font = `bold ${txt.length > 9 ? 62 : 86}px sans-serif`; c.fillText(txt, 256, txt.length > 9 ? 102 : 110); });
+export const signT = (txt: string, bg = '#fffdf5', fg = '#111') => tex('sg' + txt + bg, 512, 160, (c) => { c.fillStyle = bg; c.fillRect(0, 0, 512, 160); c.strokeStyle = fg; c.lineWidth = 10; c.strokeRect(10, 10, 492, 140); c.fillStyle = fg; c.textAlign = 'center'; c.font = `bold ${txt.length > 9 ? 62 : 86}px sans-serif`; c.fillText(txt, 256, txt.length > 9 ? 102 : 110); });
 export const Lamp: React.FC<{at: V3; on?: boolean}> = ({at, on}) => <group position={at}><Bx a={[0.16, 4.2, 0.16]} at={[0, 2.1, 0]} c="#292524" /><Bx a={[0.5, 0.12, 0.5]} at={[0, 4.65, 0]} c="#292524" /><Ball at={[0, 4.38, 0]} r={0.24} c={on ? '#fff0b3' : '#f8fafc'} basic />{on && <pointLight position={[0, 4.1, 0.3]} intensity={26} distance={14} color="#ffd98a" />}</group>;
 
 /** estación: andén (y=0), vía en z=-5.2, letrero, casa de la estación a la izquierda y pueblo detrás */

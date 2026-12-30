@@ -599,4 +599,4 @@ Part 2 of "In This Town, Nobody Climbs The Wall".
 - Título: ¿Cuánto aguantarías ATRAPADO EN UNA MINA? ⛏️😱 #27
 - Comentario para fijar: ¿Saldrías el PRIMERO o el ÚLTIMO? ⛏️ Sé sincero 👇
 - Fuentes: Reuters 14-10-2010 · The Guardian 24-8 y 5-9-2010 · LA Times 23-8-2010 · BBC (10 kg perdidos; «quarrelled about who would be the last») · The National · Britannica
-- Enlace: ENLACE_MINA
+- Enlace: https://www.youtube.com/watch?v=lyVhSTTHRX4 (programado, público a las 17:00)

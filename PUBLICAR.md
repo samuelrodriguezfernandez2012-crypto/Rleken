@@ -593,3 +593,10 @@ Part 2 of "In This Town, Nobody Climbs The Wall".
 **Comentario para fijar:** ¿Quién te esperaría a TI 10 años? 🐕❤️ ¿Qué historia real hago en 3D la próxima?
 **Fuentes:** Universidad de Tokio (estatua de 2015), Asahi Shimbun 4-10-1932, Wikipedia (Itoh 2017).
 **Programado:** 29 dic 2026, 20:00 (Madrid) → https://www.youtube.com/watch?v=wt5C-TsU0PY
+
+# #27 ¿Cuánto aguantarías ATRAPADO EN UNA MINA? (30 dic 2026)
+- MP4 `out/mina/chiki_mina_short.mp4` · miniatura `out/mina/miniatura.png`
+- Título: ¿Cuánto aguantarías ATRAPADO EN UNA MINA? ⛏️😱 #27
+- Comentario para fijar: ¿Saldrías el PRIMERO o el ÚLTIMO? ⛏️ Sé sincero 👇
+- Fuentes: Reuters 14-10-2010 · The Guardian 24-8 y 5-9-2010 · LA Times 23-8-2010 · BBC (10 kg perdidos; «quarrelled about who would be the last») · The National · Britannica
+- Enlace: ENLACE_MINA

@@ -556,34 +556,34 @@ Part 2 of "In This Town, Nobody Climbs The Wall".
 - MP4 `out/meteorito/chiki_meteorito_short.mp4` · miniatura `out/meteorito/miniatura.png`
 - Título: ¿Cuánto aguantarías si cae un METEORITO? ☄️ #22 #shorts
 - Comentario para fijar: Sé sincero: ¿tú te habrías asomado a mirar? ☄️👀
-- Enlace: https://www.youtube.com/watch?v=Wkac2tcEy9c (programado, público a las 17:00)
+- Enlace: https://www.youtube.com/watch?v=Wkac2tcEy9c (público desde las 17:00)
 
 ## #23 ¿Cuánto aguantarías en un LAGO HELADO? — 26 dic, 17:00 Madrid
 - MP4 `out/lago/chiki_lago_short.mp4` · miniatura `out/lago/miniatura.png`
 - Título: ¿Cuánto aguantarías en un LAGO HELADO? 🧊 #23 #shorts
 - Comentario para fijar: ¿Sabías la regla 1-10-1? 🧊 ¿Tú habrías intentado nadar?
-- Enlace: https://www.youtube.com/watch?v=9dSH4TjNHto (programado, público a las 17:00)
+- Enlace: https://www.youtube.com/watch?v=9dSH4TjNHto (público desde las 17:00)
 
 ## #24 ¿Cuánto aguantarías en la OSCURIDAD TOTAL? — 27 dic, 17:00 Madrid
 - MP4 `out/oscuridad/chiki_oscuridad_short.mp4` · miniatura `out/oscuridad/miniatura.png`
 - Título: ¿Cuánto aguantarías en la OSCURIDAD TOTAL? 👁️🌑 #24
 - Comentario para fijar: Sin mirar el móvil: ¿qué día es hoy? 🌑 Sé sincero 👇
 - Fuentes: Merabet et al. 2004 (PubMed 15179062) · entrevista a Michel Siffre, Cabinet Magazine n.º 30
-- Enlace: https://www.youtube.com/watch?v=QN0MLDjf_gc (programado, público a las 17:00)
+- Enlace: https://www.youtube.com/watch?v=QN0MLDjf_gc (público desde las 17:00)
 
 ## #25 ¿Cuánto aguantarías PERDIDO EN LA SELVA? — 28 dic, 17:00 Madrid
 - MP4 `out/selva/chiki_selva_short.mp4` · miniatura `out/selva/miniatura.png`
 - Título: ¿Cuánto aguantarías PERDIDO EN LA SELVA? 🌴👀 #25
 - Comentario para fijar: Solo puedes llevarte UNA cosa a la selva: ¿cuál eliges? 🌴👇
 - Fuentes: Juliane Koepcke (BBC News, 2012) · Souman et al. 2009 (Current Biology) · Britannica (1 % de luz)
-- Enlace: https://www.youtube.com/watch?v=1cmBQb4hSbk (programado, público a las 17:00)
+- Enlace: https://www.youtube.com/watch?v=1cmBQb4hSbk (público desde las 17:00)
 
 ## #26 ¿Cuánto aguantarías A LA DERIVA EN EL OCÉANO? — 29 dic, 17:00 Madrid
 - MP4 `out/deriva/chiki_deriva_short.mp4` · miniatura `out/deriva/miniatura.png`
 - Título: ¿Cuánto aguantarías A LA DERIVA EN EL OCÉANO? 🌊🚣 #26
 - Comentario para fijar: 438 días solo en el mar 🌊 ¿Qué imaginarías tú para no rendirte? 👇
 - Fuentes: The Guardian, 7 nov 2015 (extracto de «438 Days») · NOAA (agua de mar)
-- Enlace: https://www.youtube.com/watch?v=FUDtfdncylA (programado, público a las 17:00)
+- Enlace: https://www.youtube.com/watch?v=FUDtfdncylA (público desde las 17:00)
 
 # Historias REALES en 3D — Nº 1: Hachi, el perro que esperó 10 años
 
@@ -599,7 +599,7 @@ Part 2 of "In This Town, Nobody Climbs The Wall".
 - Título: ¿Cuánto aguantarías ATRAPADO EN UNA MINA? ⛏️😱 #27
 - Comentario para fijar: ¿Saldrías el PRIMERO o el ÚLTIMO? ⛏️ Sé sincero 👇
 - Fuentes: Reuters 14-10-2010 · The Guardian 24-8 y 5-9-2010 · LA Times 23-8-2010 · BBC (10 kg perdidos; «quarrelled about who would be the last») · The National · Britannica
-- Enlace: https://www.youtube.com/watch?v=lyVhSTTHRX4 (programado, público a las 17:00)
+- Enlace: https://www.youtube.com/watch?v=lyVhSTTHRX4 (público desde las 17:00)
 
 # Historias REALES en 3D — Nº 2: Togo, el verdadero héroe (30 dic 2026)
 - MP4 con «Numbers» (para subir a mano): `out/togo/chiki_togo_NUMBERS.mp4` (no está en git) · versión con música propia `out/togo/chiki_togo_short.mp4` · miniatura `out/togo/miniatura.png`

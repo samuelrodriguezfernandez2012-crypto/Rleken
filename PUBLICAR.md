@@ -613,4 +613,4 @@ Part 2 of "In This Town, Nobody Climbs The Wall".
 - Título: ¿Cuánto aguantarías EN UNA ISLA DESIERTA? 🏝️🐀 #28
 - Comentario para fijar: ¿Te quedarías en la ISLA o subirías al BARCO? 🏝️⛵ 👇
 - Fuentes: Smithsonian Magazine («The Real Robinson Crusoe») · Wikipedia (Alexander Selkirk) · Nine / BattlBox (exceso de coco = diarrea)
-- Enlace: enviado por vidIQ (postId 30a6adab-8895-4488-93c0-56e828d9eb22), público a las 17:00
+- Enlace: https://www.youtube.com/watch?v=Y_l4_OFe05U (programado, público a las 17:00)

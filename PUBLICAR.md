@@ -607,3 +607,10 @@ Part 2 of "In This Town, Nobody Climbs The Wall".
 - Descripción: En 1925 un pueblo de Alaska necesitaba una medicina y solo podían llevarla los perros. Togo hizo la parte más larga y peligrosa… y la fama se la llevó Balto. 🐕❄️ ¿Quién fue el héroe para ti?
 - Comentario para fijar: ¿Quién fue el héroe: TOGO o BALTO? 🐕 👇
 - Fuentes: National Park Service (nps.gov/people/togo.htm) · American Kennel Club (264 millas frente a 31 de media; 12 años; estatua en 2001) · Wikipedia (Togo; 1925 serum run to Nome)
+
+# #28 ¿Cuánto aguantarías EN UNA ISLA DESIERTA? (31 dic 2026)
+- MP4 `out/isla/chiki_isla_short.mp4` · miniatura `out/isla/miniatura.png`
+- Título: ¿Cuánto aguantarías EN UNA ISLA DESIERTA? 🏝️🐀 #28
+- Comentario para fijar: ¿Te quedarías en la ISLA o subirías al BARCO? 🏝️⛵ 👇
+- Fuentes: Smithsonian Magazine («The Real Robinson Crusoe») · Wikipedia (Alexander Selkirk) · Nine / BattlBox (exceso de coco = diarrea)
+- Enlace: enviado por vidIQ (postId 30a6adab-8895-4488-93c0-56e828d9eb22), público a las 17:00

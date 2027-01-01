@@ -614,3 +614,10 @@ Part 2 of "In This Town, Nobody Climbs The Wall".
 - Comentario para fijar: ¿Te quedarías en la ISLA o subirías al BARCO? 🏝️⛵ 👇
 - Fuentes: Smithsonian Magazine («The Real Robinson Crusoe») · Wikipedia (Alexander Selkirk) · Nine / BattlBox (exceso de coco = diarrea)
 - Enlace: https://www.youtube.com/watch?v=Y_l4_OFe05U (público desde las 17:00)
+
+# #29 ¿Cuánto aguantarías EN UN BARCO HUNDIDO? (1 ene 2027)
+- MP4 `out/hundido/chiki_hundido_short.mp4` · miniatura `out/hundido/miniatura.png`
+- Título: ¿Cuánto aguantarías EN UN BARCO HUNDIDO? 🚢😱 #29
+- Comentario para fijar: ¿Volverías a meterte en el MAR después de eso? 🌊 SÍ o NO 👇
+- Fuentes: Reuters 12-6-2013 · National Geographic 5-12-2013 (79 h) · Live Science (colchón) · Fox/AP 4-12-2013 (una botella de refresco; la mano) · Newsweek (hoy es buzo) · Wikipedia
+- Enlace: PENDIENTE

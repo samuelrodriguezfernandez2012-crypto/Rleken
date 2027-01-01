@@ -620,4 +620,4 @@ Part 2 of "In This Town, Nobody Climbs The Wall".
 - Título: ¿Cuánto aguantarías EN UN BARCO HUNDIDO? 🚢😱 #29
 - Comentario para fijar: ¿Volverías a meterte en el MAR después de eso? 🌊 SÍ o NO 👇
 - Fuentes: Reuters 12-6-2013 · National Geographic 5-12-2013 (79 h) · Live Science (colchón) · Fox/AP 4-12-2013 (una botella de refresco; la mano) · Newsweek (hoy es buzo) · Wikipedia
-- Enlace: PENDIENTE
+- Enlace: https://www.youtube.com/watch?v=IuF7r_G_rxs (programado 1 ene, 17:00)

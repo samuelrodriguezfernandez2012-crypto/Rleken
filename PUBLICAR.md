@@ -627,4 +627,4 @@ Part 2 of "In This Town, Nobody Climbs The Wall".
 - Título: ¿Cuánto aguantarías ENCERRADO EN UN ASCENSOR? 🛗😱 #30
 - Comentario para fijar: Después de 41 horas dentro… ¿ASCENSOR 🛗 o ESCALERAS 🪜? 👇
 - Fuentes: The New Yorker 21-4-2008 («Up and Then Down», Nick Paumgarten) · NPR · Mowrey Elevator y Apex Lifts (cables y rejillas de aire)
-- Enlace: PENDIENTE
+- Enlace: https://www.youtube.com/watch?v=FewdToHk0fg (programado 2 ene, 17:00)

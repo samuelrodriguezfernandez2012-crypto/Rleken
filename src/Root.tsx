@@ -97,6 +97,7 @@ import {DerivaShort, DerivaThumb, DURATION_S as DERIVA_DUR} from './videos/deriv
 import {MinaShort, MinaThumb, DURATION_S as MINA_DUR} from './videos/mina/Main';
 import {IslaShort, IslaThumb, DURATION_S as ISLA_DUR} from './videos/isla/Main';
 import {HundidoShort, HundidoThumb, DURATION_S as HUNDIDO_DUR} from './videos/hundido/Main';
+import {AscensorShort, AscensorThumb, DURATION_S as ASCENSOR_DUR} from './videos/ascensor/Main';
 import {NeutronesShort, NeutronesThumb, DURATION_S as NEUTRONES_DUR} from './videos/neutrones/Main';
 import {DentroSolShort, DentroSolThumb, DURATION_S as DENTROSOL_DUR} from './videos/dentrosol/Main';
 import {MurallaShort, MurallaThumb, MurallaEsShort, MurallaEsThumb, MURALLA_DUR} from './videos/muralla/Main';
@@ -321,6 +322,8 @@ export const RemotionRoot: React.FC = () => (
     <Still id="IslaThumb" component={IslaThumb} width={W} height={H} />
     <Composition id="HundidoShort" component={HundidoShort} durationInFrames={Math.round(HUNDIDO_DUR * FPS)} fps={FPS} width={W} height={H} />
     <Still id="HundidoThumb" component={HundidoThumb} width={W} height={H} />
+    <Composition id="AscensorShort" component={AscensorShort} durationInFrames={Math.round(ASCENSOR_DUR * FPS)} fps={FPS} width={W} height={H} />
+    <Still id="AscensorThumb" component={AscensorThumb} width={W} height={H} />
     <Composition id="NeutronesShort" component={NeutronesShort} durationInFrames={Math.round(NEUTRONES_DUR * FPS)} fps={FPS} width={W} height={H} />
     <Still id="NeutronesThumb" component={NeutronesThumb} width={W} height={H} />
     <Composition id="DentroSolShort" component={DentroSolShort} durationInFrames={Math.round(DENTROSOL_DUR * FPS)} fps={FPS} width={W} height={H} />
